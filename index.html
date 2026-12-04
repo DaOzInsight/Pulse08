@@ -39,14 +39,13 @@
         const manifest = {
           name: 'Pulse08 Wellness Tracker',
           short_name: 'Pulse08',
-          start_url: './',
+          start_url: window.location.href,
           display: 'standalone',
           background_color: '#090d16',
           theme_color: '#4f46e5',
-          icons: [{ src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }]
+          icons: [{ src: iconDataUrl, sizes: '512x512', type: 'image/png', purpose: 'any' }]
         };
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        document.getElementById('dynamic-manifest').href = URL.createObjectURL(manifestBlob);
+        document.getElementById('dynamic-manifest').href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
       } catch (e) {}
     })();
   </script>
@@ -556,7 +555,7 @@
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Trends &amp; Total Average Alerts</h2>
-            <p id="chart-range-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Zoom from Day to Week, Month, 3M, 6M, Year &amp; All</p>
+            <p id="chart-range-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Zoom from Day to Week, Month, 3M, 6M, Year, All or pick a Custom Date Range</p>
           </div>
           <div class="inline-flex flex-wrap p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs">
             <button type="button" data-range="1" class="range-btn px-2.5 py-1.5 rounded-xl font-semibold text-slate-600 dark:text-slate-300 transition">Day</button>
@@ -566,7 +565,27 @@
             <button type="button" data-range="180" class="range-btn px-2.5 py-1.5 rounded-xl font-semibold text-slate-600 dark:text-slate-300 transition">6M</button>
             <button type="button" data-range="365" class="range-btn px-2.5 py-1.5 rounded-xl font-semibold text-slate-600 dark:text-slate-300 transition">Year</button>
             <button type="button" data-range="all" class="range-btn px-2.5 py-1.5 rounded-xl font-semibold text-slate-600 dark:text-slate-300 transition">All</button>
+            <button type="button" data-range="custom" class="range-btn px-2.5 py-1.5 rounded-xl font-semibold text-slate-600 dark:text-slate-300 transition">Custom</button>
           </div>
+        </div>
+
+        <!-- Custom Date Range Selector Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/80 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-bold text-slate-700 dark:text-slate-200">Custom Range:</span>
+            <label class="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+              <span>From</span>
+              <input id="custom-range-start" type="date" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+              <span>To</span>
+              <input id="custom-range-end" type="date" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </label>
+            <button id="apply-custom-range-btn" type="button" class="px-3 py-1.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+              Apply Range
+            </button>
+          </div>
+          <span id="custom-range-days-count" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Select start &amp; end dates to zoom</span>
         </div>
 
         <p id="daily-signal-text" class="text-xs text-indigo-700 dark:text-indigo-300 bg-indigo-50/70 dark:bg-indigo-950/40 px-3.5 py-2.5 rounded-2xl border border-indigo-200/60 dark:border-indigo-800/60"></p>
@@ -743,11 +762,21 @@
       <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 flex-1">
-            <div class="relative flex-1 min-w-[200px] max-w-xs">
+            <div class="relative flex-1 min-w-[190px] max-w-xs">
               <input id="history-search-input" type="text" placeholder="Search date (e.g. 2026-03) or note..." class="w-full pl-9 pr-3.5 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
               </svg>
+            </div>
+
+            <!-- History Date From / To Filter -->
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <input id="history-date-from" type="date" aria-label="Filter from date" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <span class="text-slate-400">→</span>
+              <input id="history-date-to" type="date" aria-label="Filter to date" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button id="history-clear-dates-btn" type="button" class="hidden px-2 py-1.5 rounded-xl text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+                Clear Dates
+              </button>
             </div>
 
             <!-- Metric Presence Filters -->
@@ -803,6 +832,8 @@
 
     let entriesMap = {};
     let activeRange = '30';
+    let customStartDate = '';
+    let customEndDate = '';
     let activeColFilter = 'all';
     let activeImportCutoff = '2024-01-01';
     let parsedWatchPreview = [];
@@ -1222,6 +1253,12 @@
 
     // Charts & Insights
     function getRangeLabel(rangeVal) {
+      if (String(rangeVal) === 'custom') {
+        if (customStartDate && customEndDate) return `${customStartDate} → ${customEndDate}`;
+        if (customStartDate) return `From ${customStartDate}`;
+        if (customEndDate) return `Up to ${customEndDate}`;
+        return 'Custom Range';
+      }
       const map = {
         '1': 'Day (Latest Day)',
         '7': 'Week (7 Days)',
@@ -1234,9 +1271,47 @@
       return map[String(rangeVal)] || `${rangeVal} Days`;
     }
 
+    function setActiveRangeButtonUI(targetRange) {
+      activeRange = String(targetRange);
+      document.querySelectorAll('.range-btn').forEach(b => {
+        b.className = b.dataset.range === activeRange
+          ? 'range-btn px-2.5 py-1.5 rounded-xl font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition'
+          : 'range-btn px-2.5 py-1.5 rounded-xl font-semibold text-slate-600 dark:text-slate-300 transition';
+      });
+    }
+
+    function syncCustomDateInputsIfEmpty() {
+      const sorted = getSortedEntries();
+      if (sorted.length === 0) return;
+      const startEl = document.getElementById('custom-range-start');
+      const endEl = document.getElementById('custom-range-end');
+      if (startEl && !startEl.value) {
+        const defaultStart = sorted.length > 30 ? sorted[sorted.length - 30].date : sorted[0].date;
+        startEl.value = defaultStart;
+        customStartDate = defaultStart;
+      }
+      if (endEl && !endEl.value) {
+        const defaultEnd = sorted[sorted.length - 1].date;
+        endEl.value = defaultEnd;
+        customEndDate = defaultEnd;
+      }
+    }
+
     function getRawRangeSlice() {
       const sorted = getSortedEntries();
       if (activeRange === 'all') return sorted;
+      if (activeRange === 'custom') {
+        let s = customStartDate;
+        let e = customEndDate;
+        if (s && e && s > e) {
+          [s, e] = [e, s];
+        }
+        return sorted.filter(item => {
+          if (s && item.date < s) return false;
+          if (e && item.date > e) return false;
+          return true;
+        });
+      }
       return sorted.slice(-Number(activeRange));
     }
 
@@ -1289,16 +1364,24 @@
     }
 
     function renderChartsAndInsights() {
+      syncCustomDateInputsIfEmpty();
       const allSorted = getSortedEntries();
       const rawSlice = getRawRangeSlice();
       const data = getFilteredRangeEntries();
       const totals = computeTotalAverages(allSorted);
 
+      const countNote = document.getElementById('custom-range-days-count');
+      if (countNote) {
+        countNote.textContent = rawSlice.length
+          ? `${rawSlice.length} ${rawSlice.length === 1 ? 'day' : 'days'} in selected view`
+          : 'No days in selected range';
+      }
+
       const subEl = document.getElementById('chart-range-subtitle');
       if (subEl) {
         subEl.textContent = rawSlice.length
           ? `Zoom: ${getRangeLabel(activeRange)} (${rawSlice[0].date} → ${rawSlice[rawSlice.length - 1].date}) · Dashed lines = all-time average`
-          : 'Zoom from Day to Week, Month, 3M, 6M, Year & All · Dashed lines show total average';
+          : 'Zoom from Day to Week, Month, 3M, 6M, Year, All or Custom Range · Dashed lines show total average';
       }
 
       renderRangeTotalsBar(rawSlice);
@@ -1582,10 +1665,24 @@
     function renderHistoryTable(resetLimit = true) {
       if (resetLimit) historyRenderLimit = 50;
       const query = (document.getElementById('history-search-input').value || '').trim().toLowerCase();
+      let dateFrom = (document.getElementById('history-date-from')?.value || '').trim();
+      let dateTo = (document.getElementById('history-date-to')?.value || '').trim();
+      if (dateFrom && dateTo && dateFrom > dateTo) {
+        [dateFrom, dateTo] = [dateTo, dateFrom];
+      }
+
+      const clearDatesBtn = document.getElementById('history-clear-dates-btn');
+      if (clearDatesBtn) {
+        if (dateFrom || dateTo) clearDatesBtn.classList.remove('hidden');
+        else clearDatesBtn.classList.add('hidden');
+      }
+
       const allDesc = getSortedEntries().reverse();
       renderRecentImportedStrip(allDesc);
 
       let filtered = allDesc;
+      if (dateFrom) filtered = filtered.filter(e => e.date >= dateFrom);
+      if (dateTo) filtered = filtered.filter(e => e.date <= dateTo);
       if (activeColFilter === 'sleep') filtered = filtered.filter(e => typeof e.sleepScore === 'number' && e.sleepScore > 0);
       else if (activeColFilter === 'energy') filtered = filtered.filter(e => typeof e.energyScore === 'number' && e.energyScore > 0);
       else if (activeColFilter === 'steps') filtered = filtered.filter(e => typeof e.steps === 'number' && e.steps > 0);
@@ -2567,15 +2664,20 @@
 
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          activeRange = btn.dataset.range;
-          document.querySelectorAll('.range-btn').forEach(b => {
-            b.className = b === btn
-              ? 'range-btn px-2.5 py-1.5 rounded-xl font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition'
-              : 'range-btn px-2.5 py-1.5 rounded-xl font-semibold text-slate-600 dark:text-slate-300 transition';
-          });
+          setActiveRangeButtonUI(btn.dataset.range);
           renderChartsAndInsights();
         });
       });
+
+      const applyCustomRange = () => {
+        customStartDate = document.getElementById('custom-range-start').value || '';
+        customEndDate = document.getElementById('custom-range-end').value || '';
+        setActiveRangeButtonUI('custom');
+        renderChartsAndInsights();
+      };
+      document.getElementById('apply-custom-range-btn').addEventListener('click', applyCustomRange);
+      document.getElementById('custom-range-start').addEventListener('change', applyCustomRange);
+      document.getElementById('custom-range-end').addEventListener('change', applyCustomRange);
 
       document.querySelectorAll('.col-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2590,6 +2692,13 @@
       });
 
       document.getElementById('history-search-input').addEventListener('input', () => renderHistoryTable(true));
+      document.getElementById('history-date-from').addEventListener('change', () => renderHistoryTable(true));
+      document.getElementById('history-date-to').addEventListener('change', () => renderHistoryTable(true));
+      document.getElementById('history-clear-dates-btn').addEventListener('click', () => {
+        document.getElementById('history-date-from').value = '';
+        document.getElementById('history-date-to').value = '';
+        renderHistoryTable(true);
+      });
       document.getElementById('history-load-more-btn').addEventListener('click', () => {
         historyRenderLimit += 100;
         renderHistoryTable(false);
