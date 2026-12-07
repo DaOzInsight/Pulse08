@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en" class="light">
 <head>
@@ -297,7 +297,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v3.4</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v3.5</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -2293,6 +2293,10 @@
           showToast('Sync link could not be decoded — check that the full link was pasted.', 'error');
         }
       })();
+
+      // Date navigation listeners
+      document.getElementById('checkin-date').addEventListener('change', (e) => {
+        if (e.target.value) loadDayIntoForm(e.target.value);
       });
       document.getElementById('prev-day-btn').addEventListener('click', () => {
         const cur = document.getElementById('checkin-date').value || getTodayISO();
@@ -2764,6 +2768,26 @@
           showToast('All data cleared.', 'info');
         });
       });
+
+      // History table search, filter & row click to edit
+      ['history-from-date', 'history-to-date', 'history-search-input', 'history-filter-select'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderHistoryTable);
+        document.getElementById(id).addEventListener('change', renderHistoryTable);
+      });
+      document.getElementById('clear-history-dates-btn').addEventListener('click', () => {
+        document.getElementById('history-from-date').value = '';
+        document.getElementById('history-to-date').value = '';
+        renderHistoryTable();
+      });
+      document.getElementById('history-table-body').addEventListener('click', (e) => {
+        const tr = e.target.closest('tr[data-edit-date]');
+        if (!tr) return;
+        loadDayIntoForm(tr.dataset.editDate);
+        switchTab('checkin');
+      });
+
+      // Initial render on startup
+      refreshAllViews(true);
     }
 
     if (document.readyState === 'loading') {
