@@ -296,7 +296,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v3.1</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v3.2</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -2400,6 +2400,27 @@
           });
           renderTrendsAndInsights();
         });
+      });
+
+      // Bulk Importer Modal Controls
+      document.getElementById('open-importer-btn').addEventListener('click', openImporterModal);
+      document.getElementById('close-importer-modal').addEventListener('click', closeImporterModal);
+      document.getElementById('cancel-importer-btn').addEventListener('click', closeImporterModal);
+
+      document.querySelectorAll('.import-scope-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          importScope = btn.dataset.importScope;
+          document.querySelectorAll('.import-scope-btn').forEach((b) => {
+            const active = b.dataset.importScope === importScope;
+            b.className = active
+              ? 'import-scope-btn px-2.5 py-1 rounded-lg font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition'
+              : 'import-scope-btn px-2.5 py-1 rounded-lg font-semibold text-slate-600 dark:text-slate-400 transition';
+          });
+          const txt = document.getElementById('watch-paste-textarea').value;
+          if (txt.trim()) updateImporterPreview(parseBulkTextIntoRows(txt));
+        });
+      });
+
       const watchPasteEl = document.getElementById('watch-paste-textarea');
       ['input', 'change', 'keyup'].forEach((evtName) => {
         watchPasteEl.addEventListener(evtName, () => {
@@ -2437,6 +2458,17 @@
           const text = await f.text();
           const rows = parseBulkTextIntoRows(text);
           for (const r of rows) {
+            combinedMap[r.date] = { ...(combinedMap[r.date] || {}), ...r };
+          }
+        }
+        const merged = Object.values(combinedMap).sort((a, b) => a.date.localeCompare(b.date));
+        const infoBox = document.getElementById('samsung-files-detected');
+        infoBox.classList.remove('hidden');
+        infoBox.textContent = `Loaded ${files.length} file(s): ${files.map((f) => f.name).join(', ')}`;
+        updateImporterPreview(merged);
+        e.target.value = '';
+      });
+
       document.getElementById('confirm-import-watch-btn').addEventListener('click', () => {
         if (!pendingImportRows.length) {
           const txt = watchPasteEl.value;
