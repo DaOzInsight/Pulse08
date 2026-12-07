@@ -296,7 +296,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v3.2</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v3.3</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -725,6 +725,9 @@
           <button id="reset-demo-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition">
             Clear All Data
           </button>
+          <button id="copy-html-source-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-white dark:bg-slate-700 hover:opacity-90 transition">
+            Copy App HTML for GitHub
+          </button>
         </div>
       </div>
 
@@ -956,43 +959,44 @@
           sleepSum += e.sleepScore;
           sleepN++;
         }
-        if (typeof e.energyScore === 'number' && e.energyScore > 0) {
-          energySum += e.energyScore;
-          energyN++;
+      // Check if opened via a #sync= or #syncgz= browser transfer link
+      (async function checkUrlSyncHash() {
+        try {
+          const hash = window.location.hash || '';
+          if (hash.startsWith('#syncgz=')) {
+            const b64 = decodeURIComponent(hash.slice(8)).replace(/-/g, '+').replace(/_/g, '/');
+            const binary = atob(b64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            const ds = new DecompressionStream('gzip');
+            const writer = ds.writable.getWriter();
+            writer.write(bytes);
+            writer.close();
+            const decompressed = await new Response(ds.readable).text();
+            const res = restoreFromRawText(decompressed);
+            if (res.ok) {
+              history.replaceState(null, '', window.location.pathname + window.location.search);
+              refreshAllViews(true);
+              showToast(`Synced ${res.count} days from compressed link!`);
+            }
+          } else if (hash.startsWith('#sync=')) {
+            const encoded = decodeURIComponent(hash.slice(6)).replace(/-/g, '+').replace(/_/g, '/');
+            const binary = atob(encoded);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            const jsonStr = new TextDecoder().decode(bytes);
+            const res = restoreFromRawText(jsonStr);
+            if (res.ok) {
+              history.replaceState(null, '', window.location.pathname + window.location.search);
+              refreshAllViews(true);
+              showToast(`Synced ${res.count} days from link!`);
+            }
+          }
+        } catch (e) {
+          showToast('Sync link could not be decoded — check that the full link was pasted.', 'error');
         }
-        if (typeof e.steps === 'number' && e.steps >= 0) {
-          stepsSum += e.steps;
-          stepsN++;
-        }
-        if (typeof e.cyclingKm === 'number' && e.cyclingKm > 0) {
-          cycleSum += e.cyclingKm;
-          cycleDays++;
-        }
-        if (typeof e.feeling === 'number' && e.feeling > 0) {
-          feelingSum += e.feeling;
-          feelingN++;
-        }
-      }
+      })();
 
-      return {
-        sleepAvg: sleepN ? sleepSum / sleepN : null,
-        sleepN,
-        energyAvg: energyN ? energySum / energyN : null,
-        energyN,
-        stepsAvg: stepsN ? stepsSum / stepsN : null,
-        stepsTotal: stepsSum,
-        stepsN,
-        cycleTotal: cycleSum,
-        cycleAvgPerDay: list.length ? cycleSum / list.length : null,
-        cycleAvgRide: cycleDays ? cycleSum / cycleDays : null,
-        cycleDays,
-        feelingAvg: feelingN ? feelingSum / feelingN : null,
-        feelingN,
-        totalDays: list.length
-      };
-    }
-
-    function renderTopBaselineCards() {
       const all = getSortedEntries();
       document.getElementById('header-dataset-pill').textContent = `${all.length} day${all.length === 1 ? '' : 's'} loaded`;
 
@@ -2481,39 +2485,7 @@
         }
       });
       document.getElementById('confirm-import-watch-btn-top').addEventListener('click', commitPendingImport);
-
-      document.getElementById('download-standalone-app-btn').addEventListener('click', () => {
-        const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'Pulse08.html';
-        a.click();
-      });
-
-      // History / Reports Toolbar & Filters
-      ['history-from-date', 'history-to-date', 'history-search-input', 'history-filter-select'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.addEventListener('input', renderHistoryTable);
-          el.addEventListener('change', renderHistoryTable);
-        }
-      });
-
-      document.getElementById('clear-history-dates-btn').addEventListener('click', () => {
-        document.getElementById('history-from-date').value = '';
-        document.getElementById('history-to-date').value = '';
-        renderHistoryTable();
-      });
-
-      document.getElementById('history-table-body').addEventListener('click', (e) => {
-        const row = e.target.closest('tr[data-edit-date]');
-        if (!row) return;
-        loadDayIntoForm(row.dataset.editDate);
-        switchTab('checkin');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      // Copy Browser Sync Link (works across Chrome -> Samsung Internet with 0 file pickers)
+      // Copy Browser Sync Link (Gzip compressed so 1,000+ days fits easily inside Samsung Internet's URL bar)
       document.getElementById('copy-sync-link-btn').addEventListener('click', async () => {
         const allRows = getSortedEntries();
         if (!allRows.length) {
@@ -2521,28 +2493,41 @@
           return;
         }
         try {
-          // Compact array format so the URL stays super short and fast
-          const compact = allRows.map((r) => [
-            r.date,
-            r.sleepScore ?? '',
-            r.energyScore ?? '',
-            r.steps ?? '',
-            r.cyclingKm ?? '',
-            r.feeling ?? '',
-            r.notes || ''
-          ]);
           const csvCompact = 'Date,Sleep Score,Energy Score,Steps,Km Cycled,Feeling,Notes\n' +
-            compact.map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-          const bytes = new TextEncoder().encode(csvCompact);
-          let binary = '';
-          for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-          const b64 = btoa(binary);
-          // Use live GitHub Pages URL if running inside a sandboxed Gemini preview frame
+            allRows.map((r) => [
+              r.date,
+              r.sleepScore ?? '',
+              r.energyScore ?? '',
+              r.steps ?? '',
+              r.cyclingKm ?? '',
+              r.feeling ?? '',
+              `"${String(r.notes || '').replace(/"/g, '""')}"`
+            ].join(',')).join('\n');
+
           const rawHref = window.location.href.split('#')[0];
           const baseUrl = rawHref.startsWith('http') && !rawHref.includes('googleusercontent.com') && !rawHref.includes('gemini.google.com')
             ? rawHref
             : 'https://daozinsight.github.io/Pulse08/';
-          const syncUrl = `${baseUrl}#sync=${encodeURIComponent(b64)}`;
+
+          let syncUrl = '';
+          if (typeof CompressionStream !== 'undefined') {
+            const cs = new CompressionStream('gzip');
+            const writer = cs.writable.getWriter();
+            writer.write(new TextEncoder().encode(csvCompact));
+            writer.close();
+            const compressedBuf = await new Response(cs.readable).arrayBuffer();
+            const bytes = new Uint8Array(compressedBuf);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            const b64url = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            syncUrl = `${baseUrl}#syncgz=${b64url}`;
+          } else {
+            const bytes = new TextEncoder().encode(csvCompact);
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            const b64url = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            syncUrl = `${baseUrl}#sync=${b64url}`;
+          }
 
           let copied = false;
           try {
@@ -2565,13 +2550,32 @@
           }
 
           if (copied) {
-            showToast(`Copied Sync Link (${allRows.length} days)! Paste into Samsung Internet address bar.`);
+            showToast(`Copied compact Sync Link (${allRows.length} days, ${syncUrl.length.toLocaleString()} chars)!`);
           } else {
             showToast('Clipboard blocked — try Copy All for Sheets instead.', 'error');
           }
         } catch (err) {
           showToast('Could not build sync link. Try Copy All for Sheets instead.', 'error');
         }
+      });
+
+      // Copy full standalone HTML source so it can be pasted straight into GitHub index.html
+      document.getElementById('copy-html-source-btn').addEventListener('click', () => {
+        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const ta = document.createElement('textarea');
+        ta.value = fullHtml;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied full Pulse08 v3.3 HTML! Paste it into index.html on GitHub.');
+        } catch (err) {
+          showToast('Could not copy HTML automatically.', 'error');
+        }
+        ta.remove();
       });
 
       // Copy All for Direct Paste into Google Sheets
