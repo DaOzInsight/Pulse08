@@ -2505,22 +2505,38 @@
           let binary = '';
           for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
           const b64 = btoa(binary);
-          const baseUrl = window.location.href.split('#')[0];
+          // Use live GitHub Pages URL if running inside a sandboxed Gemini preview frame
+          const rawHref = window.location.href.split('#')[0];
+          const baseUrl = rawHref.startsWith('http') && !rawHref.includes('googleusercontent.com') && !rawHref.includes('gemini.google.com')
+            ? rawHref
+            : 'https://daozinsight.github.io/Pulse08/';
           const syncUrl = `${baseUrl}#sync=${encodeURIComponent(b64)}`;
 
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(syncUrl);
-          } else {
+          let copied = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(syncUrl);
+              copied = true;
+            }
+          } catch (clipErr) {}
+
+          if (!copied) {
             const ta = document.createElement('textarea');
             ta.value = syncUrl;
             ta.style.position = 'fixed';
             ta.style.opacity = '0';
             document.body.appendChild(ta);
+            ta.focus();
             ta.select();
-            document.execCommand('copy');
+            copied = document.execCommand('copy');
             ta.remove();
           }
-          showToast(`Copied Sync Link (${allRows.length} days)! Paste into Samsung Internet address bar.`);
+
+          if (copied) {
+            showToast(`Copied Sync Link (${allRows.length} days)! Paste into Samsung Internet address bar.`);
+          } else {
+            showToast('Clipboard blocked — try Copy All for Sheets instead.', 'error');
+          }
         } catch (err) {
           showToast('Could not build sync link. Try Copy All for Sheets instead.', 'error');
         }
