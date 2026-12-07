@@ -296,7 +296,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v3.3</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v3.4</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -959,44 +959,38 @@
           sleepSum += e.sleepScore;
           sleepN++;
         }
-      // Check if opened via a #sync= or #syncgz= browser transfer link
-      (async function checkUrlSyncHash() {
-        try {
-          const hash = window.location.hash || '';
-          if (hash.startsWith('#syncgz=')) {
-            const b64 = decodeURIComponent(hash.slice(8)).replace(/-/g, '+').replace(/_/g, '/');
-            const binary = atob(b64);
-            const bytes = new Uint8Array(binary.length);
-            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-            const ds = new DecompressionStream('gzip');
-            const writer = ds.writable.getWriter();
-            writer.write(bytes);
-            writer.close();
-            const decompressed = await new Response(ds.readable).text();
-            const res = restoreFromRawText(decompressed);
-            if (res.ok) {
-              history.replaceState(null, '', window.location.pathname + window.location.search);
-              refreshAllViews(true);
-              showToast(`Synced ${res.count} days from compressed link!`);
-            }
-          } else if (hash.startsWith('#sync=')) {
-            const encoded = decodeURIComponent(hash.slice(6)).replace(/-/g, '+').replace(/_/g, '/');
-            const binary = atob(encoded);
-            const bytes = new Uint8Array(binary.length);
-            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-            const jsonStr = new TextDecoder().decode(bytes);
-            const res = restoreFromRawText(jsonStr);
-            if (res.ok) {
-              history.replaceState(null, '', window.location.pathname + window.location.search);
-              refreshAllViews(true);
-              showToast(`Synced ${res.count} days from link!`);
-            }
-          }
-        } catch (e) {
-          showToast('Sync link could not be decoded — check that the full link was pasted.', 'error');
+        if (typeof e.energyScore === 'number' && e.energyScore > 0) {
+          energySum += e.energyScore;
+          energyN++;
         }
-      })();
+        if (typeof e.steps === 'number' && e.steps > 0) {
+          stepsSum += e.steps;
+          stepsN++;
+        }
+        if (typeof e.cyclingKm === 'number' && e.cyclingKm > 0) {
+          cycleSum += e.cyclingKm;
+          cycleDays++;
+        }
+        if (typeof e.feeling === 'number' && e.feeling > 0) {
+          feelingSum += e.feeling;
+          feelingN++;
+        }
+      }
 
+      return {
+        sleepAvg: sleepN ? sleepSum / sleepN : null,
+        energyAvg: energyN ? energySum / energyN : null,
+        stepsAvg: stepsN ? stepsSum / stepsN : null,
+        stepsTotal: stepsSum,
+        stepsN,
+        cycleTotal: cycleSum,
+        cycleDays,
+        cycleAvgPerDay: list.length ? cycleSum / list.length : 0,
+        feelingAvg: feelingN ? feelingSum / feelingN : null
+      };
+    }
+
+    function renderTopBaselineCards() {
       const all = getSortedEntries();
       document.getElementById('header-dataset-pill').textContent = `${all.length} day${all.length === 1 ? '' : 's'} loaded`;
 
@@ -2261,43 +2255,43 @@
       // Load saved health data
       loadEntries();
 
-      // Check if opened via a #sync= browser transfer link (bypasses Samsung Internet file picker limits)
-      try {
-        const hash = window.location.hash || '';
-        if (hash.startsWith('#sync=')) {
-          const encoded = decodeURIComponent(hash.slice(6));
-          const binary = atob(encoded);
-          const bytes = new Uint8Array(binary.length);
-          for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-          const jsonStr = new TextDecoder().decode(bytes);
-          const res = restoreFromRawText(jsonStr);
-          if (res.ok) {
-            history.replaceState(null, '', window.location.pathname + window.location.search);
-            setTimeout(() => showToast(`Synced ${res.count} days from link!`), 150);
+      // Check if opened via a #sync= or #syncgz= browser transfer link
+      (async function checkUrlSyncHash() {
+        try {
+          const hash = window.location.hash || '';
+          if (hash.startsWith('#syncgz=')) {
+            const b64 = decodeURIComponent(hash.slice(8)).replace(/-/g, '+').replace(/_/g, '/');
+            const binary = atob(b64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            const ds = new DecompressionStream('gzip');
+            const writer = ds.writable.getWriter();
+            writer.write(bytes);
+            writer.close();
+            const decompressed = await new Response(ds.readable).text();
+            const res = restoreFromRawText(decompressed);
+            if (res.ok) {
+              history.replaceState(null, '', window.location.pathname + window.location.search);
+              refreshAllViews(true);
+              showToast(`Synced ${res.count} days from compressed link!`);
+            }
+          } else if (hash.startsWith('#sync=')) {
+            const encoded = decodeURIComponent(hash.slice(6)).replace(/-/g, '+').replace(/_/g, '/');
+            const binary = atob(encoded);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            const jsonStr = new TextDecoder().decode(bytes);
+            const res = restoreFromRawText(jsonStr);
+            if (res.ok) {
+              history.replaceState(null, '', window.location.pathname + window.location.search);
+              refreshAllViews(true);
+              showToast(`Synced ${res.count} days from link!`);
+            }
           }
+        } catch (e) {
+          showToast('Sync link could not be decoded — check that the full link was pasted.', 'error');
         }
-      } catch (e) {}
-
-      const all = getSortedEntries();
-      const initialDate = all.length ? all[all.length - 1].date : getTodayISO();
-      if (all.length) {
-        customRangeStart = all[0].date;
-        customRangeEnd = all[all.length - 1].date;
-        document.getElementById('custom-range-start').value = customRangeStart;
-        document.getElementById('custom-range-end').value = customRangeEnd;
-      }
-
-      loadDayIntoForm(initialDate);
-      refreshAllViews(false);
-
-      // Tab navigation
-      document.querySelectorAll('.nav-tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
-
-      // Date navigation in Daily Log
-      document.getElementById('checkin-date').addEventListener('change', (e) => {
-        if (e.target.value) loadDayIntoForm(e.target.value);
+      })();
       });
       document.getElementById('prev-day-btn').addEventListener('click', () => {
         const cur = document.getElementById('checkin-date').value || getTodayISO();
@@ -2571,7 +2565,7 @@
         ta.select();
         try {
           document.execCommand('copy');
-          showToast('Copied full Pulse08 v3.3 HTML! Paste it into index.html on GitHub.');
+          showToast('Copied full Pulse08 v3.4 HTML! Paste it into index.html on GitHub.');
         } catch (err) {
           showToast('Could not copy HTML automatically.', 'error');
         }
