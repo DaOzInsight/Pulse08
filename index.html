@@ -658,7 +658,7 @@
           </button>
           <label class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
             Restore JSON
-            <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+            <input id="import-json-input" type="file" accept=".json,.txt,.csv,application/json,text/plain,*/*" class="hidden" />
           </label>
           <button id="reset-demo-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition">
             Clear All Data
@@ -2231,76 +2231,76 @@
 
       // History / Reports Toolbar & Filters
       ['history-from-date', 'history-to-date', 'history-search-input', 'history-filter-select'].forEach((id) => {
-        document.getElementById(id).addEventListener('input', renderHistoryTable);
-      });
-      document.getElementById('clear-history-dates-btn').addEventListener('click', () => {
-        document.getElementById('history-from-date').value = '';
-        document.getElementById('history-to-date').value = '';
-        renderHistoryTable();
-      });
-
-      document.getElementById('history-table-body').addEventListener('click', (e) => {
-        const tr = e.target.closest('tr[data-edit-date]');
-        if (!tr) return;
-        loadDayIntoForm(tr.dataset.editDate);
-        switchTab('checkin');
-      });
-
-      // Copy for Google Sheets
-      document.getElementById('copy-sheets-btn').addEventListener('click', () => {
-        const rows = getSortedEntries();
-        const header = ['Date', 'Energy Score', 'Sleep Score', 'Steps', 'Km Cycled', 'Feeling', 'Notes'].join('\t');
-        const body = rows
-          .map((r) =>
-            [r.date, r.energyScore ?? '', r.sleepScore ?? '', r.steps ?? '', r.cyclingKm ?? '', r.feeling ?? '', (r.notes || '').replace(/\t|\n/g, ' ')].join('\t')
-          )
-          .join('\n');
-        const ta = document.createElement('textarea');
-        ta.value = header + '\n' + body;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        showToast(`Copied ${rows.length} rows for Google Sheets!`);
-      });
-
-      // Download CSV
-      document.getElementById('export-csv-btn').addEventListener('click', () => {
-        const rows = getSortedEntries();
-        const header = 'Date,energy score,sleep score,nr steps,Km cycled,feeling,notes\n';
-        const body = rows
-          .map((r) => `${r.date},${r.energyScore ?? ''},${r.sleepScore ?? ''},${r.steps ?? ''},${r.cyclingKm ?? ''},${r.feeling ?? ''},"${(r.notes || '').replace(/"/g, '""')}"`)
-          .join('\n');
-        const blob = new Blob([header + body], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `pulse08_export_${getTodayISO()}.csv`;
-        a.click();
-      });
-
-      // Backup JSON
-      document.getElementById('export-json-btn').addEventListener('click', () => {
-        const blob = new Blob([JSON.stringify(entriesMap, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `pulse08_backup_${getTodayISO()}.json`;
-        a.click();
-      });
-
-      // Restore JSON
+      // Restore JSON (resilient to BOM, array/wrapped JSON formats, and Android file picker quirks)
       document.getElementById('import-json-input').addEventListener('change', async (e) => {
-        const file = e.target.files?.[0];
+        const input = e.target;
+        const file = input.files?.[0];
         if (!file) return;
         try {
-          const parsed = JSON.parse(await file.text());
-          if (parsed && typeof parsed === 'object') {
-            entriesMap = { ...entriesMap, ...parsed };
+          const rawText = await file.text();
+          // Strip UTF-8 BOM & leading/trailing whitespace
+          const cleaned = rawText.replace(/^\uFEFF/, '').trim();
+          if (!cleaned) {
+            showToast('That file is empty (0 bytes). Check your Downloads folder.', 'error');
+            input.value = '';
+            return;
+          }
+
+          let restoredCount = 0;
+          if (cleaned.startsWith('{') || cleaned.startsWith('[')) {
+            const parsed = JSON.parse(cleaned);
+            const candidate = Array.isArray(parsed)
+              ? parsed
+              : parsed.entries && typeof parsed.entries === 'object'
+              ? parsed.entries
+              : parsed.data && typeof parsed.data === 'object'
+              ? parsed.data
+              : parsed;
+
+            const list = Array.isArray(candidate) ? candidate : Object.values(candidate);
+            for (const item of list) {
+              if (!item || typeof item !== 'object') continue;
+              const iso = parseFlexibleDate(item.date || item.day || item.Date);
+              if (!iso) continue;
+              const prev = entriesMap[iso] || { date: iso };
+              entriesMap[iso] = {
+                ...prev,
+                date: iso,
+                sleepScore: item.sleepScore ?? item.sleep_score ?? prev.sleepScore ?? null,
+                energyScore: item.energyScore ?? item.energy_score ?? prev.energyScore ?? null,
+                steps: item.steps ?? item.nr_steps ?? prev.steps ?? null,
+                cyclingKm: item.cyclingKm ?? item.cycling_km ?? item.km_cycled ?? prev.cyclingKm ?? null,
+                feeling: item.feeling ?? prev.feeling ?? null,
+                notes: item.notes ?? prev.notes ?? '',
+                updatedAt: item.updatedAt || new Date().toISOString()
+              };
+              restoredCount++;
+            }
+          } else {
+            // Fallback if a CSV/TSV backup file was selected
+            const rows = parseBulkTextIntoRows(cleaned);
+            for (const row of rows) {
+              const prev = entriesMap[row.date] || { date: row.date };
+              entriesMap[row.date] = {
+                ...prev,
+                ...Object.fromEntries(Object.entries(row).filter(([_, v]) => v !== undefined && v !== null && v !== '')),
+                updatedAt: new Date().toISOString()
+              };
+              restoredCount++;
+            }
+          }
+
+          if (restoredCount > 0) {
             saveEntries();
             refreshAllViews(true);
-            showToast('JSON backup restored!');
+            showToast(`Restored ${restoredCount} day${restoredCount === 1 ? '' : 's'}!`);
+          } else {
+            showToast('No valid dated entries found inside that file.', 'error');
           }
         } catch (err) {
-          showToast('Invalid JSON backup file.', 'error');
+          showToast(`Could not read backup (${err.message || 'invalid format'}).`, 'error');
+        } finally {
+          input.value = '';
         }
       });
 
