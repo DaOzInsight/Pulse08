@@ -131,14 +131,14 @@
     </div>
   </div>
 
-  <!-- Restore JSON Modal (File Picker + Direct Paste Fallback for Samsung Internet) -->
+  <!-- Restore JSON Modal (Zero-Lag Clipboard Read + File Picker + Fallback Paste) -->
   <div id="restore-json-modal" class="fixed inset-0 z-[55] hidden pointer-events-none items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl max-w-lg w-full p-5 space-y-4">
       <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
         <div>
           <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Backup Restore</span>
           <h3 class="text-base font-bold text-slate-900 dark:text-white mt-1">Restore JSON Backup</h3>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pick your <code class="text-indigo-600 dark:text-indigo-400">pulse08_backup.json</code> file or paste its text directly below.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Fast, zero-freeze restore from Clipboard or File.</p>
         </div>
         <button id="close-restore-json-modal" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -147,9 +147,21 @@
         </button>
       </div>
 
+      <!-- Fast Option A: Direct Clipboard Import (Bypasses Mobile Textarea Lag) -->
+      <div class="p-3.5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs">
+          <p class="font-bold text-indigo-900 dark:text-indigo-200">Option 1 (Fastest — No Keyboard Freeze): Direct Clipboard</p>
+          <p class="text-slate-600 dark:text-slate-300 mt-0.5">After copying the JSON, tap this button to restore straight from memory.</p>
+        </div>
+        <button id="read-clipboard-json-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white shadow-sm transition shrink-0">
+          Restore from Clipboard
+        </button>
+      </div>
+
+      <!-- Option B: Choose JSON File -->
       <div class="p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div class="text-xs">
-          <p class="font-bold text-emerald-900 dark:text-emerald-200">Option 1: Choose JSON File</p>
+          <p class="font-bold text-emerald-900 dark:text-emerald-200">Option 2: Choose JSON File</p>
           <p class="text-slate-600 dark:text-slate-300 mt-0.5">Pick from <strong>My Files → Downloads</strong>.</p>
         </div>
         <button id="pick-json-file-btn" type="button" onclick="document.getElementById('import-json-input').click()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition shrink-0">
@@ -157,12 +169,13 @@
         </button>
       </div>
 
+      <!-- Option C: Lightweight Fallback Text Box (Spellcheck Disabled) -->
       <div class="space-y-2">
         <label for="paste-json-textarea" class="block text-xs font-bold text-slate-700 dark:text-slate-300">
-          Option 2: Paste JSON Text Directly (100% Samsung-Proof)
+          Option 3: Manual Paste Box (If Clipboard Permission is Blocked)
         </label>
-        <textarea id="paste-json-textarea" rows="5" placeholder='Open your .json file, Select All, Copy, and Paste here (starts with { "2026-...": ... })' class="w-full p-3 rounded-2xl text-xs font-mono bg-slate-50 dark:bg-slate-800/80 border-2 border-emerald-300 dark:border-emerald-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
-        <p id="paste-json-status" class="text-[11px] text-slate-500 dark:text-slate-400">Ready for file or pasted JSON text.</p>
+        <textarea id="paste-json-textarea" rows="3" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder='Paste JSON here — it will auto-import immediately without lagging...' class="w-full p-3 rounded-2xl text-xs font-mono bg-slate-50 dark:bg-slate-800/80 border-2 border-emerald-300 dark:border-emerald-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        <p id="paste-json-status" class="text-[11px] text-slate-500 dark:text-slate-400">Ready for clipboard, file, or pasted JSON.</p>
       </div>
 
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -258,7 +271,7 @@
             Re-Scan Text
           </button>
         </div>
-        <textarea id="watch-paste-textarea" rows="4" placeholder="Copy your Google Sheets rows (B2:F1070), long-press here, and tap 'Paste'..." class="w-full p-3 rounded-2xl text-xs font-mono bg-slate-50 dark:bg-slate-800/80 border-2 border-indigo-300 dark:border-indigo-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <textarea id="watch-paste-textarea" rows="4" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Copy your Google Sheets rows (B2:F1070), long-press here, and tap 'Paste'..." class="w-full p-3 rounded-2xl text-xs font-mono bg-slate-50 dark:bg-slate-800/80 border-2 border-indigo-300 dark:border-indigo-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
       </div>
 
       <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-800">
@@ -283,7 +296,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v2.8</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v3.0</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -693,6 +706,9 @@
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Copy rows straight back into your Google Sheet or save a full JSON backup.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="copy-sync-link-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white shadow-sm transition">
+            Copy Browser Sync Link
+          </button>
           <button id="copy-sheets-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
             Copy All for Direct Paste into Sheets
           </button>
@@ -1477,8 +1493,10 @@
         // Trend line
         svgHtml += `<line x1="${scaleX(minX)}" y1="${scaleY(yAtMinX)}" x2="${scaleX(maxX)}" y2="${scaleY(yAtMaxX)}" stroke="#6366f1" stroke-dasharray="6,4" stroke-width="2" />`;
 
-        // Scatter points
-        for (const p of validPoints) {
+        // Scatter points (cap rendered SVG circles at 450 for instant mobile performance)
+        const stepSample = Math.max(1, Math.ceil(validPoints.length / 450));
+        for (let idx = 0; idx < validPoints.length; idx += stepSample) {
+          const p = validPoints[idx];
           const xVal = isCycling ? p.prevCycling : p.prevSteps;
           const cx = scaleX(xVal);
           const cy = scaleY(p.sleepScore);
@@ -1888,13 +1906,17 @@
             if (!item || typeof item !== 'object') continue;
             const iso = parseFlexibleDate(item.date || item.day || item.Date || key);
             if (!iso) continue;
+            let importedFeeling = item.feeling ?? null;
+            if ((item.feeling === undefined || item.feeling === null) && typeof item.feelingRating === 'number') {
+              importedFeeling = item.feelingRating <= 5 ? item.feelingRating * 2 : item.feelingRating;
+            }
             out.push({
               date: iso,
               sleepScore: toNumOrNull(item.sleepScore ?? item.sleep_score),
               energyScore: toNumOrNull(item.energyScore ?? item.energy_score),
               steps: toNumOrNull(item.steps ?? item.nr_steps),
               cyclingKm: toNumOrNull(item.cyclingKm ?? item.cycling_km ?? item.km_cycled),
-              feeling: toNumOrNull(item.feeling),
+              feeling: toNumOrNull(importedFeeling),
               notes: item.notes || ''
             });
           }
@@ -2073,7 +2095,7 @@
 
     function openRestoreJsonModal() {
       const modal = document.getElementById('restore-json-modal');
-      document.getElementById('paste-json-status').textContent = 'Ready for file or pasted JSON text.';
+      document.getElementById('paste-json-status').textContent = 'Ready for clipboard, file, or pasted JSON.';
       modal.classList.remove('hidden', 'pointer-events-none');
       modal.classList.add('flex');
     }
@@ -2085,14 +2107,31 @@
     }
 
     function restoreFromRawText(rawText) {
-      const cleaned = String(rawText || '').replace(/^\uFEFF/, '').trim();
+      let cleaned = String(rawText || '').replace(/^\uFEFF/, '').trim();
       if (!cleaned) {
-        return { ok: false, msg: 'File or text box is empty. Open your .json file, Copy all text, and Paste it into Option 2 above.' };
+        return { ok: false, msg: 'Clipboard or text box is empty. Copy the JSON first, then tap Restore from Clipboard.' };
       }
       try {
         let restoredCount = 0;
         if (cleaned.startsWith('{') || cleaned.startsWith('[')) {
-          const parsed = JSON.parse(cleaned);
+          let parsed;
+          try {
+            parsed = JSON.parse(cleaned);
+          } catch (firstErr) {
+            // Auto-repair if mobile clipboard or upload clipped the tail of the JSON
+            const lastCompleteObj = cleaned.lastIndexOf('}');
+            if (lastCompleteObj > 0) {
+              const trimmed = cleaned.slice(0, lastCompleteObj + 1);
+              for (const suffix of ['}', '}}', ']}', ']']) {
+                try {
+                  parsed = JSON.parse(trimmed + suffix);
+                  break;
+                } catch (e) {}
+              }
+            }
+            if (!parsed) throw firstErr;
+          }
+
           const candidate = Array.isArray(parsed)
             ? parsed
             : parsed.entries && typeof parsed.entries === 'object'
@@ -2110,6 +2149,11 @@
             const iso = parseFlexibleDate(item.date || item.day || item.Date || key);
             if (!iso) continue;
             const prev = entriesMap[iso] || { date: iso };
+            // Convert legacy 1-5 feelingRating to 1-10 feeling scale if present
+            let importedFeeling = item.feeling ?? prev.feeling ?? null;
+            if ((item.feeling === undefined || item.feeling === null) && typeof item.feelingRating === 'number') {
+              importedFeeling = item.feelingRating <= 5 ? item.feelingRating * 2 : item.feelingRating;
+            }
             entriesMap[iso] = {
               ...prev,
               date: iso,
@@ -2117,7 +2161,7 @@
               energyScore: item.energyScore ?? item.energy_score ?? prev.energyScore ?? null,
               steps: item.steps ?? item.nr_steps ?? prev.steps ?? null,
               cyclingKm: item.cyclingKm ?? item.cycling_km ?? item.km_cycled ?? prev.cyclingKm ?? null,
-              feeling: item.feeling ?? prev.feeling ?? null,
+              feeling: importedFeeling,
               notes: item.notes ?? prev.notes ?? '',
               updatedAt: item.updatedAt || new Date().toISOString()
             };
@@ -2138,7 +2182,7 @@
 
         if (restoredCount > 0) {
           saveEntries();
-          refreshAllViews(true);
+          setTimeout(() => refreshAllViews(true), 20);
           return { ok: true, count: restoredCount };
         }
         return { ok: false, msg: 'No valid dated entries found in that JSON.' };
@@ -2177,10 +2221,13 @@
 
     function refreshAllViews(reloadForm = false) {
       renderTopBaselineCards();
-      renderTrendsAndInsights();
-      renderHistoryTable();
+      const insightsVisible = !document.getElementById('panel-insights').classList.contains('hidden');
+      const historyVisible = !document.getElementById('panel-history').classList.contains('hidden');
+      if (insightsVisible) renderTrendsAndInsights();
+      if (historyVisible) renderHistoryTable();
       if (reloadForm) {
-        const curDate = document.getElementById('checkin-date').value || getTodayISO();
+        const all = getSortedEntries();
+        const curDate = all.length ? all[all.length - 1].date : (document.getElementById('checkin-date').value || getTodayISO());
         loadDayIntoForm(curDate);
       }
     }
@@ -2209,6 +2256,23 @@
 
       // Load saved health data
       loadEntries();
+
+      // Check if opened via a #sync= browser transfer link (bypasses Samsung Internet file picker limits)
+      try {
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#sync=')) {
+          const encoded = decodeURIComponent(hash.slice(6));
+          const binary = atob(encoded);
+          const bytes = new Uint8Array(binary.length);
+          for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+          const jsonStr = new TextDecoder().decode(bytes);
+          const res = restoreFromRawText(jsonStr);
+          if (res.ok) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+            setTimeout(() => showToast(`Synced ${res.count} days from link!`), 150);
+          }
+        }
+      } catch (e) {}
 
       const all = getSortedEntries();
       const initialDate = all.length ? all[all.length - 1].date : getTodayISO();
@@ -2417,6 +2481,51 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
+      // Copy Browser Sync Link (works across Chrome -> Samsung Internet with 0 file pickers)
+      document.getElementById('copy-sync-link-btn').addEventListener('click', async () => {
+        const allRows = getSortedEntries();
+        if (!allRows.length) {
+          showToast('No entries to sync yet.', 'info');
+          return;
+        }
+        try {
+          // Compact array format so the URL stays super short and fast
+          const compact = allRows.map((r) => [
+            r.date,
+            r.sleepScore ?? '',
+            r.energyScore ?? '',
+            r.steps ?? '',
+            r.cyclingKm ?? '',
+            r.feeling ?? '',
+            r.notes || ''
+          ]);
+          const csvCompact = 'Date,Sleep Score,Energy Score,Steps,Km Cycled,Feeling,Notes\n' +
+            compact.map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+          const bytes = new TextEncoder().encode(csvCompact);
+          let binary = '';
+          for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+          const b64 = btoa(binary);
+          const baseUrl = window.location.href.split('#')[0];
+          const syncUrl = `${baseUrl}#sync=${encodeURIComponent(b64)}`;
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(syncUrl);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = syncUrl;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast(`Copied Sync Link (${allRows.length} days)! Paste into Samsung Internet address bar.`);
+        } catch (err) {
+          showToast('Could not build sync link. Try Copy All for Sheets instead.', 'error');
+        }
+      });
+
       // Copy All for Direct Paste into Google Sheets
       document.getElementById('copy-sheets-btn').addEventListener('click', () => {
         const allRows = getSortedEntries();
@@ -2497,17 +2606,65 @@
         showToast(`Backed up ${allRows.length} days to JSON.`);
       });
 
-      // Restore JSON (Modal + File Picker + Direct Paste Fallback)
+      // Restore JSON (Zero-Lag Direct Clipboard + File Picker + Instant Auto-Import Paste)
       document.getElementById('restore-json-btn').addEventListener('click', openRestoreJsonModal);
       document.getElementById('close-restore-json-modal').addEventListener('click', closeRestoreJsonModal);
       document.getElementById('cancel-restore-json-btn').addEventListener('click', closeRestoreJsonModal);
 
+      // Direct Clipboard Read (never renders huge text into mobile keyboard)
+      document.getElementById('read-clipboard-json-btn').addEventListener('click', async () => {
+        const statusEl = document.getElementById('paste-json-status');
+        statusEl.textContent = 'Reading clipboard directly in memory...';
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.readText) {
+            throw new Error('Clipboard API blocked in this preview frame');
+          }
+          const clipText = await navigator.clipboard.readText();
+          const res = restoreFromRawText(clipText);
+          if (res.ok) {
+            closeRestoreJsonModal();
+            showToast(`Restored ${res.count} day${res.count === 1 ? '' : 's'} from clipboard!`);
+          } else {
+            statusEl.textContent = res.msg;
+            statusEl.className = 'text-[11px] font-semibold text-rose-600 dark:text-rose-400';
+            showToast(res.msg, 'error');
+          }
+        } catch (err) {
+          statusEl.textContent = 'Browser blocked one-tap clipboard read — tap inside Option 3 below and choose Paste (it will auto-import cleanly without lagging).';
+          statusEl.className = 'text-[11px] font-semibold text-amber-600 dark:text-amber-400';
+          document.getElementById('paste-json-textarea').focus();
+        }
+      });
+
+      // Intercept paste event directly so huge JSON never stays rendered inside the mobile textarea
+      const pasteTextarea = document.getElementById('paste-json-textarea');
+      pasteTextarea.addEventListener('paste', (e) => {
+        const pasted = e.clipboardData?.getData('text');
+        if (pasted && pasted.trim().length > 20) {
+          e.preventDefault();
+          const statusEl = document.getElementById('paste-json-status');
+          statusEl.textContent = `Processing ${pasted.length.toLocaleString()} pasted characters...`;
+          setTimeout(() => {
+            const res = restoreFromRawText(pasted);
+            if (res.ok) {
+              pasteTextarea.value = '';
+              closeRestoreJsonModal();
+              showToast(`Restored ${res.count} day${res.count === 1 ? '' : 's'}!`);
+            } else {
+              statusEl.textContent = res.msg;
+              statusEl.className = 'text-[11px] font-semibold text-rose-600 dark:text-rose-400';
+              showToast(res.msg, 'error');
+            }
+          }, 10);
+        }
+      });
+
       document.getElementById('confirm-paste-json-btn').addEventListener('click', () => {
-        const txt = document.getElementById('paste-json-textarea').value;
+        const txt = pasteTextarea.value;
         const res = restoreFromRawText(txt);
         const statusEl = document.getElementById('paste-json-status');
         if (res.ok) {
-          document.getElementById('paste-json-textarea').value = '';
+          pasteTextarea.value = '';
           closeRestoreJsonModal();
           showToast(`Restored ${res.count} day${res.count === 1 ? '' : 's'}!`);
         } else {
