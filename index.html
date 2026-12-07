@@ -2231,6 +2231,107 @@
 
       // History / Reports Toolbar & Filters
       ['history-from-date', 'history-to-date', 'history-search-input', 'history-filter-select'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', renderHistoryTable);
+          el.addEventListener('change', renderHistoryTable);
+        }
+      });
+
+      document.getElementById('clear-history-dates-btn').addEventListener('click', () => {
+        document.getElementById('history-from-date').value = '';
+        document.getElementById('history-to-date').value = '';
+        renderHistoryTable();
+      });
+
+      document.getElementById('history-table-body').addEventListener('click', (e) => {
+        const row = e.target.closest('tr[data-edit-date]');
+        if (!row) return;
+        loadDayIntoForm(row.dataset.editDate);
+        switchTab('checkin');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Copy All for Direct Paste into Google Sheets
+      document.getElementById('copy-sheets-btn').addEventListener('click', () => {
+        const allRows = getSortedEntries();
+        if (!allRows.length) {
+          showToast('No entries to copy yet.', 'info');
+          return;
+        }
+        const header = ['Date', 'Energy Score', 'Sleep Score', 'Steps', 'Km Cycled', 'Feeling', 'Notes'].join('\t');
+        const body = allRows
+          .map((r) =>
+            [
+              r.date,
+              r.energyScore ?? '',
+              r.sleepScore ?? '',
+              r.steps ?? '',
+              r.cyclingKm ?? '',
+              r.feeling ?? '',
+              (r.notes || '').replace(/\t|\r?\n/g, ' ')
+            ].join('\t')
+          )
+          .join('\n');
+        const tsv = `${header}\n${body}`;
+
+        const ta = document.createElement('textarea');
+        ta.value = tsv;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Copied ${allRows.length} rows! Paste directly into Google Sheets.`);
+        } catch (err) {
+          showToast('Could not copy automatically. Try Download .CSV instead.', 'error');
+        }
+        ta.remove();
+      });
+
+      // Download .CSV
+      document.getElementById('export-csv-btn').addEventListener('click', () => {
+        const allRows = getSortedEntries();
+        if (!allRows.length) {
+          showToast('No entries to export yet.', 'info');
+          return;
+        }
+        const header = 'Date,Energy Score,Sleep Score,Steps,Km Cycled,Feeling,Notes';
+        const csvLines = allRows.map((r) =>
+          [
+            r.date,
+            r.energyScore ?? '',
+            r.sleepScore ?? '',
+            r.steps ?? '',
+            r.cyclingKm ?? '',
+            r.feeling ?? '',
+            `"${String(r.notes || '').replace(/"/g, '""')}"`
+          ].join(',')
+        );
+        const blob = new Blob([`${header}\n${csvLines.join('\n')}`], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `pulse08_export_${getTodayISO()}.csv`;
+        a.click();
+        showToast('CSV downloaded.');
+      });
+
+      // Backup JSON
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const count = Object.keys(entriesMap).length;
+        if (!count) {
+          showToast('No entries to back up yet.', 'info');
+          return;
+        }
+        const blob = new Blob([JSON.stringify(entriesMap, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `pulse08_backup_${getTodayISO()}.json`;
+        a.click();
+        showToast(`Backed up ${count} days to JSON.`);
+      });
+
       // Restore JSON (resilient to BOM, array/wrapped JSON formats, and Android file picker quirks)
       document.getElementById('import-json-input').addEventListener('change', async (e) => {
         const input = e.target;
