@@ -653,6 +653,26 @@
 
       <!-- Correlation Cards -->
       <div id="correlation-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+      <!-- Previous-Day Activity -> Next-Night Sleep Correlation Panel -->
+      <div id="prev-day-sleep-correlation-panel" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-violet-500/15 text-violet-700 dark:text-violet-300">Lag Correlation (Day D−1 → Night D)</span>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">How Yesterday's Activity Affects Tonight's Sleep</h3>
+            </div>
+            <p id="prev-day-corr-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Compares each night's Sleep Score against the exact previous calendar day's Steps &amp; Km Cycled
+            </p>
+          </div>
+          <span id="prev-day-corr-sample-badge" class="self-start sm:self-center px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            0 paired days
+          </span>
+        </div>
+
+        <div id="prev-day-corr-cards" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5"></div>
+      </div>
     </section>
 
     <!-- ========================================== -->
@@ -1389,6 +1409,213 @@
       renderWatchChart(data, totals);
       renderActivityChart(data, totals);
       renderCorrelationCards(allSorted);
+      renderPreviousDaySleepCorrelation(allSorted);
+    }
+
+    function computePearsonCorrelation(pairs) {
+      if (!pairs || pairs.length < 3) return null;
+      const n = pairs.length;
+      let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0, sumY2 = 0;
+      for (const [x, y] of pairs) {
+        sumX += x;
+        sumY += y;
+        sumXY += x * y;
+        sumX2 += x * x;
+        sumY2 += y * y;
+      }
+      const num = n * sumXY - sumX * sumY;
+      const den = Math.sqrt((n * sumX2 - sumX * sumX) * (n * sumY2 - sumY * sumY));
+      if (!den || isNaN(den)) return 0;
+      return Math.max(-1, Math.min(1, num / den));
+    }
+
+    function describeCorrelationR(r) {
+      if (r === null || isNaN(r)) {
+        return { label: 'Need 3+ paired days', badgeClass: 'bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300', rText: '—' };
+      }
+      const absR = Math.abs(r);
+      const sign = r > 0.02 ? '+' : '';
+      const rText = `r = ${sign}${r.toFixed(2)}`;
+      if (absR < 0.12) {
+        return { label: 'Neutral / Minimal Link', badgeClass: 'bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200', rText };
+      }
+      if (r >= 0.35) {
+        return { label: 'Strong Positive Boost', badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', rText };
+      }
+      if (r >= 0.12) {
+        return { label: 'Mild Positive Boost', badgeClass: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300', rText };
+      }
+      if (r <= -0.35) {
+        return { label: 'Strong Fatigue Dip', badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', rText };
+      }
+      return { label: 'Mild Fatigue Dip', badgeClass: 'bg-amber-500/15 text-amber-700 dark:text-amber-300', rText };
+    }
+
+    function renderPreviousDaySleepCorrelation(allSorted) {
+      const cardsWrap = document.getElementById('prev-day-corr-cards');
+      const sampleBadge = document.getElementById('prev-day-corr-sample-badge');
+      const subtitleEl = document.getElementById('prev-day-corr-subtitle');
+      if (!cardsWrap) return;
+
+      // Pair each day D (with Sleep Score) to exact calendar yesterday (D - 1)
+      const paired = [];
+      for (const today of allSorted) {
+        if (typeof today.sleepScore !== 'number' || isNaN(today.sleepScore) || today.sleepScore <= 0) continue;
+        const prevDate = shiftISODate(today.date, -1);
+        const yesterday = entriesMap[prevDate];
+        if (!yesterday) continue;
+
+        const prevSteps = typeof yesterday.steps === 'number' && !isNaN(yesterday.steps) && yesterday.steps > 0 ? yesterday.steps : null;
+        const prevKm = typeof yesterday.cyclingKm === 'number' && !isNaN(yesterday.cyclingKm) && yesterday.cyclingKm > 0 ? yesterday.cyclingKm : 0;
+        const hasPrevSteps = prevSteps !== null;
+        const hasPrevCycling = prevKm > 0;
+        if (!hasPrevSteps && !hasPrevCycling) continue;
+
+        // Combined equivalent load: steps + (1 km cycled ≈ 300 step-equivalents of aerobic load)
+        const combinedLoad = (prevSteps || 0) + Math.round(prevKm * 300);
+
+        paired.push({
+          date: today.date,
+          prevDate,
+          sleepScore: today.sleepScore,
+          energyScore: typeof today.energyScore === 'number' && today.energyScore > 0 ? today.energyScore : null,
+          prevSteps,
+          prevKm,
+          hasPrevSteps,
+          hasPrevCycling,
+          combinedLoad
+        });
+      }
+
+      sampleBadge.textContent = `${paired.length} paired ${paired.length === 1 ? 'night' : 'nights'}`;
+
+      if (paired.length === 0) {
+        subtitleEl.textContent = 'Needs consecutive days where yesterday has Steps or Km Cycled and today has a Sleep Score.';
+        cardsWrap.innerHTML = `
+          <div class="col-span-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70 text-xs text-slate-500 dark:text-slate-400">
+            No consecutive Day → Next-Night pairs found yet. Once you have at least 2 back-to-back days with activity yesterday and Sleep Score today, your personal sleep-response breakdown appears here.
+          </div>
+        `;
+        return;
+      }
+
+      subtitleEl.textContent = `Analyzed ${paired.length} back-to-back pairs (${paired[0].prevDate} → ${paired[paired.length - 1].date}) linking yesterday's movement to tonight's Sleep Score.`;
+
+      const avgSleep = (arr) => arr.length ? Math.round(arr.reduce((a, b) => a + b.sleepScore, 0) / arr.length) : null;
+      const avgEnergy = (arr) => {
+        const eVals = arr.filter(x => x.energyScore !== null);
+        return eVals.length ? Math.round(eVals.reduce((a, b) => a + b.energyScore, 0) / eVals.length) : null;
+      };
+      const overallPairedSleep = avgSleep(paired);
+
+      const renderTierRow = (label, subset) => {
+        const s = avgSleep(subset);
+        const e = avgEnergy(subset);
+        if (s === null) {
+          return `
+            <div class="flex items-center justify-between text-xs py-1.5 border-b border-slate-100 dark:border-slate-800 last:border-0 text-slate-400">
+              <span>${escapeHtml(label)}</span>
+              <span>No days</span>
+            </div>
+          `;
+        }
+        const diff = overallPairedSleep !== null ? s - overallPairedSleep : 0;
+        const diffTag = diff > 0
+          ? `<span class="text-emerald-600 dark:text-emerald-400 font-bold">(+${diff})</span>`
+          : (diff < 0 ? `<span class="text-amber-600 dark:text-amber-400 font-bold">(${diff})</span>` : `<span class="text-slate-400">(0)</span>`);
+        const energyNote = e !== null ? ` · ⚡${e}` : '';
+        return `
+          <div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-slate-100 dark:border-slate-800 last:border-0">
+            <span class="text-slate-600 dark:text-slate-300 font-medium">${escapeHtml(label)} <span class="text-[10px] text-slate-400">(${subset.length}d)</span></span>
+            <span class="font-bold text-slate-900 dark:text-white whitespace-nowrap">🌙 ${s} ${diffTag}<span class="text-[11px] font-normal text-slate-400">${energyNote}</span></span>
+          </div>
+        `;
+      };
+
+      // Card 1: Yesterday's Steps -> Tonight's Sleep
+      const stepPairs = paired.filter(p => p.hasPrevSteps);
+      const stepR = computePearsonCorrelation(stepPairs.map(p => [p.prevSteps, p.sleepScore]));
+      const stepDesc = describeCorrelationR(stepR);
+      const lowSteps = stepPairs.filter(p => p.prevSteps < 6000);
+      const midSteps = stepPairs.filter(p => p.prevSteps >= 6000 && p.prevSteps < 10000);
+      const highSteps = stepPairs.filter(p => p.prevSteps >= 10000);
+
+      // Card 2: Yesterday's Cycling -> Tonight's Sleep
+      const cycleR = computePearsonCorrelation(paired.map(p => [p.prevKm, p.sleepScore]));
+      const cycleDesc = describeCorrelationR(cycleR);
+      const noRide = paired.filter(p => p.prevKm === 0);
+      const lightRide = paired.filter(p => p.prevKm > 0 && p.prevKm < 25);
+      const bigRide = paired.filter(p => p.prevKm >= 25);
+
+      // Card 3: Combined Activity Load (Steps + Cycling) -> Tonight's Sleep
+      const loadR = computePearsonCorrelation(paired.map(p => [p.combinedLoad, p.sleepScore]));
+      const loadDesc = describeCorrelationR(loadR);
+      const lightDay = paired.filter(p => p.combinedLoad < 7500);
+      const activeDay = paired.filter(p => p.combinedLoad >= 7500 && p.combinedLoad < 14000);
+      const heavyDay = paired.filter(p => p.combinedLoad >= 14000);
+
+      // Find which tier produced the highest average Sleep Score
+      const allBuckets = [
+        { name: 'Low Steps (<6k)', avg: avgSleep(lowSteps), n: lowSteps.length },
+        { name: 'Moderate Steps (6k–10k)', avg: avgSleep(midSteps), n: midSteps.length },
+        { name: 'High Steps (10k+)', avg: avgSleep(highSteps), n: highSteps.length },
+        { name: 'Rest / No Cycling (0 km)', avg: avgSleep(noRide), n: noRide.length },
+        { name: 'Moderate Ride (<25 km)', avg: avgSleep(lightRide), n: lightRide.length },
+        { name: 'Long Ride (25+ km)', avg: avgSleep(bigRide), n: bigRide.length }
+      ].filter(b => b.avg !== null && b.n >= 1);
+
+      const bestBucket = allBuckets.sort((a, b) => b.avg - a.avg)[0];
+      const takeawayText = bestBucket
+        ? `Your highest next-night Sleep Score (avg ${bestBucket.avg}) follows "${bestBucket.name}" days (baseline paired avg: ${overallPairedSleep}).`
+        : '';
+
+      cardsWrap.innerHTML = `
+        <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Yesterday's Steps → Sleep</h4>
+              <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">${stepDesc.rText} (${stepPairs.length} days)</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stepDesc.badgeClass}">${stepDesc.label}</span>
+          </div>
+          <div class="pt-1">
+            ${renderTierRow('Light (< 6,000 steps)', lowSteps)}
+            ${renderTierRow('Moderate (6k – 10k)', midSteps)}
+            ${renderTierRow('High (10,000+ steps)', highSteps)}
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-sky-700 dark:text-sky-300">Yesterday's Cycling → Sleep</h4>
+              <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">${cycleDesc.rText} (${paired.filter(p => p.hasPrevCycling).length} ride days)</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${cycleDesc.badgeClass}">${cycleDesc.label}</span>
+          </div>
+          <div class="pt-1">
+            ${renderTierRow('No Cycling (0 km)', noRide)}
+            ${renderTierRow('Moderate Ride (< 25 km)', lightRide)}
+            ${renderTierRow('Long Ride (25+ km)', bigRide)}
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-violet-700 dark:text-violet-300">Combined Load → Sleep</h4>
+              <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">${loadDesc.rText} (Steps + Ride)</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${loadDesc.badgeClass}">${loadDesc.label}</span>
+          </div>
+          <div class="pt-1">
+            ${renderTierRow('Recovery / Easy Day', lightDay)}
+            ${renderTierRow('Balanced Active Day', activeDay)}
+            ${renderTierRow('Heavy Output Day', heavyDay)}
+          </div>
+          ${takeawayText ? `<p class="text-[11px] text-violet-700 dark:text-violet-300 pt-1 leading-snug font-medium">${escapeHtml(takeawayText)}</p>` : ''}
+        </div>
+      `;
     }
 
     function buildWatchChartSVGMarkup(data, totals = {}, lightModeColors = false) {
