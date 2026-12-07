@@ -283,7 +283,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v2.7</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v2.8</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -2497,44 +2497,6 @@
         showToast(`Backed up ${allRows.length} days to JSON.`);
       });
 
-      // Restore JSON (reads both object keys & inner date fields, plus FileReader fallback for Samsung Internet)
-      function readFileAsTextCompat(file) {
-        if (file.text) {
-          return file.text().catch(() => new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(String(reader.result || ''));
-            reader.onerror = () => reject(reader.error || new Error('File read failed'));
-            reader.readAsText(file);
-          }));
-        }
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(String(reader.result || ''));
-          reader.onerror = () => reject(reader.error || new Error('File read failed'));
-          reader.readAsText(file);
-        });
-      }
-
-      document.getElementById('import-json-input').addEventListener('change', async (e) => {
-        const input = e.target;
-        const file = input.files?.[0];
-        if (!file) return;
-        try {
-          const rawText = await readFileAsTextCompat(file);
-          const cleaned = rawText.replace(/^\uFEFF/, '').trim();
-          if (!cleaned) {
-            showToast('File appeared empty — try picking it from Downloads in My Files instead of Recent.', 'error');
-            input.value = '';
-            return;
-          }
-
-          let restoredCount = 0;
-          if (cleaned.startsWith('{') || cleaned.startsWith('[')) {
-            const parsed = JSON.parse(cleaned);
-            const candidate = Array.isArray(parsed)
-              ? parsed
-              : parsed.entries && typeof parsed.entries === 'object'
-              ? parsed.entries
       // Restore JSON (Modal + File Picker + Direct Paste Fallback)
       document.getElementById('restore-json-btn').addEventListener('click', openRestoreJsonModal);
       document.getElementById('close-restore-json-modal').addEventListener('click', closeRestoreJsonModal);
