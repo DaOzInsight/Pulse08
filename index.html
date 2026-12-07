@@ -239,7 +239,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v2.4</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v2.5</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -658,10 +658,10 @@
           <button id="export-json-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
             Backup JSON
           </button>
-          <label class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition cursor-pointer">
+          <button id="restore-json-btn" type="button" onclick="document.getElementById('import-json-input').click()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600/25 transition">
             Restore JSON
-            <input id="import-json-input" type="file" accept=".json,.txt,.csv,application/json,text/plain,*/*" class="hidden" />
-          </label>
+          </button>
+          <input id="import-json-input" type="file" class="hidden" />
           <button id="reset-demo-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition">
             Clear All Data
           </button>
@@ -1822,7 +1822,43 @@
     }
 
     function parseBulkTextIntoRows(rawText) {
-      const lines = rawText
+      const cleanedRaw = String(rawText || '').replace(/^\uFEFF/, '').trim();
+      if (!cleanedRaw) return [];
+
+      // Also support pasting raw JSON directly into the Import Data box
+      if (cleanedRaw.startsWith('{') || cleanedRaw.startsWith('[')) {
+        try {
+          const parsed = JSON.parse(cleanedRaw);
+          const candidate = Array.isArray(parsed)
+            ? parsed
+            : parsed.entries && typeof parsed.entries === 'object'
+            ? parsed.entries
+            : parsed.data && typeof parsed.data === 'object'
+            ? parsed.data
+            : parsed;
+          const pairs = Array.isArray(candidate)
+            ? candidate.map((v) => [v?.date || v?.day || v?.Date, v])
+            : Object.entries(candidate);
+          const out = [];
+          for (const [key, item] of pairs) {
+            if (!item || typeof item !== 'object') continue;
+            const iso = parseFlexibleDate(item.date || item.day || item.Date || key);
+            if (!iso) continue;
+            out.push({
+              date: iso,
+              sleepScore: toNumOrNull(item.sleepScore ?? item.sleep_score),
+              energyScore: toNumOrNull(item.energyScore ?? item.energy_score),
+              steps: toNumOrNull(item.steps ?? item.nr_steps),
+              cyclingKm: toNumOrNull(item.cyclingKm ?? item.cycling_km ?? item.km_cycled),
+              feeling: toNumOrNull(item.feeling),
+              notes: item.notes || ''
+            });
+          }
+          if (out.length) return out.sort((a, b) => a.date.localeCompare(b.date));
+        } catch (e) {}
+      }
+
+      const lines = cleanedRaw
         .split(/\r?\n/)
         .map((l) => l.trim())
         .filter(Boolean);
@@ -2322,35 +2358,33 @@
         a.href = URL.createObjectURL(blob);
         a.download = `pulse08_export_${getTodayISO()}.csv`;
         a.click();
-        showToast('CSV downloaded.');
-      });
-
-      // Backup JSON
-      document.getElementById('export-json-btn').addEventListener('click', () => {
-        const count = Object.keys(entriesMap).length;
-        if (!count) {
-          showToast('No entries to back up yet.', 'info');
-          return;
+      // Restore JSON (reads both object keys & inner date fields, plus FileReader fallback for Samsung Internet)
+      function readFileAsTextCompat(file) {
+        if (file.text) {
+          return file.text().catch(() => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result || ''));
+            reader.onerror = () => reject(reader.error || new Error('File read failed'));
+            reader.readAsText(file);
+          }));
         }
-        const blob = new Blob([JSON.stringify(entriesMap, null, 2)], { type: 'application/json' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = `pulse08_backup_${getTodayISO()}.json`;
-        a.click();
-        showToast(`Backed up ${count} days to JSON.`);
-      });
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(reader.error || new Error('File read failed'));
+          reader.readAsText(file);
+        });
+      }
 
-      // Restore JSON (resilient to BOM, array/wrapped JSON formats, and Android file picker quirks)
       document.getElementById('import-json-input').addEventListener('change', async (e) => {
         const input = e.target;
         const file = input.files?.[0];
         if (!file) return;
         try {
-          const rawText = await file.text();
-          // Strip UTF-8 BOM & leading/trailing whitespace
+          const rawText = await readFileAsTextCompat(file);
           const cleaned = rawText.replace(/^\uFEFF/, '').trim();
           if (!cleaned) {
-            showToast('That file is empty (0 bytes). Check your Downloads folder.', 'error');
+            showToast('File appeared empty — try picking it from Downloads in My Files instead of Recent.', 'error');
             input.value = '';
             return;
           }
@@ -2366,10 +2400,13 @@
               ? parsed.data
               : parsed;
 
-            const list = Array.isArray(candidate) ? candidate : Object.values(candidate);
-            for (const item of list) {
+            const pairs = Array.isArray(candidate)
+              ? candidate.map((v) => [v?.date || v?.day || v?.Date, v])
+              : Object.entries(candidate);
+
+            for (const [key, item] of pairs) {
               if (!item || typeof item !== 'object') continue;
-              const iso = parseFlexibleDate(item.date || item.day || item.Date);
+              const iso = parseFlexibleDate(item.date || item.day || item.Date || key);
               if (!iso) continue;
               const prev = entriesMap[iso] || { date: iso };
               entriesMap[iso] = {
@@ -2386,7 +2423,6 @@
               restoredCount++;
             }
           } else {
-            // Fallback if a CSV/TSV backup file was selected
             const rows = parseBulkTextIntoRows(cleaned);
             for (const row of rows) {
               const prev = entriesMap[row.date] || { date: row.date };
