@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" class="light">
 <head>
@@ -239,7 +238,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v2.5</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v2.6</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -2358,6 +2357,24 @@
         a.href = URL.createObjectURL(blob);
         a.download = `pulse08_export_${getTodayISO()}.csv`;
         a.click();
+        showToast(`Exported ${allRows.length} rows to CSV.`);
+      });
+
+      // Backup JSON
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const allRows = getSortedEntries();
+        if (!allRows.length) {
+          showToast('No entries to back up yet.', 'info');
+          return;
+        }
+        const blob = new Blob([JSON.stringify(entriesMap, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `pulse08_backup_${getTodayISO()}.json`;
+        a.click();
+        showToast(`Backed up ${allRows.length} days to JSON.`);
+      });
+
       // Restore JSON (reads both object keys & inner date fields, plus FileReader fallback for Samsung Internet)
       function readFileAsTextCompat(file) {
         if (file.text) {
