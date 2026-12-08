@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pulse08 — Sleep, Activity &amp; Feeling Tracker</title>
   <meta name="theme-color" content="#6366f1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -112,7 +112,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 leading-none">v7.0</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 leading-none">v7.2</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 whitespace-nowrap leading-none">
               0 days loaded
             </span>
@@ -607,8 +607,19 @@
         </div>
 
         <div class="px-3.5 py-2.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm lg:col-span-2">
-          <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Prior-Day Activity Load vs. Next-Morning Sleep Score</h4>
-          <p class="text-[11px] text-slate-400 mb-1.5 leading-tight">Yesterday's combined Steps + Km Cycled Load vs this morning's Sleep Score</p>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Prior-Day Effort Zone → Next-Morning Sleep Score</h4>
+                <span id="sweet-spot-pill" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300"></span>
+              </div>
+              <p id="load-chart-subtitle" class="text-[11px] text-slate-400 leading-tight">Avg next-morning Sleep Score by yesterday's effort zone · dashed line = period baseline</p>
+            </div>
+            <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 text-[11px] font-bold">
+              <button id="load-view-zones-btn" type="button" class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm transition">4 Effort Zones</button>
+              <button id="load-view-scatter-btn" type="button" class="px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition">Scatter Dots</button>
+            </div>
+          </div>
           <div class="h-48 sm:h-56 relative">
             <canvas id="chart-scatter"></canvas>
           </div>
@@ -781,6 +792,7 @@
     let selectedFeeling = null;
     let activeRange = '30';
     let chartZoomMode = 'smoothed'; // 'smoothed' | 'raw'
+    let loadChartMode = 'zones'; // 'zones' | 'scatter'
     let charts = {};
 
     function openPulseIDB() {
@@ -1490,7 +1502,15 @@
         const prev = entriesMap[shiftDateISO(e.date, -1)];
         if (prev && typeof e.sleep === 'number') {
           const load = computeActivityLoad(prev);
-          if (load !== null) scatterPts.push({ x: load, y: e.sleep, date: e.date });
+          if (load !== null) {
+            scatterPts.push({
+              x: load,
+              y: e.sleep,
+              date: e.date,
+              prevSteps: typeof prev.steps === 'number' ? prev.steps : 0,
+              prevKm: typeof prev.cycling === 'number' ? prev.cycling : 0
+            });
+          }
 
           const wasActive = (typeof prev.steps === 'number' && prev.steps >= 8000) || (typeof prev.cycling === 'number' && prev.cycling > 0);
           if (wasActive) activeNextSleep.push(e.sleep);
@@ -1567,26 +1587,161 @@
       });
 
       if (charts.scatter) charts.scatter.destroy();
-      charts.scatter = new Chart(document.getElementById('chart-scatter'), {
-        type: 'scatter',
-        data: {
-          datasets: [{
-            label: 'Prior-Day Load vs Next-Morning Sleep',
-            data: scatterPts,
-            backgroundColor: 'rgba(16, 185, 129, 0.7)',
-            pointRadius: 5
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: { min: 0, max: 100, title: { display: true, text: 'Yesterday Activity Load (0–100)', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor } },
-            y: { min: 0, max: 100, title: { display: true, text: 'Next-Morning Sleep Score', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor } }
-          },
-          plugins: { legend: { labels: { color: tickColor } } }
+      const loadSub = document.getElementById('load-chart-subtitle');
+      const sweetPill = document.getElementById('sweet-spot-pill');
+      if (loadChartMode === 'zones') {
+        const zones = [
+          { short: 'Rest / Light', range: 'Load 0–24', min: 0, max: 24, pts: [], baseColor: 'rgba(148, 163, 184, 0.72)' },
+          { short: 'Moderate', range: 'Load 25–49', min: 25, max: 49, pts: [], baseColor: 'rgba(6, 182, 212, 0.78)' },
+          { short: 'Active', range: 'Load 50–74', min: 50, max: 74, pts: [], baseColor: 'rgba(99, 102, 241, 0.78)' },
+          { short: 'High Effort', range: 'Load 75–100', min: 75, max: 100, pts: [], baseColor: 'rgba(245, 158, 11, 0.80)' }
+        ];
+        for (const p of scatterPts) {
+          const z = zones.find(zn => p.x >= zn.min && p.x <= zn.max);
+          if (z) z.pts.push(p);
         }
-      });
+
+        const zStats = zones.map(z => {
+          if (!z.pts.length) return { ...z, avg: null, minSleep: null, maxSleep: null, avgSteps: 0, avgKm: 0 };
+          const sleeps = z.pts.map(p => p.y);
+          const avg = Math.round((sleeps.reduce((a, b) => a + b, 0) / sleeps.length) * 10) / 10;
+          const avgSteps = Math.round(z.pts.reduce((a, b) => a + b.prevSteps, 0) / z.pts.length);
+          const avgKm = Math.round((z.pts.reduce((a, b) => a + b.prevKm, 0) / z.pts.length) * 10) / 10;
+          return { ...z, avg, minSleep: Math.min(...sleeps), maxSleep: Math.max(...sleeps), avgSteps, avgKm };
+        });
+
+        let bestIdx = -1;
+        let bestAvg = -1;
+        zStats.forEach((z, idx) => {
+          if (z.avg !== null && z.avg > bestAvg) {
+            bestAvg = z.avg;
+            bestIdx = idx;
+          }
+        });
+
+        if (sweetPill) {
+          if (bestIdx !== -1) {
+            sweetPill.textContent = `Sweet Spot: ${zStats[bestIdx].short} (${bestAvg})`;
+            sweetPill.classList.remove('hidden');
+          } else {
+            sweetPill.classList.add('hidden');
+          }
+        }
+
+        const overallAvg = scatterPts.length
+          ? Math.round((scatterPts.reduce((a, b) => a + b.y, 0) / scatterPts.length) * 10) / 10
+          : null;
+
+        const zLabels = zStats.map(z => [z.short, `${z.range} · ${z.pts.length}d`]);
+        const zAvgs = zStats.map(z => z.avg);
+        const zColors = zStats.map((z, idx) => idx === bestIdx ? 'rgba(16, 185, 129, 0.90)' : z.baseColor);
+
+        if (loadSub) {
+          loadSub.textContent = overallAvg !== null
+            ? `Avg next-morning Sleep by yesterday's effort zone · dashed baseline = ${overallAvg}`
+            : "Avg next-morning Sleep Score grouped by yesterday's Activity Load zone";
+        }
+
+        const zoneLabelsPlugin = {
+          id: 'zoneValueLabels',
+          afterDatasetsDraw(chart) {
+            const { ctx } = chart;
+            const meta = chart.getDatasetMeta(0);
+            ctx.save();
+            ctx.textAlign = 'center';
+            meta.data.forEach((bar, idx) => {
+              const st = zStats[idx];
+              if (!st || st.avg === null) return;
+              ctx.font = '800 12px Inter, system-ui, sans-serif';
+              ctx.fillStyle = idx === bestIdx ? '#10b981' : (isDark ? '#f8fafc' : '#0f172a');
+              ctx.fillText(st.avg.toFixed(1), bar.x, bar.y - 6);
+            });
+            ctx.restore();
+          }
+        };
+
+        const datasets = [{
+          label: 'Avg Next-Morning Sleep',
+          data: zAvgs,
+          backgroundColor: zColors,
+          borderRadius: 10,
+          maxBarThickness: 54,
+          order: 2
+        }];
+
+        if (overallAvg !== null) {
+          datasets.push({
+            type: 'line',
+            label: `Baseline (${overallAvg})`,
+            data: zStats.map(() => overallAvg),
+            borderColor: isDark ? 'rgba(226, 232, 240, 0.45)' : 'rgba(71, 85, 105, 0.45)',
+            borderWidth: 1.5,
+            borderDash: [5, 5],
+            pointRadius: 0,
+            fill: false,
+            order: 1
+          });
+        }
+
+        charts.scatter = new Chart(document.getElementById('chart-scatter'), {
+          type: 'bar',
+          data: { labels: zLabels, datasets },
+          plugins: [zoneLabelsPlugin],
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { top: 20 } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10, weight: '600' } } },
+              y: { min: 0, max: 100, title: { display: true, text: 'Next-Morning Sleep', color: tickColor, font: { size: 10 } }, grid: { color: gridColor }, ticks: { color: tickColor } }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                filter: (item) => item.datasetIndex === 0,
+                callbacks: {
+                  title: (items) => {
+                    const st = zStats[items[0].dataIndex];
+                    return `${st.short} (${st.range} · ${st.pts.length} days)`;
+                  },
+                  label: (ctx) => {
+                    const st = zStats[ctx.dataIndex];
+                    if (st.avg === null) return 'No days in this zone yet';
+                    return [
+                      `Avg Next-Morning Sleep: ${st.avg} / 100`,
+                      `Sleep Range: ${st.minSleep} – ${st.maxSleep}`,
+                      `Prior-Day Avg: ${st.avgSteps.toLocaleString()} steps · ${st.avgKm} km`
+                    ];
+                  }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        if (sweetPill) sweetPill.classList.add('hidden');
+        if (loadSub) loadSub.textContent = "Individual days: Yesterday's Activity Load (0–100) vs this morning's Sleep Score";
+        charts.scatter = new Chart(document.getElementById('chart-scatter'), {
+          type: 'scatter',
+          data: {
+            datasets: [{
+              label: 'Prior-Day Load vs Next-Morning Sleep',
+              data: scatterPts,
+              backgroundColor: 'rgba(16, 185, 129, 0.7)',
+              pointRadius: 5
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { min: 0, max: 100, title: { display: true, text: 'Yesterday Activity Load (0–100)', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor } },
+              y: { min: 0, max: 100, title: { display: true, text: 'Next-Morning Sleep Score', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor } }
+            },
+            plugins: { legend: { labels: { color: tickColor } } }
+          }
+        });
+      }
     }
 
     // =========================================================================
@@ -1827,6 +1982,28 @@
         renderAnalytics();
       });
 
+      const loadZonesBtn = document.getElementById('load-view-zones-btn');
+      const loadScatterBtn = document.getElementById('load-view-scatter-btn');
+      function updateLoadChartToggleUI() {
+        const isZones = loadChartMode === 'zones';
+        loadZonesBtn.className = isZones
+          ? 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm transition'
+          : 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
+        loadScatterBtn.className = !isZones
+          ? 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm transition'
+          : 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
+      }
+      loadZonesBtn.addEventListener('click', () => {
+        loadChartMode = 'zones';
+        updateLoadChartToggleUI();
+        renderAnalytics();
+      });
+      loadScatterBtn.addEventListener('click', () => {
+        loadChartMode = 'scatter';
+        updateLoadChartToggleUI();
+        renderAnalytics();
+      });
+
       document.getElementById('inspector-search').addEventListener('input', renderInspectorTable);
       document.getElementById('inspector-filter').addEventListener('change', renderInspectorTable);
 
@@ -1851,7 +2028,7 @@
       });
 
       document.getElementById('export-json-btn').addEventListener('click', () => {
-        const payload = { app: 'Pulse08', version: '7.0', exportedAt: new Date().toISOString(), entries: entriesMap };
+        const payload = { app: 'Pulse08', version: '7.2', exportedAt: new Date().toISOString(), entries: entriesMap };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
