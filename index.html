@@ -42,7 +42,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.2</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.3</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -1139,51 +1139,53 @@
     }
 
     // --- CSV, JSON & Google Sheets Parser ---
-    function parseFlexibleImportText(text) {
-      const trimmed = text.trim();
-      if (!trimmed) return [];
+    function mapFlexibleRecordObject(item, fallbackKey = null) {
+      if (!item || typeof item !== 'object') return null;
+      const dt = normalizeDateString(item.date || item.day || item.day_time || fallbackKey);
+      if (!dt) return null;
+      return {
+        date: dt,
+        sleep: parseNum(item.sleep ?? item.sleepScore ?? item.sleep_score),
+        energy: parseNum(item.energy ?? item.energyScore ?? item.energy_score ?? item.vitality_score),
+        steps: parseNum(item.steps ?? item.stepCount ?? item.step_count ?? item.count),
+        cycling: parseNum(item.cycling ?? item.km ?? item.kmCycled ?? item.km_cycled),
+        feeling: parseNum(item.feeling ?? item.mood ?? item.rating),
+        notes: item.notes ?? item.note ?? ''
+      };
+    }
 
-      // 1. JSON format (Pulse08 backup or raw array/map)
-      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    function parseFlexibleImportText(text) {
+      const cleanedText = String(text || '').replace(/^\uFEFF/, '').trim();
+      if (!cleanedText) return [];
+
+      // 1. JSON format (Pulse08 backup, raw array, or date-keyed object)
+      if (cleanedText.startsWith('{') || cleanedText.startsWith('[')) {
         try {
-          const parsed = JSON.parse(trimmed);
-          const recordsObj = parsed.records ? parsed.records : parsed;
+          const parsed = JSON.parse(cleanedText);
+          let container = parsed;
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            if (parsed.records && typeof parsed.records === 'object') container = parsed.records;
+            else if (parsed.entries && typeof parsed.entries === 'object') container = parsed.entries;
+            else if (parsed.data && typeof parsed.data === 'object') container = parsed.data;
+          }
           const out = [];
-          if (Array.isArray(recordsObj)) {
-            for (const item of recordsObj) {
-              const dt = normalizeDateString(item.date);
-              if (!dt) continue;
-              out.push({
-                date: dt,
-                sleep: parseNum(item.sleep ?? item.sleep_score),
-                energy: parseNum(item.energy ?? item.energy_score ?? item.vitality_score),
-                steps: parseNum(item.steps ?? item.count),
-                cycling: parseNum(item.cycling ?? item.km_cycled),
-                feeling: parseNum(item.feeling),
-                notes: item.notes || ''
-              });
+          if (Array.isArray(container)) {
+            for (const item of container) {
+              const mapped = mapFlexibleRecordObject(item);
+              if (mapped) out.push(mapped);
             }
-          } else if (recordsObj && typeof recordsObj === 'object') {
-            for (const [k, item] of Object.entries(recordsObj)) {
-              const dt = normalizeDateString(item.date || k);
-              if (!dt) continue;
-              out.push({
-                date: dt,
-                sleep: parseNum(item.sleep ?? item.sleep_score),
-                energy: parseNum(item.energy ?? item.energy_score ?? item.vitality_score),
-                steps: parseNum(item.steps ?? item.count),
-                cycling: parseNum(item.cycling ?? item.km_cycled),
-                feeling: parseNum(item.feeling),
-                notes: item.notes || ''
-              });
+          } else if (container && typeof container === 'object') {
+            for (const [k, item] of Object.entries(container)) {
+              const mapped = mapFlexibleRecordObject(item, k);
+              if (mapped) out.push(mapped);
             }
           }
-          return out;
+          if (out.length > 0) return out;
         } catch (e) {}
       }
 
       // 2. CSV / TSV (Google Sheets or Samsung Health CSV)
-      const lines = trimmed.split(/\r?\n/).filter(l => l.trim().length > 0);
+      const lines = cleanedText.split(/\r?\n/).filter(l => l.trim().length > 0);
       if (lines.length === 0) return [];
 
       const delimiter = lines[0].includes('\t') ? '\t' : ',';
@@ -1433,37 +1435,37 @@
           document.querySelectorAll('.group-btn').forEach(b => {
             b.className = 'group-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
           });
-          btn.className = 'group-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm';
-          renderChartsAndInsights();
-        });
+      const readFileSafe = (file) => new Promise((resolve) => {
+        try {
+          const reader = new FileReader();
+          reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+          reader.onerror = () => resolve('');
+          reader.readAsText(file);
+        } catch (e) {
+          file.text().then(resolve).catch(() => resolve(''));
+        }
       });
-
-      // Import modal controls
-      const importModal = document.getElementById('import-modal');
-      const pasteArea = document.getElementById('sheets-paste-area');
-      const previewBox = document.getElementById('import-preview-box');
-
-      const openModal = () => {
-        pendingImportRecords = [];
-        pasteArea.value = '';
-        previewBox.classList.add('hidden');
-        importModal.classList.remove('hidden');
-      };
-
-      document.getElementById('open-import-btn').addEventListener('click', openModal);
-      document.getElementById('open-restore-json-btn').addEventListener('click', openModal);
-      document.getElementById('close-import-btn').addEventListener('click', () => importModal.classList.add('hidden'));
-      document.getElementById('cancel-import-btn').addEventListener('click', () => importModal.classList.add('hidden'));
 
       document.getElementById('csv-file-input').addEventListener('change', async (ev) => {
         const files = Array.from(ev.target.files || []);
         let combined = [];
+        let totalBytes = 0;
         for (const f of files) {
-          const txt = await f.text();
+          totalBytes += f.size || 0;
+          let txt = await readFileSafe(f);
+          if (!txt && f.text) {
+            try { txt = await f.text(); } catch (e) {}
+          }
           combined = combined.concat(parseFlexibleImportText(txt));
         }
         pendingImportRecords = combined;
-        previewBox.textContent = `Ready to merge ${combined.length} daily records from ${files.length} file(s).`;
+        if (combined.length > 0) {
+          previewBox.textContent = `Ready to merge ${combined.length} daily records from ${files.length} file(s).`;
+          previewBox.className = 'p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-700 dark:text-emerald-300 font-semibold';
+        } else {
+          previewBox.textContent = `0 records detected (file size: ${totalBytes} bytes). If Android blocked the file stream, open the JSON/CSV file in My Files, Copy All, and paste into Option 2 below.`;
+          previewBox.className = 'p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200 font-semibold';
+        }
         previewBox.classList.remove('hidden');
       });
 
@@ -1534,11 +1536,11 @@
           const resp = await fetch(window.location.href);
           const rawHtml = await resp.text();
           if (rawHtml && rawHtml.includes('<!DOCTYPE html>')) {
-            copyTextSafe(rawHtml, 'Copied clean v4.2 HTML for GitHub!');
+            copyTextSafe(rawHtml, 'Copied clean v4.3 HTML for GitHub!');
             return;
           }
         } catch (e) {}
-        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.2 HTML for GitHub!');
+        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.3 HTML for GitHub!');
       });
 
       document.getElementById('clear-data-btn').addEventListener('click', () => {
@@ -1563,4 +1565,3 @@
   </script>
 </body>
 </html>
-```
