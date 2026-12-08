@@ -98,281 +98,275 @@
 <body class="bg-slate-50 text-slate-900 dark:bg-[#090d16] dark:text-slate-100 min-h-screen transition-colors duration-200">
 
   <!-- Preview Frame Warning Banner (Hidden automatically on real GitHub Pages URL) -->
-  <div id="preview-warning-banner" class="hidden bg-amber-500 text-slate-950 px-4 py-2 text-xs font-bold text-center">
-    Preview Frame Detected: Data entered here is temporary. Open <span class="underline">https://daozinsight.github.io/Pulse08/</span> in Chrome for permanent storage.
+  <div id="preview-warning-banner" class="hidden bg-amber-500 text-slate-950 px-3 py-1 text-[10px] font-bold text-center leading-tight">
+    Preview mode (temporary) · Open <span class="underline">daozinsight.github.io/Pulse08/</span> in Chrome for permanent storage.
   </div>
 
   <!-- Top Sticky Header -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/90 dark:bg-[#090d16]/90 border-b border-slate-200/80 dark:border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-indigo-500/20 shrink-0">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-1.5 flex items-center justify-between gap-1.5">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-500 flex items-center justify-center text-white font-extrabold text-xs shadow-sm shadow-indigo-500/20 shrink-0">
           P08
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v5.6</span>
-            <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 leading-none">v7.0</span>
+            <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 whitespace-nowrap leading-none">
               0 days loaded
             </span>
           </div>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Sleep · Energy · Steps · Km Cycled · Feeling &amp; Prior-Day Activity Intelligence</p>
+          <p class="hidden sm:block text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Sleep · Energy · Steps · Km Cycled · Feeling &amp; Prior-Day Activity Intelligence</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="open-import-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"/></svg>
-          <span>Import Data</span>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="open-import-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition flex items-center gap-1 whitespace-nowrap">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"/></svg>
+          <span>Import</span>
         </button>
 
-        <button id="theme-toggle-btn" type="button" aria-label="Toggle theme" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
-          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle theme" class="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          <svg id="icon-sun" class="w-3.5 h-3.5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+          <svg id="icon-moon" class="w-3.5 h-3.5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
         </button>
       </div>
     </div>
 
     <!-- Primary Navigation Tabs -->
-    <div class="max-w-5xl mx-auto px-4 pb-2.5 flex gap-1.5 overflow-x-auto no-scrollbar">
-      <button data-tab="checkin" class="nav-tab active-tab px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap bg-slate-900 text-white dark:bg-white dark:text-slate-900">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 pb-1.5 flex gap-1 overflow-x-auto no-scrollbar">
+      <button data-tab="checkin" class="nav-tab active-tab px-3 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap bg-slate-900 text-white dark:bg-white dark:text-slate-900">
         Daily Check-In
       </button>
-      <button data-tab="analytics" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+      <button data-tab="analytics" class="nav-tab px-3 py-1 rounded-lg text-[11px] font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
         Trends &amp; Insights
       </button>
-      <button data-tab="inspector" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+      <button data-tab="inspector" class="nav-tab px-3 py-1 rounded-lg text-[11px] font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
         Loaded Data &amp; Reports
       </button>
     </div>
   </header>
 
   <!-- Toast Banner -->
-  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow-xl border border-slate-700/40 transition-all"></div>
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-2xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold shadow-xl border border-slate-700/40 transition-all"></div>
 
   <!-- Main Content -->
-  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5 pb-20">
+  <main class="max-w-5xl mx-auto px-3 sm:px-4 py-2 space-y-2 pb-12">
 
     <!-- VIEW 1: DAILY CHECK-IN -->
-    <section id="view-checkin" class="space-y-4">
+    <section id="view-checkin" class="space-y-2.5">
 
-      <!-- 30d Rolling Baseline Ribbon (Stays on Daily Check-In) -->
-      <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-        <!-- Column 1: Sleep & Energy -->
-        <div class="space-y-2.5 sm:space-y-3">
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate">30d Avg Sleep</span>
-              <span class="text-indigo-500">●</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="stat-avg-sleep" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400">/ 100</span>
-            </div>
+      <!-- 30d Rolling Baseline Ribbon (Uniform 3x2 Grid with Minimal Vertical Height) -->
+      <div class="grid grid-cols-3 gap-1.5 items-stretch">
+        <!-- Row 1, Col 1: Sleep -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span>30d Avg<br>Sleep</span>
+            <span class="text-indigo-500 shrink-0 leading-none">●</span>
           </div>
-
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate">30d Avg Energy</span>
-              <span class="text-teal-500">●</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="stat-avg-energy" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400">/ 100</span>
-            </div>
+          <div class="mt-0.5 flex items-baseline gap-1 leading-none">
+            <span id="stat-avg-sleep" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+            <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">/ 100</span>
           </div>
         </div>
 
-        <!-- Column 2: Steps & Cycling -->
-        <div class="space-y-2.5 sm:space-y-3">
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate">30d Avg Steps</span>
-              <span class="text-cyan-500">●</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="stat-avg-steps" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400 truncate">steps</span>
-            </div>
+        <!-- Row 1, Col 2: Steps -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span>30d Avg<br>Steps</span>
+            <span class="text-cyan-500 shrink-0 leading-none">●</span>
           </div>
-
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate">30d Cycling</span>
-              <span class="text-amber-500">●</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="stat-sum-cycling" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400">km</span>
-            </div>
+          <div class="mt-0.5 flex items-baseline gap-1 leading-none">
+            <span id="stat-avg-steps" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+            <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">steps</span>
           </div>
         </div>
 
-        <!-- Column 3: Activity -> Sleep & Feeling -->
-        <div class="space-y-2.5 sm:space-y-3">
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate">Activity → Sleep</span>
-              <span class="text-emerald-500">r</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="stat-corr-r" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400 truncate">lag r</span>
-            </div>
+        <!-- Row 1, Col 3: Activity -> Sleep -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span>Activity →<br>Sleep</span>
+            <span class="text-emerald-500 shrink-0 leading-none">r</span>
           </div>
+          <div class="mt-0.5 flex items-baseline gap-1 leading-none">
+            <span id="stat-corr-r" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+            <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">lag r</span>
+          </div>
+        </div>
 
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate">30d Avg Feeling</span>
-              <span class="text-violet-500">★</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="stat-avg-feeling" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400">/ 10</span>
-            </div>
+        <!-- Row 2, Col 1: Energy -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span>30d Avg<br>Energy</span>
+            <span class="text-teal-500 shrink-0 leading-none">●</span>
+          </div>
+          <div class="mt-0.5 flex items-baseline gap-1 leading-none">
+            <span id="stat-avg-energy" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+            <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">/ 100</span>
+          </div>
+        </div>
+
+        <!-- Row 2, Col 2: Cycling -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span>30d Total<br>Cycling</span>
+            <span class="text-amber-500 shrink-0 leading-none">●</span>
+          </div>
+          <div class="mt-0.5 flex items-baseline gap-1 leading-none">
+            <span id="stat-sum-cycling" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+            <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">km</span>
+          </div>
+        </div>
+
+        <!-- Row 2, Col 3: Feeling -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span>30d Avg<br>Feeling</span>
+            <span class="text-violet-500 shrink-0 leading-none">★</span>
+          </div>
+          <div class="mt-0.5 flex items-baseline gap-1 leading-none">
+            <span id="stat-avg-feeling" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+            <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">/ 10</span>
           </div>
         </div>
       </div>
 
-      <!-- Yesterday's Activity Load Banner -->
-      <div id="prior-day-banner" class="p-4 rounded-3xl bg-gradient-to-r from-indigo-500/10 via-cyan-500/10 to-emerald-500/10 border border-indigo-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Yesterday's Activity Load (Day N−1)</span>
-            <span id="prior-day-date" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">—</span>
-          </div>
-          <p id="prior-day-summary" class="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 mt-1">
-            Select a date to see how yesterday's Steps &amp; Km Cycled shaped today's Sleep Score.
+      <!-- Compact Yesterday's Activity Load Banner -->
+      <div id="prior-day-banner" class="px-3 py-1.5 rounded-2xl bg-gradient-to-r from-indigo-500/10 via-cyan-500/10 to-emerald-500/10 border border-indigo-500/20 flex items-center justify-between gap-2">
+        <div class="min-w-0 flex flex-wrap items-center gap-x-2 gap-y-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-300 shrink-0">Day N−1 <span id="prior-day-date" class="font-semibold text-slate-500 dark:text-slate-400">—</span>:</span>
+          <p id="prior-day-summary" class="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate">
+            Select a date to see yesterday's Steps &amp; Cycling.
           </p>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <span class="text-[11px] text-slate-500 dark:text-slate-400">Load Index:</span>
-          <span id="prior-load-badge" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">—</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-[10px] text-slate-500 dark:text-slate-400 hidden sm:inline">Load:</span>
+          <span id="prior-load-badge" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">—</span>
         </div>
       </div>
 
-      <!-- Check-In Date Selector Bar -->
-      <div class="p-4 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <button id="prev-day-btn" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Previous Day">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      <!-- Compact Check-In Date Selector Bar -->
+      <div class="px-2.5 py-1 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1">
+          <button id="prev-day-btn" type="button" class="p-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Previous Day">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
           </button>
-          <div>
-            <label for="checkin-date" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Check-In Date</label>
-            <input id="checkin-date" type="date" class="bg-transparent text-sm sm:text-base font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer" />
+          <div class="flex items-center gap-1.5">
+            <label for="checkin-date" class="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-slate-400">Date</label>
+            <input id="checkin-date" type="date" class="bg-transparent text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer" />
           </div>
-          <button id="next-day-btn" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Next Day">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          <button id="next-day-btn" type="button" class="p-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Next Day">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button id="today-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+        <div class="flex items-center gap-1.5">
+          <button id="today-btn" type="button" class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
             Today
           </button>
-          <span id="day-status-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300">
+          <span id="day-status-badge" class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300">
             New Entry
           </span>
         </div>
       </div>
 
       <!-- Check-In Form -->
-      <form id="checkin-form" class="space-y-4">
-        <!-- 50% Full-Width Metric Entry Cards (2-Column Grid) -->
-        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+      <form id="checkin-form" class="space-y-2.5">
+        <!-- 50% Full-Width Metric Entry Cards (Minimal Vertical Height) -->
+        <div class="grid grid-cols-2 gap-2 sm:gap-3">
 
           <!-- 1. Sleep Score (50% width) -->
-          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-3">
+          <div class="px-3 py-2 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-1.5">
             <div class="flex items-center justify-between gap-1">
-              <div class="flex items-center gap-2 min-w-0">
-                <div class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center font-bold shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <div class="w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-500 flex items-center justify-center font-bold shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                 </div>
-                <div class="min-w-0">
-                  <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Sleep Score</h2>
-                  <p class="text-[10px] text-slate-400 truncate">0–100</p>
+                <div class="min-w-0 leading-none">
+                  <h2 class="text-[11px] sm:text-sm font-bold text-slate-900 dark:text-white">Sleep Score</h2>
+                  <p class="text-[9px] sm:text-[10px] text-slate-400 mt-0.5">0–100</p>
                 </div>
               </div>
-              <span id="sleep-tier-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0">—</span>
+              <span id="sleep-tier-badge" class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0">—</span>
             </div>
 
-            <input id="input-sleep" type="number" min="0" max="100" step="1" placeholder="82" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <input id="input-sleep" type="number" min="0" max="100" step="1" placeholder="82" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none leading-tight" />
 
-            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400">
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400 leading-none">
               <span>30d: <strong id="base-sleep" class="text-slate-600 dark:text-slate-300">—</strong></span>
               <span id="delta-sleep" class="font-semibold"></span>
             </div>
           </div>
 
           <!-- 2. Energy Score (50% width) -->
-          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-3">
+          <div class="px-3 py-2 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-1.5">
             <div class="flex items-center justify-between gap-1">
-              <div class="flex items-center gap-2 min-w-0">
-                <div class="w-8 h-8 rounded-xl bg-teal-500/15 text-teal-500 flex items-center justify-center font-bold shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <div class="w-6 h-6 rounded-lg bg-teal-500/15 text-teal-500 flex items-center justify-center font-bold shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 </div>
-                <div class="min-w-0">
-                  <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Energy Score</h2>
-                  <p class="text-[10px] text-slate-400 truncate">0–100</p>
+                <div class="min-w-0 leading-none">
+                  <h2 class="text-[11px] sm:text-sm font-bold text-slate-900 dark:text-white">Energy Score</h2>
+                  <p class="text-[9px] sm:text-[10px] text-slate-400 mt-0.5">0–100</p>
                 </div>
               </div>
-              <span id="energy-tier-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0">—</span>
+              <span id="energy-tier-badge" class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0">—</span>
             </div>
 
-            <input id="input-energy" type="number" min="0" max="100" step="1" placeholder="84" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:outline-none" />
+            <input id="input-energy" type="number" min="0" max="100" step="1" placeholder="84" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-teal-500 focus:outline-none leading-tight" />
 
-            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400">
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400 leading-none">
               <span>30d: <strong id="base-energy" class="text-slate-600 dark:text-slate-300">—</strong></span>
               <span id="delta-energy" class="font-semibold"></span>
             </div>
           </div>
 
           <!-- 3. Daily Steps (50% width) -->
-          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-3">
+          <div class="px-3 py-2 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-1.5">
             <div class="flex items-center justify-between gap-1">
-              <div class="flex items-center gap-2 min-w-0">
-                <div class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center font-bold shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <div class="w-6 h-6 rounded-lg bg-cyan-500/15 text-cyan-500 flex items-center justify-center font-bold shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
                 </div>
-                <div class="min-w-0">
-                  <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Daily Steps</h2>
-                  <p class="text-[10px] text-slate-400 truncate">Step count</p>
+                <div class="min-w-0 leading-none">
+                  <h2 class="text-[11px] sm:text-sm font-bold text-slate-900 dark:text-white">Daily Steps</h2>
+                  <p class="text-[9px] sm:text-[10px] text-slate-400 mt-0.5">Step count</p>
                 </div>
               </div>
-              <button type="button" data-add-steps="1000" class="quick-step-btn text-[10px] font-bold px-2 py-1 rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 hover:bg-cyan-500/20 transition shrink-0">
+              <button type="button" data-add-steps="1000" class="quick-step-btn text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 hover:bg-cyan-500/20 transition shrink-0">
                 +1k
               </button>
             </div>
 
-            <input id="input-steps" type="number" min="0" max="100000" step="1" placeholder="8500" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 focus:outline-none" />
+            <input id="input-steps" type="number" min="0" max="100000" step="1" placeholder="8500" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 focus:outline-none leading-tight" />
 
-            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400">
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400 leading-none">
               <span>30d: <strong id="base-steps" class="text-slate-600 dark:text-slate-300">—</strong></span>
               <span id="delta-steps" class="font-semibold"></span>
             </div>
           </div>
 
           <!-- 4. Km Cycled (50% width) -->
-          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-3">
+          <div class="px-3 py-2 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-1.5">
             <div class="flex items-center justify-between gap-1">
-              <div class="flex items-center gap-2 min-w-0">
-                <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center font-bold shrink-0">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <div class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-500 flex items-center justify-center font-bold shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
                 </div>
-                <div class="min-w-0">
-                  <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Km Cycled</h2>
-                  <p class="text-[10px] text-slate-400 truncate">Distance (km)</p>
+                <div class="min-w-0 leading-none">
+                  <h2 class="text-[11px] sm:text-sm font-bold text-slate-900 dark:text-white">Km Cycled</h2>
+                  <p class="text-[9px] sm:text-[10px] text-slate-400 mt-0.5">Distance (km)</p>
                 </div>
               </div>
-              <button type="button" data-add-km="5" class="quick-km-btn text-[10px] font-bold px-2 py-1 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-300 hover:bg-amber-500/20 transition shrink-0">
+              <button type="button" data-add-km="5" class="quick-km-btn text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-300 hover:bg-amber-500/20 transition shrink-0">
                 +5km
               </button>
             </div>
 
-            <input id="input-cycling" type="number" min="0" max="500" step="0.01" placeholder="0.00" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+            <input id="input-cycling" type="number" min="0" max="500" step="0.01" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:outline-none leading-tight" />
 
-            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400">
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400 leading-none">
               <span>Ride Avg: <strong id="base-cycling" class="text-slate-600 dark:text-slate-300">—</strong></span>
               <span id="delta-cycling" class="font-semibold"></span>
             </div>
@@ -380,35 +374,37 @@
 
         </div>
 
-        <!-- Full-Width Subjective Feeling + 4-Line Context / Session Notes -->
-        <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-2xl bg-violet-500/15 text-violet-500 flex items-center justify-center font-bold">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <!-- Full-Width Subjective Feeling + 4-Line Context / Session Notes (Compact Vertical Padding) -->
+        <div class="px-3.5 py-2.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-2">
+          <div class="space-y-0.5">
+            <!-- Row 1: Icon + Title + Inline Rating Badge -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <div class="w-6 h-6 rounded-lg bg-violet-500/15 text-violet-500 flex items-center justify-center font-bold shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-tight truncate">How Do You Feel Today?</h2>
               </div>
-              <div>
-                <h2 class="text-sm font-bold text-slate-900 dark:text-white">How Do You Feel Today?</h2>
-                <p class="text-[11px] text-slate-400">Subjective wellness &amp; recovery readiness (1 = Drained · 10 = Unstoppable)</p>
-              </div>
+              <span id="feeling-label" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300 shrink-0">Not rated yet</span>
             </div>
-            <span id="feeling-label" class="text-xs font-bold px-3 py-1 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300">Not rated yet</span>
+            <!-- Row 2: Single-line Scale Guide -->
+            <p class="text-[11px] text-slate-400 leading-tight truncate">1 = Drained · 5 = Steady · 10 = Unstoppable</p>
           </div>
 
-          <div id="feeling-buttons" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+          <div id="feeling-buttons" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
 
-          <div class="pt-1">
-            <label for="input-notes" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+          <div>
+            <label for="input-notes" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
               Context / Session Notes
             </label>
-            <textarea id="input-notes" rows="4" placeholder="e.g. Fast morning bay loop, legs felt strong, slept deeply after 10k steps yesterday..." class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-violet-500 focus:outline-none leading-relaxed resize-y"></textarea>
+            <textarea id="input-notes" rows="4" placeholder="e.g. Fast morning bay loop, legs felt strong, slept deeply after 10k steps yesterday..." class="w-full px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-xs sm:text-sm text-slate-900 dark:text-white focus:ring-2 focus:ring-violet-500 focus:outline-none leading-snug resize-y"></textarea>
           </div>
 
-          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-            <button type="submit" class="flex-1 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition">
               Save Check-In
             </button>
-            <button id="delete-day-btn" type="button" class="px-4 py-3.5 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-semibold text-xs transition hidden">
+            <button id="delete-day-btn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-semibold text-xs transition hidden">
               Delete Entry
             </button>
           </div>
@@ -416,214 +412,242 @@
       </form>
     </section>
 
-    <!-- VIEW 2: TRENDS & INSIGHTS -->
-    <section id="view-analytics" class="hidden space-y-4">
+    <!-- VIEW 2: TRENDS & INSIGHTS (Vertically Compacted, Same Font Sizes) -->
+    <section id="view-analytics" class="hidden space-y-2.5">
 
       <!-- Timeframe Selector Bar + Smoothed/Every-Point Zoom Toggle -->
-      <div class="p-3 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1" id="range-buttons">
-          <button data-range="1" class="range-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Day</button>
-          <button data-range="7" class="range-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Week</button>
-          <button data-range="30" class="range-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Month</button>
-          <button data-range="90" class="range-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Quarter</button>
-          <button data-range="365" class="range-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300">Year</button>
-          <button data-range="all" class="range-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300">All</button>
+      <div class="px-2.5 py-1.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-wrap items-center justify-between gap-1.5">
+        <div class="flex flex-wrap items-center gap-0.5" id="range-buttons">
+          <button data-range="1" class="range-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Day</button>
+          <button data-range="7" class="range-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Week</button>
+          <button data-range="30" class="range-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Month</button>
+          <button data-range="90" class="range-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Quarter</button>
+          <button data-range="365" class="range-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">Year</button>
+          <button data-range="all" class="range-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300">All</button>
         </div>
-
-        <div class="flex items-center gap-2">
-          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 text-[11px] font-bold">
-            <button id="zoom-smoothed-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition">
-              Smoothed Avg
-            </button>
-            <button id="zoom-raw-btn" type="button" class="px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 transition">
-              Every Point
-            </button>
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800 p-0.5 text-[11px] font-bold">
+            <button id="zoom-smoothed-btn" type="button" class="px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition">Smoothed Avg</button>
+            <button id="zoom-raw-btn" type="button" class="px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition">Every Point</button>
           </div>
-          <span id="analytics-range-label" class="text-[11px] font-semibold text-slate-400 px-1 hidden sm:inline">Last 30 days</span>
+          <span id="analytics-range-label" class="text-[11px] font-semibold text-slate-400 px-1">Last 30 days</span>
         </div>
       </div>
 
-      <!-- Timeframe Summary Ribbon (Follows Day / Week / Month / Quarter / Year / All) -->
-      <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-        <!-- Column 1: Sleep & Energy -->
-        <div class="space-y-2.5 sm:space-y-3">
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate"><span class="tf-prefix">30d</span> Avg Sleep</span>
-              <span class="text-indigo-500">●</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="tf-avg-sleep" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400">/ 100</span>
-            </div>
+      <!-- Timeframe Summary Ribbon (Uniform 3x2 Grid with Minimal Vertical Height) -->
+      <div class="grid grid-cols-3 gap-1.5 items-stretch">
+        <!-- Row 1, Col 1: Sleep -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span><span class="tf-prefix">30d</span> Avg<br>Sleep</span>
+            <span class="text-indigo-500 shrink-0 leading-none">●</span>
           </div>
-
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate"><span class="tf-prefix">30d</span> Avg Energy</span>
-              <span class="text-teal-500">●</span>
+          <div class="mt-0.5">
+            <div class="flex items-baseline gap-1 leading-none">
+              <span id="tf-avg-sleep" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+              <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">/ 100</span>
             </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="tf-avg-energy" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400">/ 100</span>
+            <div class="mt-0.5 text-[10px] leading-none text-transparent select-none">—</div>
+          </div>
+        </div>
+
+        <!-- Row 1, Col 2: Steps -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span><span class="tf-prefix">30d</span> Daily<br>Steps</span>
+            <span class="text-cyan-500 shrink-0 leading-none">●</span>
+          </div>
+          <div class="mt-0.5">
+            <div class="flex items-baseline gap-1 leading-none">
+              <span id="tf-avg-steps" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+              <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">avg/d</span>
+            </div>
+            <div class="mt-0.5 text-[10px] sm:text-[11px] font-semibold text-cyan-600 dark:text-cyan-400 leading-none truncate">
+              Tot: <span id="tf-sum-steps">—</span>
             </div>
           </div>
         </div>
 
-        <!-- Column 2: Steps & Cycling -->
-        <div class="space-y-2.5 sm:space-y-3">
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate"><span class="tf-prefix">30d</span> Avg Steps</span>
-              <span class="text-cyan-500">●</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="tf-avg-steps" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400 truncate">steps</span>
-            </div>
+        <!-- Row 1, Col 3: Activity -> Sleep -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span>Activity →<br>Sleep</span>
+            <span class="text-emerald-500 shrink-0 leading-none">r</span>
           </div>
-
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate"><span class="tf-prefix">30d</span> Cycling</span>
-              <span class="text-amber-500">●</span>
+          <div class="mt-0.5">
+            <div class="flex items-baseline gap-1 leading-none">
+              <span id="tf-corr-r" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+              <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">lag r</span>
             </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="tf-sum-cycling" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400">km</span>
+            <div class="mt-0.5 text-[10px] leading-none text-transparent select-none">—</div>
+          </div>
+        </div>
+
+        <!-- Row 2, Col 1: Energy -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span><span class="tf-prefix">30d</span> Avg<br>Energy</span>
+            <span class="text-teal-500 shrink-0 leading-none">●</span>
+          </div>
+          <div class="mt-0.5">
+            <div class="flex items-baseline gap-1 leading-none">
+              <span id="tf-avg-energy" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+              <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">/ 100</span>
+            </div>
+            <div class="mt-0.5 text-[10px] leading-none text-transparent select-none">—</div>
+          </div>
+        </div>
+
+        <!-- Row 2, Col 2: Cycling -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span><span class="tf-prefix">30d</span> Ride<br>Distance</span>
+            <span class="text-amber-500 shrink-0 leading-none">●</span>
+          </div>
+          <div class="mt-0.5">
+            <div class="flex items-baseline gap-1 leading-none">
+              <span id="tf-sum-cycling" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+              <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">km tot</span>
+            </div>
+            <div class="mt-0.5 text-[10px] sm:text-[11px] font-semibold text-amber-600 dark:text-amber-400 leading-none truncate">
+              Avg: <span id="tf-avg-cycling">—</span> <span id="tf-ride-count" class="text-slate-400 font-normal"></span>
             </div>
           </div>
         </div>
 
-        <!-- Column 3: Activity -> Sleep & Feeling -->
-        <div class="space-y-2.5 sm:space-y-3">
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate">Activity → Sleep</span>
-              <span class="text-emerald-500">r</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="tf-corr-r" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400 truncate">lag r</span>
-            </div>
+        <!-- Row 2, Col 3: Feeling -->
+        <div class="px-2.5 py-1 rounded-xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-[1.1]">
+            <span><span class="tf-prefix">30d</span> Avg<br>Feeling</span>
+            <span class="text-violet-500 shrink-0 leading-none">★</span>
           </div>
-
-          <div class="p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-              <span class="truncate"><span class="tf-prefix">30d</span> Avg Feeling</span>
-              <span class="text-violet-500">★</span>
+          <div class="mt-0.5">
+            <div class="flex items-baseline gap-1 leading-none">
+              <span id="tf-avg-feeling" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-none">—</span>
+              <span class="text-[10px] sm:text-[11px] text-slate-400 leading-none">/ 10</span>
             </div>
-            <div class="mt-1.5 flex items-baseline gap-1">
-              <span id="tf-avg-feeling" class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">—</span>
-              <span class="text-[10px] sm:text-[11px] text-slate-400">/ 10</span>
-            </div>
+            <div class="mt-0.5 text-[10px] leading-none text-transparent select-none">—</div>
           </div>
         </div>
       </div>
 
-      <!-- Prior-Day Activity -> Next-Morning Sleep Intelligence -->
-      <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">Prior-Day Activity → Next-Morning Sleep Engine</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">How yesterday's Steps &amp; Km Cycled shape your Sleep Score the following morning</p>
+      <!-- Prior-Day Activity -> Next-Morning Sleep Intelligence (Compact Vertical Spacing) -->
+      <div class="px-3.5 py-2.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">Prior-Day Activity → Next-Morning Sleep</h3>
+              <button id="open-engine-help-btn" type="button" title="How these numbers are calculated" class="w-5 h-5 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold flex items-center justify-center transition shrink-0">
+                ?
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">How yesterday's activity shapes next-morning Sleep · <button type="button" id="open-engine-help-link" class="underline text-indigo-600 dark:text-indigo-400 font-semibold hover:opacity-80">Tap card or ? for guide</button></p>
           </div>
-          <span id="insight-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Analyzing...</span>
+          <span id="insight-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Analyzing...</span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">After Active Days vs Rest Days</div>
-            <div class="mt-2 flex items-baseline gap-2">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+          <div data-help-topic="active" class="engine-help-card cursor-pointer px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:border-indigo-500/50 transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-slate-400 uppercase leading-tight">After Active vs Rest Days</span>
+              <span class="text-[10px] font-bold text-indigo-500 shrink-0">Explain ↗</span>
+            </div>
+            <div class="mt-0.5 flex items-baseline gap-2 leading-tight">
               <span id="cmp-active-sleep" class="text-xl font-extrabold text-indigo-500">—</span>
               <span class="text-xs text-slate-400">vs</span>
               <span id="cmp-rest-sleep" class="text-lg font-bold text-slate-600 dark:text-slate-300">—</span>
             </div>
-            <p id="cmp-active-desc" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Next-morning Sleep after active (≥8k steps or cycling) vs lighter days.</p>
+            <p id="cmp-active-desc" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Next-morning Sleep after ≥8k steps/ride vs lighter days.</p>
           </div>
 
-          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">After Cycling Days vs Non-Ride</div>
-            <div class="mt-2 flex items-baseline gap-2">
+          <div data-help-topic="cycling" class="engine-help-card cursor-pointer px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:border-amber-500/50 transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-slate-400 uppercase leading-tight">After Cycling vs Non-Ride</span>
+              <span class="text-[10px] font-bold text-amber-500 shrink-0">Explain ↗</span>
+            </div>
+            <div class="mt-0.5 flex items-baseline gap-2 leading-tight">
               <span id="cmp-ride-sleep" class="text-xl font-extrabold text-amber-500">—</span>
               <span class="text-xs text-slate-400">vs</span>
               <span id="cmp-noride-sleep" class="text-lg font-bold text-slate-600 dark:text-slate-300">—</span>
             </div>
-            <p id="cmp-ride-desc" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Next-morning Sleep after riding vs zero-km days.</p>
+            <p id="cmp-ride-desc" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Next-morning Sleep after riding vs zero-km days.</p>
           </div>
 
-          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60">
-            <div class="text-[11px] font-bold text-slate-400 uppercase">Sleep Score ≥80 → Feeling</div>
-            <div class="mt-2 flex items-baseline gap-2">
+          <div data-help-topic="feeling" class="engine-help-card cursor-pointer px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 hover:border-violet-500/50 transition">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[11px] font-bold text-slate-400 uppercase leading-tight">Sleep ≥80 → Feeling</span>
+              <span class="text-[10px] font-bold text-violet-500 shrink-0">Explain ↗</span>
+            </div>
+            <div class="mt-0.5 flex items-baseline gap-2 leading-tight">
               <span id="cmp-highsleep-feel" class="text-xl font-extrabold text-violet-500">—</span>
               <span class="text-xs text-slate-400">vs</span>
               <span id="cmp-lowsleep-feel" class="text-lg font-bold text-slate-600 dark:text-slate-300">—</span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Subjective Feeling on well-rested mornings vs &lt;70 Sleep.</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">Feeling rating on well-rested mornings vs &lt;70 Sleep.</p>
           </div>
         </div>
       </div>
 
-      <!-- Charts Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-          <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Sleep Score &amp; Energy Trend</h4>
-          <p class="text-[11px] text-slate-400 mb-3">Daily Sleep Score (indigo) and Energy Score (teal) trajectory</p>
-          <div class="h-64 relative">
+      <!-- Charts Grid (Compact Padding & Chart Heights) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
+        <div class="px-3.5 py-2.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+          <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Sleep Score &amp; Energy Trend</h4>
+          <p class="text-[11px] text-slate-400 mb-1.5 leading-tight">Daily Sleep Score (indigo) and Energy Score (teal)</p>
+          <div class="h-48 sm:h-56 relative">
             <canvas id="chart-sleep-feeling"></canvas>
           </div>
         </div>
 
-        <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-          <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Daily Steps &amp; Km Cycled</h4>
-          <p class="text-[11px] text-slate-400 mb-3">Daily step volume paired with ride distance (km)</p>
-          <div class="h-64 relative">
+        <div class="px-3.5 py-2.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+          <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Daily Steps &amp; Km Cycled</h4>
+          <p class="text-[11px] text-slate-400 mb-1.5 leading-tight">Daily step volume paired with ride distance (km)</p>
+          <div class="h-48 sm:h-56 relative">
             <canvas id="chart-activity"></canvas>
           </div>
         </div>
 
-        <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm lg:col-span-2">
-          <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Prior-Day Activity Load vs. Next-Morning Sleep Score</h4>
-          <p class="text-[11px] text-slate-400 mb-3">Each dot maps yesterday's combined Steps + Km Cycled Load against this morning's Sleep Score</p>
-          <div class="h-64 relative">
+        <div class="px-3.5 py-2.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm lg:col-span-2">
+          <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Prior-Day Activity Load vs. Next-Morning Sleep Score</h4>
+          <p class="text-[11px] text-slate-400 mb-1.5 leading-tight">Yesterday's combined Steps + Km Cycled Load vs this morning's Sleep Score</p>
+          <div class="h-48 sm:h-56 relative">
             <canvas id="chart-scatter"></canvas>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 3: LOADED DATA INSPECTOR & REPORTS -->
-    <section id="view-inspector" class="hidden space-y-4">
-      <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+    <!-- VIEW 3: LOADED DATA INSPECTOR & REPORTS (Vertically Compacted, Same Font Sizes) -->
+    <section id="view-inspector" class="hidden space-y-2.5">
+      <div class="px-3.5 py-2.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Loaded Data Inspector &amp; Exports</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Every imported or logged day saved in local storage — tap any row to edit</p>
+            <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-tight">Loaded Data Inspector &amp; Exports</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-tight">Every imported or logged day saved locally — tap any row to edit</p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="copy-sheets-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
-              Copy for Google Sheets
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="copy-sheets-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+              Copy for Sheets
             </button>
-            <button id="export-csv-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <button id="export-csv-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
               Export CSV
             </button>
-            <button id="export-json-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <button id="export-json-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
               Backup JSON
             </button>
-            <button id="open-restore-json-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/25 transition">
+            <button id="open-restore-json-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/25 transition">
               Restore JSON
             </button>
-            <button id="clear-all-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 transition">
+            <button id="clear-all-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 transition">
               Clear All
             </button>
           </div>
         </div>
 
         <!-- Search & Filter Bar -->
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="inspector-search" type="text" placeholder="Filter by date (e.g. 2026-12) or notes..." class="flex-1 px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <select id="inspector-filter" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none">
+        <div class="flex flex-col sm:flex-row gap-1.5">
+          <input id="inspector-search" type="text" placeholder="Filter by date (e.g. 2026-12) or notes..." class="flex-1 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <select id="inspector-filter" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none">
             <option value="all">All Loaded Days</option>
             <option value="cycling">Cycling Days Only (&gt;0 km)</option>
             <option value="rated">Days With Feeling Rating</option>
@@ -632,19 +656,19 @@
         </div>
 
         <!-- Table -->
-        <div class="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-slate-800">
+        <div class="overflow-x-auto rounded-xl border border-slate-200/80 dark:border-slate-800">
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="bg-slate-100/80 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 uppercase text-[10px] tracking-wider">
-                <th class="py-3 px-3.5 font-bold">Date</th>
-                <th class="py-3 px-3.5 font-bold">Sleep</th>
-                <th class="py-3 px-3.5 font-bold">Energy</th>
-                <th class="py-3 px-3.5 font-bold">Day N−1 Load</th>
-                <th class="py-3 px-3.5 font-bold">Steps</th>
-                <th class="py-3 px-3.5 font-bold">Km Cycled</th>
-                <th class="py-3 px-3.5 font-bold">Feeling</th>
-                <th class="py-3 px-3.5 font-bold">Notes</th>
-                <th class="py-3 px-3.5 font-bold text-right">Edit</th>
+                <th class="py-2 px-3 font-bold">Date</th>
+                <th class="py-2 px-3 font-bold">Sleep</th>
+                <th class="py-2 px-3 font-bold">Energy</th>
+                <th class="py-2 px-3 font-bold">Day N−1 Load</th>
+                <th class="py-2 px-3 font-bold">Steps</th>
+                <th class="py-2 px-3 font-bold">Km Cycled</th>
+                <th class="py-2 px-3 font-bold">Feeling</th>
+                <th class="py-2 px-3 font-bold">Notes</th>
+                <th class="py-2 px-3 font-bold text-right">Edit</th>
               </tr>
             </thead>
             <tbody id="inspector-tbody" class="divide-y divide-slate-200/70 dark:divide-slate-800/70"></tbody>
@@ -653,6 +677,57 @@
       </div>
     </section>
   </main>
+
+  <!-- ENGINE EXPLANATION POP-OUT MODAL -->
+  <div id="engine-help-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xl rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">How the Insight Cards Are Calculated</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Plain-English guide to your lagged sleep &amp; recovery comparisons</p>
+        </div>
+        <button id="close-engine-help-btn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-3.5 text-xs leading-relaxed">
+        <div id="help-sec-active" class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 space-y-1.5 transition">
+          <div class="font-extrabold text-indigo-700 dark:text-indigo-300 text-sm">1. After Active Days vs Rest Days</div>
+          <p class="text-slate-700 dark:text-slate-200">Compares the <strong>Sleep Score (0–100) you wake up with the next morning</strong> based on how active you were yesterday:</p>
+          <ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+            <li><strong>Left number (Indigo):</strong> Average next-morning Sleep Score after an <strong>Active Day</strong> (yesterday had <strong>&ge; 8,000 steps</strong> OR <strong>&gt; 0 km cycled</strong>).</li>
+            <li><strong>Right number:</strong> Average next-morning Sleep Score after a <strong>Lighter / Rest Day</strong> (&lt; 8,000 steps and 0 km cycled).</li>
+          </ul>
+        </div>
+
+        <div id="help-sec-cycling" class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1.5 transition">
+          <div class="font-extrabold text-amber-700 dark:text-amber-300 text-sm">2. After Cycling Days vs Non-Ride</div>
+          <p class="text-slate-700 dark:text-slate-200">Isolates the overnight recovery effect of riding your bike:</p>
+          <ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+            <li><strong>Left number (Amber):</strong> Average next-morning Sleep Score the morning <em>after</em> a <strong>Cycling Day (&gt; 0 km)</strong>.</li>
+            <li><strong>Right number:</strong> Average next-morning Sleep Score after a <strong>Non-Ride Day (0 km)</strong>.</li>
+            <li><em>Tip:</em> If post-ride Sleep is noticeably lower, late-afternoon rides, hydration, or post-ride refueling may be keeping your nervous system elevated overnight.</li>
+          </ul>
+        </div>
+
+        <div id="help-sec-feeling" class="p-4 rounded-2xl bg-violet-500/10 border border-violet-500/25 space-y-1.5 transition">
+          <div class="font-extrabold text-violet-700 dark:text-violet-300 text-sm">3. Sleep Score &ge;80 &rarr; Feeling</div>
+          <p class="text-slate-700 dark:text-slate-200">Shows how strongly your Sleep Score translates into how you actually feel (1–10) that same morning:</p>
+          <ul class="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-300">
+            <li><strong>Left number (Violet):</strong> Average 1–10 Feeling rating on mornings when your Sleep Score was <strong>80 or higher</strong>.</li>
+            <li><strong>Right number:</strong> Average 1–10 Feeling rating on mornings when your Sleep Score was <strong>below 70</strong> (70–79 days are skipped so you see a sharp contrast).</li>
+          </ul>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70 text-[11px] text-slate-600 dark:text-slate-300">
+          <strong>Activity &rarr; Sleep (lag r):</strong> Combines yesterday's Steps (up to 60 pts at 12k steps) + Cycling (up to 50 pts at 25 km, capped at 100) and measures its correlation (<code>-1.00</code> to <code>+1.00</code>) with next-morning Sleep Score.
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex justify-end bg-slate-50 dark:bg-slate-900/50">
+        <button id="done-engine-help-btn" type="button" class="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white">Got It</button>
+      </div>
+    </div>
+  </div>
 
   <!-- IMPORT / RESTORE MODAL -->
   <div id="import-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
@@ -795,7 +870,6 @@
       let s = String(raw).trim().replace(/^["']|["']$/g, '');
       if (!s) return null;
 
-      // 13-digit epoch ms or 10-digit epoch sec (including decimal like 1796242500000.0)
       if (/^\d{10,13}(\.\d+)?$/.test(s)) {
         const num = parseFloat(s);
         const ms = num < 1e11 ? num * 1000 : num;
@@ -805,7 +879,6 @@
         }
       }
 
-      // YYYY-MM-DD or YYYY/MM/DD (with optional timestamp)
       const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
       if (isoMatch) {
         const y = isoMatch[1];
@@ -816,7 +889,6 @@
         }
       }
 
-      // DD/MM/YYYY or D/M/YY (Australian format first)
       const auMatch = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})/);
       if (auMatch) {
         let p1 = Number(auMatch[1]);
@@ -848,7 +920,6 @@
       return Object.values(entriesMap).sort((a, b) => a.date.localeCompare(b.date));
     }
 
-    // Prior-Day Activity Load Index (0-100): combines Steps (up to 60 pts @ 12k) + Cycling (up to 50 pts @ 25km)
     function computeActivityLoad(entry) {
       if (!entry) return null;
       const hasSteps = typeof entry.steps === 'number' && !isNaN(entry.steps);
@@ -876,7 +947,7 @@
 
     function computeRollingBaseline(refDateStr, windowDays = 30) {
       const sorted = getSortedEntries();
-      if (!sorted.length) return { avgSleep: null, avgEnergy: null, avgSteps: null, sumCycling: 0, avgRideKm: null, avgFeeling: null };
+      if (!sorted.length) return { avgSleep: null, avgEnergy: null, avgSteps: null, sumSteps: null, sumCycling: 0, avgRideKm: null, rideDays: 0, avgFeeling: null };
       const minDate = shiftDateISO(refDateStr, -windowDays);
       const slice = sorted.filter(e => e.date >= minDate && e.date <= refDateStr);
       const target = slice.length ? slice : sorted.slice(-windowDays);
@@ -902,8 +973,10 @@
         avgSleep: sCnt ? Math.round((sSum / sCnt) * 10) / 10 : null,
         avgEnergy: eCnt ? Math.round((eSum / eCnt) * 10) / 10 : null,
         avgSteps: stCnt ? Math.round(stSum / stCnt) : null,
+        sumSteps: stCnt ? Math.round(stSum) : null,
         sumCycling: Math.round(cSum * 10) / 10,
         avgRideKm: cRideDays ? Math.round((cSum / cRideDays) * 10) / 10 : null,
+        rideDays: cRideDays,
         avgFeeling: fCnt ? Math.round((fSum / fCnt) * 10) / 10 : null
       };
     }
@@ -942,7 +1015,6 @@
       const text = rawText.replace(/^\uFEFF/, '').trim();
       if (!text) return { records, debugInfo };
 
-      // 1. JSON Backup Support
       if (text.startsWith('{') || text.startsWith('[')) {
         try {
           const parsed = JSON.parse(text);
@@ -972,11 +1044,9 @@
         } catch (e) {}
       }
 
-      // 2. Tabular CSV / TSV / Google Sheets Paste
       const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
       if (!lines.length) return { records, debugInfo };
 
-      // Skip Samsung Health metadata line 1 if present (e.g. com.samsung.shealth.exercise,...)
       let headerRowIdx = 0;
       const firstClean = lines[0].replace(/^["']+|["']+$/g, '').trim();
       if (firstClean.startsWith('com.samsung.') && lines.length > 1) {
@@ -1006,7 +1076,6 @@
       const hasHeader = dateIdx !== -1 || sleepIdx !== -1 || stepsIdx !== -1 || cycIdx !== -1;
       const startRow = hasHeader ? headerRowIdx + 1 : 0;
 
-      // Aggregate per-day (important for multiple rides or Samsung Health segments on same day)
       const dayAgg = {};
       const exTypesSeen = new Set();
 
@@ -1037,7 +1106,6 @@
           if (cycIdx !== -1) {
             let v = parseNum(cols[cycIdx]);
             if (v !== null && v > 0) {
-              // Check exercise_type if this is a Samsung Health exercise file
               let isBike = true;
               if (exTypeIdx !== -1 && cols[exTypeIdx] !== undefined) {
                 const et = String(cols[exTypeIdx]).trim().toLowerCase().replace(/\.0$/, '');
@@ -1046,7 +1114,6 @@
                 isBike = bikeCodes.includes(et) || et.includes('cycl') || et.includes('bike');
               }
               if (isBike) {
-                // Samsung Health stores distance in meters (e.g. 24500 -> 24.50 km)
                 if (firstClean.includes('samsung') || v > 300) {
                   v = Math.round((v / 1000) * 100) / 100;
                 }
@@ -1064,7 +1131,6 @@
           if (impactIdx !== -1 && cols[impactIdx]) nParts.push(cols[impactIdx]);
           if (nParts.length) rec.notes = nParts.join(' · ');
         } else {
-          // Headerless Google Sheets paste order: Date | Energy | Sleep | Steps | Km Cycled | Comments | Health Impact | Daily Rating
           const dt = normalizeDateString(cols[0]);
           if (!dt) continue;
           if (!dayAgg[dt]) dayAgg[dt] = { date: dt, sleep: null, energy: null, steps: null, cycling: null, feeling: null, notes: '' };
@@ -1147,8 +1213,8 @@
         btn.type = 'button';
         btn.textContent = i;
         btn.className = isSel
-          ? 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-600 text-white shadow-md shadow-violet-500/30 scale-105 transition'
-          : 'py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-violet-500/15 transition';
+          ? 'py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-600 text-white shadow-md shadow-violet-500/30 scale-105 transition'
+          : 'py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-violet-500/15 transition';
         btn.addEventListener('click', () => {
           selectedFeeling = selectedFeeling === i ? null : i;
           renderFeelingButtons();
@@ -1191,7 +1257,7 @@
       const badge = document.getElementById('day-status-badge');
       if (badge) {
         badge.textContent = 'Auto-Saved';
-        badge.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300';
+        badge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300';
       }
     }
 
@@ -1203,16 +1269,16 @@
       const loadBadge = document.getElementById('prior-load-badge');
 
       if (!prevEntry) {
-        summaryEl.textContent = `No activity logged for ${prevDate} yet.`;
+        summaryEl.textContent = `No activity logged for ${prevDate}`;
         loadBadge.textContent = '—';
         return;
       }
 
       const load = computeActivityLoad(prevEntry);
       const stepsTxt = typeof prevEntry.steps === 'number' ? `${prevEntry.steps.toLocaleString()} steps` : '0 steps';
-      const cycTxt = typeof prevEntry.cycling === 'number' && prevEntry.cycling > 0 ? `${prevEntry.cycling} km cycled` : 'no cycling';
-      summaryEl.textContent = `Yesterday: ${stepsTxt} · ${cycTxt}`;
-      loadBadge.textContent = load !== null ? `${load} / 100` : '—';
+      const cycTxt = typeof prevEntry.cycling === 'number' && prevEntry.cycling > 0 ? `${prevEntry.cycling} km` : '0 km';
+      summaryEl.textContent = `${stepsTxt} · ${cycTxt}`;
+      loadBadge.textContent = load !== null ? `${load}/100` : '—';
     }
 
     function loadDayIntoForm(dateStr) {
@@ -1227,7 +1293,7 @@
 
       if (entry) {
         badge.textContent = 'Saved Entry';
-        badge.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300';
+        badge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300';
         delBtn.classList.remove('hidden');
         sleepIn.value = entry.sleep !== null && entry.sleep !== undefined ? entry.sleep : '';
         energyIn.value = entry.energy !== null && entry.energy !== undefined ? entry.energy : '';
@@ -1237,7 +1303,7 @@
         selectedFeeling = entry.feeling !== null && entry.feeling !== undefined ? entry.feeling : null;
       } else {
         badge.textContent = 'New Entry';
-        badge.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300';
+        badge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300';
         delBtn.classList.add('hidden');
         sleepIn.value = '';
         energyIn.value = '';
@@ -1361,7 +1427,6 @@
         };
       }
 
-      // Choose clean bucket size for multi-day ranges so trends are easy to scan
       let bucketSize = 3;
       if (list.length > 400) bucketSize = 30;
       else if (list.length > 120) bucketSize = 14;
@@ -1397,17 +1462,20 @@
       const series = bucketSeriesForChart(list, chartZoomMode);
 
       document.getElementById('analytics-range-label').textContent = `${rangeNames[activeRange] || ''} · ${series.bucketLabel}`;
-      document.querySelectorAll('.tf-prefix').forEach(el => { el.textContent = prefixNames[activeRange] || '30d'; });
+      document.querySelectorAll('.tf-prefix').forEach(el => {
+        el.textContent = prefixNames[activeRange] || '30d';
+      });
 
-      // Update Timeframe Summary Ribbon
       const tfAvg = computeAverages(list);
       document.getElementById('tf-avg-sleep').textContent = tfAvg.avgSleep !== null ? tfAvg.avgSleep : '—';
       document.getElementById('tf-avg-energy').textContent = tfAvg.avgEnergy !== null ? tfAvg.avgEnergy : '—';
       document.getElementById('tf-avg-steps').textContent = tfAvg.avgSteps !== null ? tfAvg.avgSteps.toLocaleString() : '—';
+      document.getElementById('tf-sum-steps').textContent = tfAvg.sumSteps !== null ? tfAvg.sumSteps.toLocaleString() : '—';
       document.getElementById('tf-sum-cycling').textContent = list.length ? tfAvg.sumCycling.toFixed(1) : '—';
+      document.getElementById('tf-avg-cycling').textContent = tfAvg.avgRideKm !== null ? `${tfAvg.avgRideKm} km/ride` : '0 km';
+      document.getElementById('tf-ride-count').textContent = tfAvg.rideDays ? `(${tfAvg.rideDays}d)` : '';
       document.getElementById('tf-avg-feeling').textContent = tfAvg.avgFeeling !== null ? tfAvg.avgFeeling : '—';
 
-      // Prior-Day Activity -> Next-Morning Sleep comparisons
       const activeNextSleep = [], restNextSleep = [];
       const rideNextSleep = [], noRideNextSleep = [];
       const highSleepFeel = [], lowSleepFeel = [];
@@ -1539,7 +1607,7 @@
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">No matching records found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-slate-400">No matching records found.</td></tr>`;
         return;
       }
 
@@ -1548,16 +1616,16 @@
         const pLoad = computeActivityLoad(prev);
         return `
           <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-            <td class="py-2.5 px-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">${e.date}</td>
-            <td class="py-2.5 px-3.5 font-semibold text-indigo-600 dark:text-indigo-400">${e.sleep !== null && e.sleep !== undefined ? e.sleep : '—'}</td>
-            <td class="py-2.5 px-3.5 font-semibold text-teal-600 dark:text-teal-400">${e.energy !== null && e.energy !== undefined ? e.energy : '—'}</td>
-            <td class="py-2.5 px-3.5 font-semibold text-emerald-600 dark:text-emerald-400">${pLoad !== null ? pLoad : '—'}</td>
-            <td class="py-2.5 px-3.5 font-semibold text-cyan-600 dark:text-cyan-400">${e.steps !== null && e.steps !== undefined ? Number(e.steps).toLocaleString() : '—'}</td>
-            <td class="py-2.5 px-3.5 font-semibold text-amber-600 dark:text-amber-400">${e.cycling !== null && e.cycling !== undefined && e.cycling > 0 ? e.cycling : '—'}</td>
-            <td class="py-2.5 px-3.5 font-bold text-violet-600 dark:text-violet-400">${e.feeling !== null && e.feeling !== undefined ? e.feeling + '/10' : '—'}</td>
-            <td class="py-2.5 px-3.5 text-slate-500 dark:text-slate-400 max-w-xs truncate">${e.notes || ''}</td>
-            <td class="py-2.5 px-3.5 text-right">
-              <button type="button" data-edit-date="${e.date}" class="edit-row-btn px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 font-bold hover:bg-indigo-500/20">Open</button>
+            <td class="py-1.5 px-3 font-bold text-slate-900 dark:text-white whitespace-nowrap">${e.date}</td>
+            <td class="py-1.5 px-3 font-semibold text-indigo-600 dark:text-indigo-400">${e.sleep !== null && e.sleep !== undefined ? e.sleep : '—'}</td>
+            <td class="py-1.5 px-3 font-semibold text-teal-600 dark:text-teal-400">${e.energy !== null && e.energy !== undefined ? e.energy : '—'}</td>
+            <td class="py-1.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">${pLoad !== null ? pLoad : '—'}</td>
+            <td class="py-1.5 px-3 font-semibold text-cyan-600 dark:text-cyan-400">${e.steps !== null && e.steps !== undefined ? Number(e.steps).toLocaleString() : '—'}</td>
+            <td class="py-1.5 px-3 font-semibold text-amber-600 dark:text-amber-400">${e.cycling !== null && e.cycling !== undefined && e.cycling > 0 ? e.cycling : '—'}</td>
+            <td class="py-1.5 px-3 font-bold text-violet-600 dark:text-violet-400">${e.feeling !== null && e.feeling !== undefined ? e.feeling + '/10' : '—'}</td>
+            <td class="py-1.5 px-3 text-slate-500 dark:text-slate-400 max-w-xs truncate">${e.notes || ''}</td>
+            <td class="py-1.5 px-3 text-right">
+              <button type="button" data-edit-date="${e.date}" class="edit-row-btn px-2 py-0.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 font-bold hover:bg-indigo-500/20">Open</button>
             </td>
           </tr>
         `;
@@ -1577,8 +1645,8 @@
       document.querySelectorAll('.nav-tab').forEach(b => {
         const active = b.getAttribute('data-tab') === tabName;
         b.className = active
-          ? 'nav-tab active-tab px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-          : 'nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800';
+          ? 'nav-tab active-tab px-3 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+          : 'nav-tab px-3 py-1 rounded-lg text-[11px] font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800';
       });
       document.getElementById('view-checkin').classList.toggle('hidden', tabName !== 'checkin');
       document.getElementById('view-analytics').classList.toggle('hidden', tabName !== 'analytics');
@@ -1619,7 +1687,6 @@
     }
 
     async function initPulse08App() {
-      // Detect sandboxed preview iframe vs real GitHub Pages URL
       if (window.self !== window.top || window.location.protocol === 'about:' || window.location.protocol === 'blob:') {
         document.getElementById('preview-warning-banner').classList.remove('hidden');
       }
@@ -1633,7 +1700,6 @@
       updateTopRibbon();
       loadDayIntoForm(todayISO);
 
-      // Theme toggle (defaults to clean white Light Mode)
       document.getElementById('theme-toggle-btn').addEventListener('click', () => {
         document.documentElement.classList.toggle('dark');
         if (!document.getElementById('view-analytics').classList.contains('hidden')) {
@@ -1641,12 +1707,10 @@
         }
       });
 
-      // Tab navigation
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
       });
 
-      // Date navigation
       dateInput.addEventListener('change', () => loadDayIntoForm(dateInput.value));
       document.getElementById('prev-day-btn').addEventListener('click', () => {
         dateInput.value = shiftDateISO(dateInput.value, -1);
@@ -1661,7 +1725,6 @@
         loadDayIntoForm(dateInput.value);
       });
 
-      // Instant Auto-Save on every input field
       ['input-sleep', 'input-energy', 'input-steps', 'input-cycling', 'input-notes'].forEach(id => {
         const el = document.getElementById(id);
         el.addEventListener('input', () => {
@@ -1670,7 +1733,6 @@
         });
       });
 
-      // Quick +1k Steps & +5km Cycling buttons
       document.querySelectorAll('.quick-step-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const inp = document.getElementById('input-steps');
@@ -1690,7 +1752,6 @@
         });
       });
 
-      // Form Submit (Save Check-In) & Delete Entry
       document.getElementById('checkin-form').addEventListener('submit', (e) => {
         e.preventDefault();
         autoSaveCurrentDay(dateInput.value);
@@ -1707,31 +1768,53 @@
         showToast(`Deleted entry for ${dt}.`);
       });
 
-      // Timeframe buttons (Trends & Insights)
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeRange = btn.getAttribute('data-range');
           document.querySelectorAll('.range-btn').forEach(b => {
             const isAct = b === btn;
             b.className = isAct
-              ? 'range-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white'
-              : 'range-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300';
+              ? 'range-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white'
+              : 'range-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300';
           });
           renderAnalytics();
         });
       });
 
-      // Smoothed Avg vs Every Data Point Zoom Toggle
+      // Engine Explanation Pop-Out Modal
+      const helpModal = document.getElementById('engine-help-modal');
+      function openEngineHelp(topic) {
+        helpModal.classList.remove('hidden');
+        ['active', 'cycling', 'feeling'].forEach(t => {
+          const sec = document.getElementById(`help-sec-${t}`);
+          if (sec) sec.classList.toggle('ring-2', t === topic);
+          if (sec) sec.classList.toggle('ring-indigo-500', t === topic);
+        });
+        if (topic) {
+          const target = document.getElementById(`help-sec-${topic}`);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+      const closeEngineHelp = () => helpModal.classList.add('hidden');
+      document.getElementById('open-engine-help-btn').addEventListener('click', () => openEngineHelp(null));
+      document.getElementById('open-engine-help-link').addEventListener('click', () => openEngineHelp(null));
+      document.getElementById('close-engine-help-btn').addEventListener('click', closeEngineHelp);
+      document.getElementById('done-engine-help-btn').addEventListener('click', closeEngineHelp);
+      helpModal.addEventListener('click', (e) => { if (e.target === helpModal) closeEngineHelp(); });
+      document.querySelectorAll('.engine-help-card').forEach(card => {
+        card.addEventListener('click', () => openEngineHelp(card.getAttribute('data-help-topic')));
+      });
+
       const zoomSmoothedBtn = document.getElementById('zoom-smoothed-btn');
       const zoomRawBtn = document.getElementById('zoom-raw-btn');
       function updateZoomToggleUI() {
         const isSmooth = chartZoomMode === 'smoothed';
         zoomSmoothedBtn.className = isSmooth
-          ? 'px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition'
-          : 'px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 transition';
+          ? 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition'
+          : 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
         zoomRawBtn.className = !isSmooth
-          ? 'px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition'
-          : 'px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 transition';
+          ? 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition'
+          : 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
       }
       zoomSmoothedBtn.addEventListener('click', () => {
         chartZoomMode = 'smoothed';
@@ -1744,11 +1827,9 @@
         renderAnalytics();
       });
 
-      // Inspector search & filter
       document.getElementById('inspector-search').addEventListener('input', renderInspectorTable);
       document.getElementById('inspector-filter').addEventListener('change', renderInspectorTable);
 
-      // Exports & Clear All
       document.getElementById('copy-sheets-btn').addEventListener('click', () => {
         const rows = [['Date', 'Sleep Score', 'Energy Score', 'Steps', 'Km Cycled', 'Feeling', 'Notes']];
         for (const e of getSortedEntries()) {
@@ -1770,7 +1851,7 @@
       });
 
       document.getElementById('export-json-btn').addEventListener('click', () => {
-        const payload = { app: 'Pulse08', version: '5.6', exportedAt: new Date().toISOString(), entries: entriesMap };
+        const payload = { app: 'Pulse08', version: '7.0', exportedAt: new Date().toISOString(), entries: entriesMap };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -1788,7 +1869,6 @@
         showToast('All local entries cleared.');
       });
 
-      // Import / Restore Modal Controls
       const importModal = document.getElementById('import-modal');
       const previewBox = document.getElementById('import-preview-box');
       const pasteArea = document.getElementById('paste-area');
