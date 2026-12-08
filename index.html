@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -21,11 +21,6 @@
   </script>
   <style>
     body { font-family: 'Inter', system-ui, sans-serif; }
-    input[type="range"] { -webkit-appearance: none; appearance: none; height: 8px; border-radius: 9999px; background: rgba(148, 163, 184, 0.25); }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 9999px;
-      background: #6366f1; cursor: pointer; border: 3px solid #ffffff; box-shadow: 0 2px 8px rgba(99, 102, 241, 0.45);
-    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -42,7 +37,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.9</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v5.0</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -143,7 +138,7 @@
     </section>
 
     <!-- VIEW 1: DAILY CHECK-IN -->
-    <section id="view-checkin" class="space-y-6">
+    <section id="view-checkin" class="space-y-5">
       <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-2.5">
           <button id="prev-day-btn" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95" title="Previous Day">
@@ -188,93 +183,104 @@
         </div>
       </div>
 
-      <!-- 4 Core Metric Input Cards -->
-      <form id="checkin-form" class="space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- 1. Sleep Score -->
-          <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-2xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center font-bold">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      <!-- 4 Entry Boxes (50% Full-Width Each) + Full-Width Feeling & 4-Line Notes -->
+      <form id="checkin-form" class="space-y-5">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4">
+          <!-- 1. Sleep Score (50% width, no slider) -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center font-bold shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
                 </div>
-                <div>
-                  <h2 class="text-sm font-bold text-slate-900 dark:text-white">Sleep Score</h2>
-                  <p class="text-[11px] text-slate-400">Last night's recovery (0–100)</p>
+                <div class="min-w-0">
+                  <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Sleep Score</h2>
+                  <p class="text-[10px] text-slate-400 truncate">0–100</p>
                 </div>
               </div>
-              <span id="sleep-tier-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">—</span>
+              <span id="sleep-tier-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 shrink-0">—</span>
             </div>
 
-            <div class="flex items-center gap-3">
-              <input id="input-sleep" type="number" min="0" max="100" step="1" placeholder="82" class="w-24 px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-xl font-extrabold text-center text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-              <input id="slider-sleep" type="range" min="0" max="100" value="80" class="flex-1" />
-            </div>
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>30d Baseline: <strong id="base-sleep" class="text-slate-600 dark:text-slate-300">—</strong></span>
+            <input id="input-sleep" type="number" min="0" max="100" step="1" placeholder="82" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400">
+              <span>30d: <strong id="base-sleep" class="text-slate-600 dark:text-slate-300">—</strong></span>
               <span id="delta-sleep" class="font-semibold"></span>
             </div>
           </div>
 
-          <!-- 2. Daily Steps -->
-          <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-2xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center font-bold">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <!-- 2. Daily Steps (50% width) -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center font-bold shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 </div>
-                <div>
-                  <h2 class="text-sm font-bold text-slate-900 dark:text-white">Daily Steps</h2>
-                  <p class="text-[11px] text-slate-400">Today's step count</p>
+                <div class="min-w-0">
+                  <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Daily Steps</h2>
+                  <p class="text-[10px] text-slate-400 truncate">Step count</p>
                 </div>
               </div>
-              <span id="steps-goal-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">Goal 10k</span>
+              <button type="button" data-step-add="1000" class="quick-step-btn px-2 py-0.5 rounded-lg text-[10px] font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 hover:bg-cyan-500/25 shrink-0">+1k</button>
             </div>
 
-            <div class="flex items-center gap-2">
-              <input id="input-steps" type="number" min="0" max="100000" step="1" placeholder="8500" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 focus:outline-none" />
-              <div class="flex flex-col gap-1">
-                <button type="button" data-step-add="1000" class="quick-step-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 hover:bg-cyan-500/25">+1k</button>
-                <button type="button" data-step-add="2500" class="quick-step-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-300 hover:bg-cyan-500/25">+2.5k</button>
-              </div>
-            </div>
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>30d Baseline: <strong id="base-steps" class="text-slate-600 dark:text-slate-300">—</strong></span>
+            <input id="input-steps" type="number" min="0" max="100000" step="1" placeholder="8500" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-cyan-500 focus:outline-none" />
+
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400">
+              <span>30d: <strong id="base-steps" class="text-slate-600 dark:text-slate-300">—</strong></span>
               <span id="delta-steps" class="font-semibold"></span>
             </div>
           </div>
 
-          <!-- 3. Km Cycled -->
-          <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center font-bold">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
+          <!-- 3. Km Cycled (50% width) -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-500 flex items-center justify-center font-bold shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 6a1 1 0 100-2 1 1 0 000 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></svg>
                 </div>
-                <div>
-                  <h2 class="text-sm font-bold text-slate-900 dark:text-white">Km Cycled</h2>
-                  <p class="text-[11px] text-slate-400">Outdoor or indoor distance</p>
+                <div class="min-w-0">
+                  <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Km Cycled</h2>
+                  <p class="text-[10px] text-slate-400 truncate">Distance</p>
                 </div>
               </div>
-              <span id="cycling-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">km</span>
+              <button type="button" data-km-add="5" class="quick-km-btn px-2 py-0.5 rounded-lg text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 hover:bg-amber-500/25 shrink-0">+5km</button>
             </div>
 
-            <div class="flex items-center gap-2">
-              <input id="input-cycling" type="number" min="0" max="1000" step="0.1" placeholder="0.0" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
-              <div class="flex flex-col gap-1">
-                <button type="button" data-km-add="5" class="quick-km-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 hover:bg-amber-500/25">+5 km</button>
-                <button type="button" data-km-add="15" class="quick-km-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 hover:bg-amber-500/25">+15 km</button>
-              </div>
-            </div>
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span>Ride-Day Avg: <strong id="base-cycling" class="text-slate-600 dark:text-slate-300">—</strong></span>
+            <input id="input-cycling" type="number" min="0" max="1000" step="0.1" placeholder="0.0" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:outline-none" />
+
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400">
+              <span>Ride Avg: <strong id="base-cycling" class="text-slate-600 dark:text-slate-300">—</strong></span>
               <span id="delta-cycling" class="font-semibold"></span>
+            </div>
+          </div>
+
+          <!-- 4. Daily Rating Box (50% width, synced with 1-10 Feeling buttons) -->
+          <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-2 min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-violet-500/15 text-violet-500 flex items-center justify-center font-bold shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                </div>
+                <div class="min-w-0">
+                  <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Daily Rating</h2>
+                  <p class="text-[10px] text-slate-400 truncate">1–10 score</p>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300 shrink-0">/ 10</span>
+            </div>
+
+            <input id="input-feeling-num" type="number" min="1" max="10" step="1" placeholder="8" class="w-full px-3 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-violet-500 focus:outline-none" />
+
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400">
+              <span>30d Avg: <strong id="base-feeling" class="text-slate-600 dark:text-slate-300">—</strong></span>
+              <span id="delta-feeling" class="font-semibold"></span>
             </div>
           </div>
         </div>
 
-        <!-- 4. Subjective Feeling & Notes Card -->
-        <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-5">
+        <!-- Full-Width "How Do You Feel Today?" & 4-Line Notes Card -->
+        <div class="w-full p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 class="text-base font-extrabold text-slate-900 dark:text-white">How Do You Feel Today?</h2>
@@ -285,19 +291,16 @@
             </div>
           </div>
 
-          <div id="feeling-scale-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+          <div id="feeling-scale-grid" class="w-full grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-            <div class="sm:col-span-2">
-              <label for="input-notes" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Context / Session Notes (Optional)</label>
-              <input id="input-notes" type="text" placeholder="e.g. Fasted morning 25km ride, late dinner, felt super fresh..." class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
-            </div>
-            <div class="flex items-end">
-              <button type="submit" class="w-full py-3 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition active:scale-[0.99]">
-                Save Check-In
-              </button>
-            </div>
+          <div class="w-full space-y-2">
+            <label for="input-notes" class="block text-xs font-bold text-slate-600 dark:text-slate-300">Context / Session Notes (Optional)</label>
+            <textarea id="input-notes" rows="4" placeholder="e.g. Fasted morning 25km ride, sleep felt deep and uninterrupted, legs feeling fresh and responsive..." class="w-full px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-y leading-relaxed"></textarea>
           </div>
+
+          <button type="submit" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition active:scale-[0.99]">
+            Save Check-In
+          </button>
         </div>
       </form>
     </section>
@@ -681,8 +684,11 @@
           : 'py-3 rounded-2xl text-sm font-bold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 hover:bg-violet-500/15 hover:text-violet-600 dark:hover:text-violet-300 transition';
         btn.addEventListener('click', () => {
           selectedFeeling = (selectedFeeling === i) ? null : i;
+          const fNumIn = document.getElementById('input-feeling-num');
+          if (fNumIn) fNumIn.value = selectedFeeling !== null ? selectedFeeling : '';
           renderFeelingButtons();
           updateFeelingLabel();
+          updateLiveDeltasAndBaselines(document.getElementById('checkin-date').value);
         });
         grid.appendChild(btn);
       }
@@ -721,29 +727,29 @@
       const entry = entriesMap[dateStr];
       const badge = document.getElementById('day-status-badge');
       const sleepIn = document.getElementById('input-sleep');
-      const sleepSl = document.getElementById('slider-sleep');
       const stepsIn = document.getElementById('input-steps');
       const cycIn = document.getElementById('input-cycling');
+      const fNumIn = document.getElementById('input-feeling-num');
       const notesIn = document.getElementById('input-notes');
 
       if (entry) {
         badge.textContent = 'Saved Entry';
         badge.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300';
         sleepIn.value = entry.sleep !== null && entry.sleep !== undefined ? entry.sleep : '';
-        sleepSl.value = entry.sleep !== null && entry.sleep !== undefined ? entry.sleep : 80;
         stepsIn.value = entry.steps !== null && entry.steps !== undefined ? entry.steps : '';
         cycIn.value = entry.cycling !== null && entry.cycling !== undefined ? entry.cycling : '';
         notesIn.value = entry.notes || '';
         selectedFeeling = entry.feeling !== null && entry.feeling !== undefined ? entry.feeling : null;
+        if (fNumIn) fNumIn.value = selectedFeeling !== null ? selectedFeeling : '';
       } else {
         badge.textContent = 'New Entry';
         badge.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300';
         sleepIn.value = '';
-        sleepSl.value = 80;
         stepsIn.value = '';
         cycIn.value = '';
         notesIn.value = '';
         selectedFeeling = null;
+        if (fNumIn) fNumIn.value = '';
       }
 
       renderFeelingButtons();
@@ -757,6 +763,8 @@
       document.getElementById('base-sleep').textContent = base.avgSleep !== null ? base.avgSleep : '—';
       document.getElementById('base-steps').textContent = base.avgSteps !== null ? base.avgSteps.toLocaleString() : '—';
       document.getElementById('base-cycling').textContent = base.avgRideKm !== null ? `${base.avgRideKm} km` : '—';
+      const baseFeelEl = document.getElementById('base-feeling');
+      if (baseFeelEl) baseFeelEl.textContent = base.avgFeeling !== null ? base.avgFeeling : '—';
 
       const sVal = parseNum(document.getElementById('input-sleep').value);
       const stVal = parseNum(document.getElementById('input-steps').value);
@@ -772,23 +780,32 @@
       const dSleep = document.getElementById('delta-sleep');
       if (sVal !== null && base.avgSleep !== null) {
         const diff = Math.round((sVal - base.avgSleep) * 10) / 10;
-        dSleep.textContent = `${diff >= 0 ? '+' : ''}${diff} vs 30d`;
+        dSleep.textContent = `${diff >= 0 ? '+' : ''}${diff}`;
         dSleep.className = diff >= 0 ? 'font-semibold text-emerald-500' : 'font-semibold text-amber-500';
       } else dSleep.textContent = '';
 
       const dSteps = document.getElementById('delta-steps');
       if (stVal !== null && base.avgSteps !== null) {
         const diff = Math.round(stVal - base.avgSteps);
-        dSteps.textContent = `${diff >= 0 ? '+' : ''}${diff.toLocaleString()} vs 30d`;
+        dSteps.textContent = `${diff >= 0 ? '+' : ''}${diff.toLocaleString()}`;
         dSteps.className = diff >= 0 ? 'font-semibold text-emerald-500' : 'font-semibold text-slate-400';
       } else dSteps.textContent = '';
 
       const dCyc = document.getElementById('delta-cycling');
       if (cVal !== null && cVal > 0 && base.avgRideKm !== null) {
         const diff = Math.round((cVal - base.avgRideKm) * 10) / 10;
-        dCyc.textContent = `${diff >= 0 ? '+' : ''}${diff} km vs avg ride`;
+        dCyc.textContent = `${diff >= 0 ? '+' : ''}${diff} km`;
         dCyc.className = diff >= 0 ? 'font-semibold text-emerald-500' : 'font-semibold text-slate-400';
       } else dCyc.textContent = '';
+
+      const dFeel = document.getElementById('delta-feeling');
+      if (dFeel) {
+        if (selectedFeeling !== null && base.avgFeeling !== null) {
+          const diff = Math.round((selectedFeeling - base.avgFeeling) * 10) / 10;
+          dFeel.textContent = `${diff >= 0 ? '+' : ''}${diff}`;
+          dFeel.className = diff >= 0 ? 'font-semibold text-emerald-500' : 'font-semibold text-slate-400';
+        } else dFeel.textContent = '';
+      }
     }
 
     function updateTopRibbon() {
@@ -1252,7 +1269,6 @@
         } else {
           dt = normalizeDateString(cols[0]);
           if (cols.length >= 7) {
-            // Sheet format without header: Date | energy score | sleep score | nr steps | Km cycled | Comments | Health Impact | Daily Rating
             energy = parseNum(cols[1]);
             sleep = parseNum(cols[2]);
             steps = parseNum(cols[3]);
@@ -1398,15 +1414,24 @@
       });
 
       const sleepIn = document.getElementById('input-sleep');
-      const sleepSl = document.getElementById('slider-sleep');
       sleepIn.addEventListener('input', () => {
-        if (sleepIn.value !== '') sleepSl.value = sleepIn.value;
         updateLiveDeltasAndBaselines(dateInput.value);
       });
-      sleepSl.addEventListener('input', () => {
-        sleepIn.value = sleepSl.value;
-        updateLiveDeltasAndBaselines(dateInput.value);
-      });
+
+      const fNumIn = document.getElementById('input-feeling-num');
+      if (fNumIn) {
+        fNumIn.addEventListener('input', () => {
+          const v = parseNum(fNumIn.value);
+          if (v !== null && v >= 1 && v <= 10) {
+            selectedFeeling = Math.round(v);
+          } else if (fNumIn.value === '') {
+            selectedFeeling = null;
+          }
+          renderFeelingButtons();
+          updateFeelingLabel();
+          updateLiveDeltasAndBaselines(dateInput.value);
+        });
+      }
 
       document.getElementById('input-steps').addEventListener('input', () => updateLiveDeltasAndBaselines(dateInput.value));
       document.getElementById('input-cycling').addEventListener('input', () => updateLiveDeltasAndBaselines(dateInput.value));
@@ -1584,7 +1609,7 @@
       });
 
       document.getElementById('export-json-btn').addEventListener('click', () => {
-        const payload = { app: 'Pulse08', version: 4, exportedAt: new Date().toISOString(), records: entriesMap };
+        const payload = { app: 'Pulse08', version: 5, exportedAt: new Date().toISOString(), records: entriesMap };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -1597,11 +1622,11 @@
           const resp = await fetch(window.location.href);
           const rawHtml = await resp.text();
           if (rawHtml && rawHtml.includes('<!DOCTYPE html>')) {
-            copyTextSafe(rawHtml, 'Copied clean v4.9 HTML for GitHub!');
+            copyTextSafe(rawHtml, 'Copied clean v5.0 HTML for GitHub!');
             return;
           }
         } catch (e) {}
-        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.9 HTML for GitHub!');
+        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v5.0 HTML for GitHub!');
       });
 
       document.getElementById('clear-data-btn').addEventListener('click', () => {
