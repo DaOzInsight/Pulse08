@@ -84,7 +84,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v5.2</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v5.3</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -186,6 +186,27 @@
 
     <!-- VIEW 1: DAILY CHECK-IN -->
     <section id="view-checkin" class="space-y-5">
+      <!-- Prior-Day Activity Context Card (Top) -->
+      <div id="prior-day-context-card" class="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-indigo-500/10 via-cyan-500/10 to-amber-500/10 border border-indigo-500/20 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Yesterday's Activity Load (Day N−1)</div>
+          <p id="prior-day-summary-text" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1">
+            No entry recorded for yesterday yet.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-3 py-2 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-right">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Yesterday Steps</div>
+            <div id="prior-day-steps-val" class="text-sm font-extrabold text-cyan-600 dark:text-cyan-400">—</div>
+          </div>
+          <div class="px-3 py-2 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-right">
+            <div class="text-[10px] font-bold uppercase text-slate-400">Yesterday Ride</div>
+            <div id="prior-day-cycling-val" class="text-sm font-extrabold text-amber-600 dark:text-amber-400">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Check-In Date Selector Bar (Directly Above Input Boxes) -->
       <div class="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-2.5">
           <button id="prev-day-btn" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95" title="Previous Day">
@@ -207,26 +228,6 @@
           <span id="day-status-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300">
             New Entry
           </span>
-        </div>
-      </div>
-
-      <!-- Prior-Day Activity Context Card -->
-      <div id="prior-day-context-card" class="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-indigo-500/10 via-cyan-500/10 to-amber-500/10 border border-indigo-500/20 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Yesterday's Activity Load (Day N−1)</div>
-          <p id="prior-day-summary-text" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 mt-1">
-            No entry recorded for yesterday yet.
-          </p>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="px-3 py-2 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-right">
-            <div class="text-[10px] font-bold uppercase text-slate-400">Yesterday Steps</div>
-            <div id="prior-day-steps-val" class="text-sm font-extrabold text-cyan-600 dark:text-cyan-400">—</div>
-          </div>
-          <div class="px-3 py-2 rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/70 dark:border-slate-800 text-right">
-            <div class="text-[10px] font-bold uppercase text-slate-400">Yesterday Ride</div>
-            <div id="prior-day-cycling-val" class="text-sm font-extrabold text-amber-600 dark:text-amber-400">—</div>
-          </div>
         </div>
       </div>
 
