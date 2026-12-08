@@ -84,7 +84,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v5.1</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v5.2</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -735,9 +735,41 @@
           if (fNumIn) fNumIn.value = selectedFeeling !== null ? selectedFeeling : '';
           renderFeelingButtons();
           updateFeelingLabel();
-          updateLiveDeltasAndBaselines(document.getElementById('checkin-date').value);
+          const curDt = document.getElementById('checkin-date').value;
+          updateLiveDeltasAndBaselines(curDt);
+          autoSaveCurrentDay(curDt);
         });
         grid.appendChild(btn);
+      }
+    }
+
+    function autoSaveCurrentDay(dateStr) {
+      const dt = dateStr || document.getElementById('checkin-date').value;
+      if (!dt) return;
+      const sleepVal = parseNum(document.getElementById('input-sleep').value);
+      const stepsVal = parseNum(document.getElementById('input-steps').value);
+      const cyclingVal = parseNum(document.getElementById('input-cycling').value);
+      const notesVal = document.getElementById('input-notes').value.trim();
+      const existing = entriesMap[dt];
+
+      const hasAnyValue = sleepVal !== null || stepsVal !== null || cyclingVal !== null || selectedFeeling !== null || notesVal !== '';
+      if (!hasAnyValue && !existing) return;
+
+      entriesMap[dt] = {
+        date: dt,
+        sleep: sleepVal,
+        energy: existing && existing.energy !== undefined ? existing.energy : null,
+        steps: stepsVal,
+        cycling: cyclingVal,
+        feeling: selectedFeeling,
+        notes: notesVal
+      };
+      saveStorage();
+      updateTopRibbon();
+      const badge = document.getElementById('day-status-badge');
+      if (badge) {
+        badge.textContent = 'Auto-Saved';
+        badge.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300';
       }
     }
 
@@ -1463,6 +1495,7 @@
       const sleepIn = document.getElementById('input-sleep');
       sleepIn.addEventListener('input', () => {
         updateLiveDeltasAndBaselines(dateInput.value);
+        autoSaveCurrentDay(dateInput.value);
       });
 
       const fNumIn = document.getElementById('input-feeling-num');
@@ -1477,17 +1510,28 @@
           renderFeelingButtons();
           updateFeelingLabel();
           updateLiveDeltasAndBaselines(dateInput.value);
+          autoSaveCurrentDay(dateInput.value);
         });
       }
 
-      document.getElementById('input-steps').addEventListener('input', () => updateLiveDeltasAndBaselines(dateInput.value));
-      document.getElementById('input-cycling').addEventListener('input', () => updateLiveDeltasAndBaselines(dateInput.value));
+      document.getElementById('input-steps').addEventListener('input', () => {
+        updateLiveDeltasAndBaselines(dateInput.value);
+        autoSaveCurrentDay(dateInput.value);
+      });
+      document.getElementById('input-cycling').addEventListener('input', () => {
+        updateLiveDeltasAndBaselines(dateInput.value);
+        autoSaveCurrentDay(dateInput.value);
+      });
+      document.getElementById('input-notes').addEventListener('input', () => {
+        autoSaveCurrentDay(dateInput.value);
+      });
 
       document.querySelectorAll('.quick-step-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const cur = parseNum(document.getElementById('input-steps').value) || 0;
           document.getElementById('input-steps').value = cur + Number(btn.dataset.stepAdd);
           updateLiveDeltasAndBaselines(dateInput.value);
+          autoSaveCurrentDay(dateInput.value);
         });
       });
 
@@ -1496,6 +1540,7 @@
           const cur = parseNum(document.getElementById('input-cycling').value) || 0;
           document.getElementById('input-cycling').value = Math.round((cur + Number(btn.dataset.kmAdd)) * 10) / 10;
           updateLiveDeltasAndBaselines(dateInput.value);
+          autoSaveCurrentDay(dateInput.value);
         });
       });
 
@@ -1503,17 +1548,7 @@
         ev.preventDefault();
         const dt = dateInput.value;
         if (!dt) return;
-        const existing = entriesMap[dt] || {};
-        entriesMap[dt] = {
-          date: dt,
-          sleep: parseNum(document.getElementById('input-sleep').value),
-          energy: existing.energy !== undefined ? existing.energy : null,
-          steps: parseNum(document.getElementById('input-steps').value),
-          cycling: parseNum(document.getElementById('input-cycling').value),
-          feeling: selectedFeeling,
-          notes: document.getElementById('input-notes').value.trim()
-        };
-        saveStorage();
+        autoSaveCurrentDay(dt);
         refreshAllViews();
         showToast(`Saved Pulse08 check-in for ${dt}!`);
       });
