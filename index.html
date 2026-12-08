@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
@@ -67,7 +66,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v3.8</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v3.9</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -93,15 +92,15 @@
     <!-- Primary Navigation Tabs -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       <nav aria-label="Dashboard sections" class="flex gap-1 overflow-x-auto no-scrollbar pb-2">
-        <button data-tab="checkin" class="nav-tab-btn active-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm">
+        <button data-tab="checkin" type="button" class="nav-tab-btn active-tab flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
           Daily Check-In
         </button>
-        <button data-tab="trends" class="nav-tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all whitespace-nowrap cursor-pointer">
+        <button data-tab="trends" type="button" class="nav-tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all whitespace-nowrap cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
           Trends &amp; Insights
         </button>
-        <button data-tab="history" class="nav-tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all whitespace-nowrap cursor-pointer">
+        <button data-tab="history" type="button" class="nav-tab-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all whitespace-nowrap cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
           Imported Data &amp; Reports
         </button>
@@ -453,9 +452,6 @@
           </button>
           <button id="open-restore-json-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 transition-colors cursor-pointer">
             Restore JSON
-          </button>
-          <button id="copy-html-source-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer">
-            Copy App HTML for GitHub
           </button>
           <button id="clear-data-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 transition-colors cursor-pointer">
             Clear All Data
@@ -1662,405 +1658,403 @@
     // 10. INITIALIZATION & EVENT LISTENERS
     // -------------------------------------------------------------------------
     function initPulse08App() {
-      // Theme initialization
-      const savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-      }
-
-      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
-        const isDark = document.documentElement.classList.toggle('dark');
-        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-        if (!document.getElementById('view-trends').classList.contains('hidden')) {
-          renderChartsAndInsights();
-        }
-      });
-
-      // Navigation tabs
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-      });
-
-      // Feeling pills
-      document.querySelectorAll('.feeling-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const val = Number(btn.dataset.val);
-          const current = Number(document.getElementById('input-feeling').value);
-          setFeelingSelection(current === val ? null : val);
-        });
-      });
-
-      // Date navigation
-      document.getElementById('checkin-date').addEventListener('change', (e) => {
-        if (e.target.value) loadDayIntoForm(e.target.value);
-      });
-      document.getElementById('prev-day-btn').addEventListener('click', () => {
-        const cur = document.getElementById('checkin-date').value || getLocalISODate();
-        loadDayIntoForm(shiftISODate(cur, -1));
-      });
-      document.getElementById('next-day-btn').addEventListener('click', () => {
-        const cur = document.getElementById('checkin-date').value || getLocalISODate();
-        loadDayIntoForm(shiftISODate(cur, 1));
-      });
-      document.getElementById('today-btn').addEventListener('click', () => {
-        loadDayIntoForm(getLocalISODate());
-      });
-
-      // Save Daily Pulse form
-      document.getElementById('checkin-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const isoDate = document.getElementById('checkin-date').value || getLocalISODate();
-        const feelingVal = parseNullableNumber(document.getElementById('input-feeling').value);
-        const sleepVal = parseNullableNumber(document.getElementById('input-sleep').value);
-        const energyVal = parseNullableNumber(document.getElementById('input-energy').value);
-        const stepsVal = parseNullableNumber(document.getElementById('input-steps').value);
-        const cyclingVal = parseNullableNumber(document.getElementById('input-cycling').value);
-        const notesVal = document.getElementById('input-notes').value.trim();
-
-        entriesMap[isoDate] = {
-          date: isoDate,
-          sleep: sleepVal !== null ? Math.round(sleepVal) : null,
-          energy: energyVal !== null ? Math.round(energyVal) : null,
-          steps: stepsVal !== null ? Math.round(stepsVal) : null,
-          cycling: cyclingVal !== null ? Math.round(cyclingVal * 10) / 10 : null,
-          feeling: feelingVal !== null ? Math.round(feelingVal) : null,
-          notes: notesVal
-        };
-        saveEntries();
-        refreshAllViews(false);
-        updateDayBaselineComparison(isoDate);
-        showToast(`Saved Pulse08 check-in for ${isoDate}!`, 'success');
-      });
-
-      // Copy single row for Sheets
-      document.getElementById('copy-day-row-btn').addEventListener('click', () => {
-        const isoDate = document.getElementById('checkin-date').value || getLocalISODate();
-        const entry = entriesMap[isoDate];
-        if (!entry) {
-          showToast('Save this day first before copying.', 'error');
-          return;
-        }
-        const row = [
-          entry.date,
-          entry.sleep !== null ? entry.sleep : '',
-          entry.energy !== null ? entry.energy : '',
-          entry.steps !== null ? entry.steps : '',
-          entry.cycling !== null ? entry.cycling : '',
-          entry.feeling !== null ? entry.feeling : '',
-          (entry.notes || '').replace(/\t|\n/g, ' ')
-        ].join('\t');
-        copyTextSafely(row, `Copied ${isoDate} row for Google Sheets!`);
-      });
-
-      // Range filter buttons
-      document.querySelectorAll('.range-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentRange = btn.dataset.range;
-          document.querySelectorAll('.range-btn').forEach(b => {
-            b.classList.remove('active-range', 'bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
-            b.classList.add('text-slate-600', 'dark:text-slate-300');
-          });
-          btn.classList.add('active-range', 'bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
-          btn.classList.remove('text-slate-600', 'dark:text-slate-300');
-          renderChartsAndInsights();
-        });
-      });
-
-      // History search
-      document.getElementById('history-search').addEventListener('input', renderHistoryTable);
-
-      // Copy Browser Sync Link
-      document.getElementById('copy-sync-link-btn').addEventListener('click', async () => {
-        const link = await buildBrowserSyncLink();
-        if (!link) {
-          showToast('No entries loaded to sync yet.', 'error');
-          return;
-        }
-        copyTextSafely(link, `Copied Sync Link (${Object.keys(entriesMap).length} days)!`);
-      });
-
-      // Copy All TSV for Sheets
-      document.getElementById('copy-all-tsv-btn').addEventListener('click', () => {
-        const sorted = getSortedEntries();
-        if (sorted.length === 0) {
-          showToast('No entries to copy.', 'error');
-          return;
-        }
-        copyTextSafely(buildSheetsTSV(sorted), `Copied ${sorted.length} days for Google Sheets!`);
-      });
-
-      // Download CSV
-      document.getElementById('export-csv-btn').addEventListener('click', () => {
-        const sorted = getSortedEntries();
-        if (sorted.length === 0) {
-          showToast('No entries to export.', 'error');
-          return;
-        }
-        const blob = new Blob([buildStandardCSV(sorted)], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `pulse08_export_${getLocalISODate()}.csv`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Downloaded CSV export!', 'success');
-      });
-
-      // Backup JSON
-      document.getElementById('export-json-btn').addEventListener('click', () => {
-        const sorted = getSortedEntries();
-        if (sorted.length === 0) {
-          showToast('No entries to backup.', 'error');
-          return;
-        }
-        const payload = {
-          app: 'Pulse08',
-          version: 3.7,
-          exportedAt: new Date().toISOString(),
-          entries: entriesMap
-        };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `pulse08_backup_${getLocalISODate()}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Downloaded JSON backup!', 'success');
-      });
-
-      // Copy App HTML for GitHub
-      document.getElementById('copy-html-source-btn').addEventListener('click', () => {
-        const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        copyTextSafely(fullHtml, 'Copied full Pulse08 v3.8 HTML! Paste it into index.html on GitHub.');
-      });
-
-      // Import Data Modal
-      const importModal = document.getElementById('import-modal');
-      const pasteArea = document.getElementById('paste-sheets-area');
-      const confirmImportBtn = document.getElementById('confirm-import-btn');
-      const previewBox = document.getElementById('import-preview-box');
-
-      function updateImportPreview(parsedMap) {
-        pendingImportMap = parsedMap;
-        const keys = Object.keys(parsedMap).sort();
-        if (keys.length > 0) {
-          previewBox.classList.remove('hidden');
-          document.getElementById('import-preview-title').textContent = `Ready to merge ${keys.length} day${keys.length === 1 ? '' : 's'}`;
-          document.getElementById('import-preview-detail').textContent = `Date range: ${keys[0]} → ${keys[keys.length - 1]}`;
-          confirmImportBtn.disabled = false;
+      try {
+        // Theme initialization
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
         } else {
+          document.documentElement.classList.add('dark');
+        }
+
+        document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+          const isDark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+          if (!document.getElementById('view-trends').classList.contains('hidden')) {
+            renderChartsAndInsights();
+          }
+        });
+
+        // Navigation tabs
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        // Feeling pills
+        document.querySelectorAll('.feeling-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = Number(btn.dataset.val);
+            const current = Number(document.getElementById('input-feeling').value);
+            setFeelingSelection(current === val ? null : val);
+          });
+        });
+
+        // Date navigation
+        document.getElementById('checkin-date').addEventListener('change', (e) => {
+          if (e.target.value) loadDayIntoForm(e.target.value);
+        });
+        document.getElementById('prev-day-btn').addEventListener('click', () => {
+          const cur = document.getElementById('checkin-date').value || getLocalISODate();
+          loadDayIntoForm(shiftISODate(cur, -1));
+        });
+        document.getElementById('next-day-btn').addEventListener('click', () => {
+          const cur = document.getElementById('checkin-date').value || getLocalISODate();
+          loadDayIntoForm(shiftISODate(cur, 1));
+        });
+        document.getElementById('today-btn').addEventListener('click', () => {
+          loadDayIntoForm(getLocalISODate());
+        });
+
+        // Save Daily Pulse form
+        document.getElementById('checkin-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const isoDate = document.getElementById('checkin-date').value || getLocalISODate();
+          const feelingVal = parseNullableNumber(document.getElementById('input-feeling').value);
+          const sleepVal = parseNullableNumber(document.getElementById('input-sleep').value);
+          const energyVal = parseNullableNumber(document.getElementById('input-energy').value);
+          const stepsVal = parseNullableNumber(document.getElementById('input-steps').value);
+          const cyclingVal = parseNullableNumber(document.getElementById('input-cycling').value);
+          const notesVal = document.getElementById('input-notes').value.trim();
+
+          entriesMap[isoDate] = {
+            date: isoDate,
+            sleep: sleepVal !== null ? Math.round(sleepVal) : null,
+            energy: energyVal !== null ? Math.round(energyVal) : null,
+            steps: stepsVal !== null ? Math.round(stepsVal) : null,
+            cycling: cyclingVal !== null ? Math.round(cyclingVal * 10) / 10 : null,
+            feeling: feelingVal !== null ? Math.round(feelingVal) : null,
+            notes: notesVal
+          };
+          saveEntries();
+          refreshAllViews(false);
+          updateDayBaselineComparison(isoDate);
+          showToast(`Saved Pulse08 check-in for ${isoDate}!`, 'success');
+        });
+
+        // Copy single row for Sheets
+        document.getElementById('copy-day-row-btn').addEventListener('click', () => {
+          const isoDate = document.getElementById('checkin-date').value || getLocalISODate();
+          const entry = entriesMap[isoDate];
+          if (!entry) {
+            showToast('Save this day first before copying.', 'error');
+            return;
+          }
+          const row = [
+            entry.date,
+            entry.sleep !== null ? entry.sleep : '',
+            entry.energy !== null ? entry.energy : '',
+            entry.steps !== null ? entry.steps : '',
+            entry.cycling !== null ? entry.cycling : '',
+            entry.feeling !== null ? entry.feeling : '',
+            (entry.notes || '').replace(/\t|\n/g, ' ')
+          ].join('\t');
+          copyTextSafely(row, `Copied ${isoDate} row for Google Sheets!`);
+        });
+
+        // Range filter buttons
+        document.querySelectorAll('.range-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentRange = btn.dataset.range;
+            document.querySelectorAll('.range-btn').forEach(b => {
+              b.classList.remove('active-range', 'bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
+              b.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+            btn.classList.add('active-range', 'bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
+            btn.classList.remove('text-slate-600', 'dark:text-slate-300');
+            renderChartsAndInsights();
+          });
+        });
+
+        // History search
+        document.getElementById('history-search').addEventListener('input', renderHistoryTable);
+
+        // Copy Browser Sync Link
+        document.getElementById('copy-sync-link-btn').addEventListener('click', async () => {
+          const link = await buildBrowserSyncLink();
+          if (!link) {
+            showToast('No entries loaded to sync yet.', 'error');
+            return;
+          }
+          copyTextSafely(link, `Copied Sync Link (${Object.keys(entriesMap).length} days)!`);
+        });
+
+        // Copy All TSV for Sheets
+        document.getElementById('copy-all-tsv-btn').addEventListener('click', () => {
+          const sorted = getSortedEntries();
+          if (sorted.length === 0) {
+            showToast('No entries to copy.', 'error');
+            return;
+          }
+          copyTextSafely(buildSheetsTSV(sorted), `Copied ${sorted.length} days for Google Sheets!`);
+        });
+
+        // Download CSV
+        document.getElementById('export-csv-btn').addEventListener('click', () => {
+          const sorted = getSortedEntries();
+          if (sorted.length === 0) {
+            showToast('No entries to export.', 'error');
+            return;
+          }
+          const blob = new Blob([buildStandardCSV(sorted)], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `pulse08_export_${getLocalISODate()}.csv`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Downloaded CSV export!', 'success');
+        });
+
+        // Backup JSON
+        document.getElementById('export-json-btn').addEventListener('click', () => {
+          const sorted = getSortedEntries();
+          if (sorted.length === 0) {
+            showToast('No entries to backup.', 'error');
+            return;
+          }
+          const payload = {
+            app: 'Pulse08',
+            version: 3.9,
+            exportedAt: new Date().toISOString(),
+            entries: entriesMap
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `pulse08_backup_${getLocalISODate()}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Downloaded JSON backup!', 'success');
+        });
+
+        // Import Data Modal
+        const importModal = document.getElementById('import-modal');
+        const pasteArea = document.getElementById('paste-sheets-area');
+        const confirmImportBtn = document.getElementById('confirm-import-btn');
+        const previewBox = document.getElementById('import-preview-box');
+
+        function updateImportPreview(parsedMap) {
+          pendingImportMap = parsedMap;
+          const keys = Object.keys(parsedMap).sort();
+          if (keys.length > 0) {
+            previewBox.classList.remove('hidden');
+            document.getElementById('import-preview-title').textContent = `Ready to merge ${keys.length} day${keys.length === 1 ? '' : 's'}`;
+            document.getElementById('import-preview-detail').textContent = `Date range: ${keys[0]} → ${keys[keys.length - 1]}`;
+            confirmImportBtn.disabled = false;
+          } else {
+            previewBox.classList.add('hidden');
+            confirmImportBtn.disabled = true;
+          }
+        }
+
+        document.getElementById('open-import-btn').addEventListener('click', () => {
+          pendingImportMap = {};
+          pasteArea.value = '';
           previewBox.classList.add('hidden');
           confirmImportBtn.disabled = true;
+          importModal.classList.remove('hidden');
+          importModal.classList.add('flex');
+        });
+
+        function closeImportModal() {
+          importModal.classList.add('hidden');
+          importModal.classList.remove('flex');
         }
-      }
+        document.getElementById('close-import-btn').addEventListener('click', closeImportModal);
+        document.getElementById('cancel-import-btn').addEventListener('click', closeImportModal);
 
-      document.getElementById('open-import-btn').addEventListener('click', () => {
-        pendingImportMap = {};
-        pasteArea.value = '';
-        previewBox.classList.add('hidden');
-        confirmImportBtn.disabled = true;
-        importModal.classList.remove('hidden');
-        importModal.classList.add('flex');
-      });
-
-      function closeImportModal() {
-        importModal.classList.add('hidden');
-        importModal.classList.remove('flex');
-      }
-      document.getElementById('close-import-btn').addEventListener('click', closeImportModal);
-      document.getElementById('cancel-import-btn').addEventListener('click', closeImportModal);
-
-      pasteArea.addEventListener('input', () => {
-        const txt = pasteArea.value;
-        if (txt.trim().startsWith('{')) {
-          try {
-            updateImportPreview(parsePulseJsonText(txt));
-            return;
-          } catch (e) {}
-        }
-        updateImportPreview(parseHealthText(txt));
-      });
-
-      pasteArea.addEventListener('paste', (e) => {
-        const clipText = (e.clipboardData || window.clipboardData)?.getData('text');
-        if (clipText) {
-          e.preventDefault();
-          pasteArea.value = clipText.length > 15000 ? `[Loaded ${clipText.length.toLocaleString()} characters into memory]` : clipText;
-          let parsed = {};
-          if (clipText.trim().startsWith('{')) {
-            try { parsed = parsePulseJsonText(clipText); } catch (err) {}
-          } else {
-            parsed = parseHealthText(clipText);
+        pasteArea.addEventListener('input', () => {
+          const txt = pasteArea.value;
+          if (txt.trim().startsWith('{')) {
+            try {
+              updateImportPreview(parsePulseJsonText(txt));
+              return;
+            } catch (e) {}
           }
-          const keys = Object.keys(parsed);
-          if (keys.length > 0) {
-            const count = mergeIntoMaster(parsed);
-            closeImportModal();
-            refreshAllViews(true);
-            showToast(`Merged ${count} days immediately!`, 'success');
-          } else {
-            updateImportPreview(parsed);
+          updateImportPreview(parseHealthText(txt));
+        });
+
+        pasteArea.addEventListener('paste', (e) => {
+          const clipText = (e.clipboardData || window.clipboardData)?.getData('text');
+          if (clipText) {
+            e.preventDefault();
+            pasteArea.value = clipText.length > 15000 ? `[Loaded ${clipText.length.toLocaleString()} characters into memory]` : clipText;
+            let parsed = {};
+            if (clipText.trim().startsWith('{')) {
+              try { parsed = parsePulseJsonText(clipText); } catch (err) {}
+            } else {
+              parsed = parseHealthText(clipText);
+            }
+            const keys = Object.keys(parsed);
+            if (keys.length > 0) {
+              const count = mergeIntoMaster(parsed);
+              closeImportModal();
+              refreshAllViews(true);
+              showToast(`Merged ${count} days immediately!`, 'success');
+            } else {
+              updateImportPreview(parsed);
+            }
           }
-        }
-      });
+        });
 
-      document.getElementById('csv-file-input').addEventListener('change', async (e) => {
-        const files = Array.from(e.target.files || []);
-        if (files.length === 0) return;
-        const combined = { ...pendingImportMap };
-        for (const f of files) {
-          const text = await f.text();
-          let parsed = {};
-          if (f.name.toLowerCase().endsWith('.json') || text.trim().startsWith('{')) {
-            try { parsed = parsePulseJsonText(text); } catch (err) {}
-          } else {
-            parsed = parseHealthText(text);
+        document.getElementById('csv-file-input').addEventListener('change', async (e) => {
+          const files = Array.from(e.target.files || []);
+          if (files.length === 0) return;
+          const combined = { ...pendingImportMap };
+          for (const f of files) {
+            const text = await f.text();
+            let parsed = {};
+            if (f.name.toLowerCase().endsWith('.json') || text.trim().startsWith('{')) {
+              try { parsed = parsePulseJsonText(text); } catch (err) {}
+            } else {
+              parsed = parseHealthText(text);
+            }
+            Object.assign(combined, parsed);
           }
-          Object.assign(combined, parsed);
-        }
-        updateImportPreview(combined);
-        e.target.value = '';
-      });
+          updateImportPreview(combined);
+          e.target.value = '';
+        });
 
-      confirmImportBtn.addEventListener('click', () => {
-        const count = mergeIntoMaster(pendingImportMap);
-        closeImportModal();
-        refreshAllViews(true);
-        showToast(`Merged ${count} days into Pulse08!`, 'success');
-      });
-
-      // Restore JSON Modal (Crash-Safe)
-      const restoreModal = document.getElementById('restore-json-modal');
-      const restoreTextarea = document.getElementById('restore-json-textarea');
-      let bufferedRestoreJson = '';
-
-      document.getElementById('open-restore-json-btn').addEventListener('click', () => {
-        bufferedRestoreJson = '';
-        restoreTextarea.value = '';
-        restoreModal.classList.remove('hidden');
-        restoreModal.classList.add('flex');
-      });
-
-      function closeRestoreModal() {
-        restoreModal.classList.add('hidden');
-        restoreModal.classList.remove('flex');
-      }
-      document.getElementById('close-restore-json-btn').addEventListener('click', closeRestoreModal);
-      document.getElementById('cancel-restore-json-btn').addEventListener('click', closeRestoreModal);
-
-      function executeJsonRestore(rawJsonStr) {
-        try {
-          const parsedMap = parsePulseJsonText(rawJsonStr);
-          const keys = Object.keys(parsedMap);
-          if (keys.length === 0) {
-            showToast('No valid entries found in that JSON.', 'error');
-            return;
-          }
-          const count = mergeIntoMaster(parsedMap);
-          closeRestoreModal();
+        confirmImportBtn.addEventListener('click', () => {
+          const count = mergeIntoMaster(pendingImportMap);
+          closeImportModal();
           refreshAllViews(true);
-          showToast(`Restored ${count} days from JSON backup!`, 'success');
-        } catch (err) {
-          showToast('Invalid JSON format — please check your backup.', 'error');
+          showToast(`Merged ${count} days into Pulse08!`, 'success');
+        });
+
+        // Restore JSON Modal (Crash-Safe)
+        const restoreModal = document.getElementById('restore-json-modal');
+        const restoreTextarea = document.getElementById('restore-json-textarea');
+        let bufferedRestoreJson = '';
+
+        document.getElementById('open-restore-json-btn').addEventListener('click', () => {
+          bufferedRestoreJson = '';
+          restoreTextarea.value = '';
+          restoreModal.classList.remove('hidden');
+          restoreModal.classList.add('flex');
+        });
+
+        function closeRestoreModal() {
+          restoreModal.classList.add('hidden');
+          restoreModal.classList.remove('flex');
         }
-      }
+        document.getElementById('close-restore-json-btn').addEventListener('click', closeRestoreModal);
+        document.getElementById('cancel-restore-json-btn').addEventListener('click', closeRestoreModal);
 
-      document.getElementById('restore-clipboard-btn').addEventListener('click', async () => {
-        try {
-          const clipText = await navigator.clipboard.readText();
-          if (!clipText || !clipText.trim()) {
-            showToast('Clipboard is empty.', 'error');
-            return;
-          }
-          executeJsonRestore(clipText);
-        } catch (err) {
-          showToast('Clipboard read blocked — tap Option 3 box and press Paste.', 'error');
-        }
-      });
-
-      restoreTextarea.addEventListener('paste', (e) => {
-        const clipText = (e.clipboardData || window.clipboardData)?.getData('text');
-        if (clipText) {
-          e.preventDefault();
-          bufferedRestoreJson = clipText;
-          restoreTextarea.value = `[JSON captured in memory: ${clipText.length.toLocaleString()} chars]`;
-          setTimeout(() => executeJsonRestore(clipText), 30);
-        }
-      });
-
-      document.getElementById('restore-json-file-input').addEventListener('change', async (e) => {
-        const file = (e.target.files || [])[0];
-        if (!file) return;
-        const text = await file.text();
-        e.target.value = '';
-        executeJsonRestore(text);
-      });
-
-      document.getElementById('confirm-restore-json-btn').addEventListener('click', () => {
-        const raw = bufferedRestoreJson || restoreTextarea.value;
-        executeJsonRestore(raw);
-      });
-
-      // Clear Data Modal
-      const clearModal = document.getElementById('confirm-clear-modal');
-      document.getElementById('clear-data-btn').addEventListener('click', () => {
-        clearModal.classList.remove('hidden');
-        clearModal.classList.add('flex');
-      });
-      document.getElementById('cancel-clear-btn').addEventListener('click', () => {
-        clearModal.classList.add('hidden');
-        clearModal.classList.remove('flex');
-      });
-      document.getElementById('confirm-clear-btn').addEventListener('click', () => {
-        entriesMap = {};
-        saveEntries();
-        clearModal.classList.add('hidden');
-        clearModal.classList.remove('flex');
-        loadDayIntoForm(getLocalISODate());
-        refreshAllViews(false);
-        showToast('All stored entries cleared.', 'info');
-      });
-
-      // Load saved health data (LocalStorage + IndexedDB fallback recovery)
-      loadEntries();
-
-      (async function ensureDurableStorage() {
-        try {
-          const isSandboxed = window.location.protocol === 'about:' ||
-            window.location.href.includes('googleusercontent.com') ||
-            window.location.href.includes('gemini.google.com') ||
-            window.self !== window.top;
-          if (isSandboxed) {
-            const warnEl = document.getElementById('sandbox-storage-warning');
-            if (warnEl) warnEl.classList.remove('hidden');
-          }
-          if (navigator.storage && navigator.storage.persist) {
-            await navigator.storage.persist();
-          }
-          const idbData = await loadFromIDB();
-          const localCount = Object.keys(entriesMap).length;
-          const idbCount = idbData && typeof idbData === 'object' ? Object.keys(idbData).length : 0;
-          if (idbCount > localCount) {
-            entriesMap = { ...idbData, ...entriesMap };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(entriesMap));
+        function executeJsonRestore(rawJsonStr) {
+          try {
+            const parsedMap = parsePulseJsonText(rawJsonStr);
+            const keys = Object.keys(parsedMap);
+            if (keys.length === 0) {
+              showToast('No valid entries found in that JSON.', 'error');
+              return;
+            }
+            const count = mergeIntoMaster(parsedMap);
+            closeRestoreModal();
             refreshAllViews(true);
-            showToast(`Recovered ${Object.keys(entriesMap).length} days from permanent vault!`, 'success');
-          } else if (localCount > 0 && idbCount === 0) {
-            saveToIDB(entriesMap);
+            showToast(`Restored ${count} days from JSON backup!`, 'success');
+          } catch (err) {
+            showToast('Invalid JSON format — please check your backup.', 'error');
           }
-        } catch (e) {}
-      })();
+        }
 
-      // Check if opened via a #sync= or #syncgz= browser transfer link
-      checkUrlSyncHash();
+        document.getElementById('restore-clipboard-btn').addEventListener('click', async () => {
+          try {
+            const clipText = await navigator.clipboard.readText();
+            if (!clipText || !clipText.trim()) {
+              showToast('Clipboard is empty.', 'error');
+              return;
+            }
+            executeJsonRestore(clipText);
+          } catch (err) {
+            showToast('Clipboard read blocked — tap Option 3 box and press Paste.', 'error');
+          }
+        });
 
-      // Initial render
-      const sortedInit = getSortedEntries();
-      loadDayIntoForm(sortedInit.length > 0 ? sortedInit[sortedInit.length - 1].date : getLocalISODate());
-      refreshAllViews(false);
+        restoreTextarea.addEventListener('paste', (e) => {
+          const clipText = (e.clipboardData || window.clipboardData)?.getData('text');
+          if (clipText) {
+            e.preventDefault();
+            bufferedRestoreJson = clipText;
+            restoreTextarea.value = `[JSON captured in memory: ${clipText.length.toLocaleString()} chars]`;
+            setTimeout(() => executeJsonRestore(clipText), 30);
+          }
+        });
+
+        document.getElementById('restore-json-file-input').addEventListener('change', async (e) => {
+          const file = (e.target.files || [])[0];
+          if (!file) return;
+          const text = await file.text();
+          e.target.value = '';
+          executeJsonRestore(text);
+        });
+
+        document.getElementById('confirm-restore-json-btn').addEventListener('click', () => {
+          const raw = bufferedRestoreJson || restoreTextarea.value;
+          executeJsonRestore(raw);
+        });
+
+        // Clear Data Modal
+        const clearModal = document.getElementById('confirm-clear-modal');
+        document.getElementById('clear-data-btn').addEventListener('click', () => {
+          clearModal.classList.remove('hidden');
+          clearModal.classList.add('flex');
+        });
+        document.getElementById('cancel-clear-btn').addEventListener('click', () => {
+          clearModal.classList.add('hidden');
+          clearModal.classList.remove('flex');
+        });
+        document.getElementById('confirm-clear-btn').addEventListener('click', () => {
+          entriesMap = {};
+          saveEntries();
+          clearModal.classList.add('hidden');
+          clearModal.classList.remove('flex');
+          loadDayIntoForm(getLocalISODate());
+          refreshAllViews(false);
+          showToast('All stored entries cleared.', 'info');
+        });
+
+        // Load saved health data (LocalStorage + IndexedDB fallback recovery)
+        loadEntries();
+
+        (async function ensureDurableStorage() {
+          try {
+            const isSandboxed = window.location.protocol === 'about:' ||
+              window.location.href.includes('googleusercontent.com') ||
+              window.location.href.includes('gemini.google.com') ||
+              window.self !== window.top;
+            if (isSandboxed) {
+              const warnEl = document.getElementById('sandbox-storage-warning');
+              if (warnEl) warnEl.classList.remove('hidden');
+            }
+            if (navigator.storage && navigator.storage.persist) {
+              await navigator.storage.persist();
+            }
+            const idbData = await loadFromIDB();
+            const localCount = Object.keys(entriesMap).length;
+            const idbCount = idbData && typeof idbData === 'object' ? Object.keys(idbData).length : 0;
+            if (idbCount > localCount) {
+              entriesMap = { ...idbData, ...entriesMap };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(entriesMap));
+              refreshAllViews(true);
+              showToast(`Recovered ${Object.keys(entriesMap).length} days from permanent vault!`, 'success');
+            } else if (localCount > 0 && idbCount === 0) {
+              saveToIDB(entriesMap);
+            }
+          } catch (e) {}
+        })();
+
+        // Check if opened via a #sync= or #syncgz= browser transfer link
+        checkUrlSyncHash();
+
+        // Initial render
+        const sortedInit = getSortedEntries();
+        loadDayIntoForm(sortedInit.length > 0 ? sortedInit[sortedInit.length - 1].date : getLocalISODate());
+        refreshAllViews(false);
+      } catch (fatalErr) {
+        console.error('Pulse08 init error:', fatalErr);
+      }
     }
 
     if (document.readyState === 'loading') {
@@ -2071,4 +2065,3 @@
   </script>
 </body>
 </html>
-```
