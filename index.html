@@ -42,7 +42,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.4</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.5</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -589,7 +589,7 @@
     function normalizeDateString(raw) {
       if (!raw) return null;
       const s = String(raw).trim();
-      if (/^\d{13}$/.test(s)) {
+      if (/^\d{13}(\.\d+)?$/.test(s)) {
         const d = new Date(Number(s));
         return isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
       }
@@ -597,9 +597,14 @@
       if (isoMatch) {
         return `${isoMatch[1]}-${isoMatch[2].padStart(2, '0')}-${isoMatch[3].padStart(2, '0')}`;
       }
-      const dmyMatch = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
-      if (dmyMatch) {
-        return `${dmyMatch[3]}-${dmyMatch[2].padStart(2, '0')}-${dmyMatch[1].padStart(2, '0')}`;
+      const dmy4Match = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s|$)/);
+      if (dmy4Match) {
+        return `${dmy4Match[3]}-${dmy4Match[2].padStart(2, '0')}-${dmy4Match[1].padStart(2, '0')}`;
+      }
+      const dmy2Match = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{2})(?:\s|$)/);
+      if (dmy2Match) {
+        const fullYear = Number(dmy2Match[3]) >= 70 ? `19${dmy2Match[3]}` : `20${dmy2Match[3]}`;
+        return `${fullYear}-${dmy2Match[2].padStart(2, '0')}-${dmy2Match[1].padStart(2, '0')}`;
       }
       return null;
     }
@@ -1229,9 +1234,10 @@
           steps = parseNum(getCol(['steps', 'count']));
           const rawCyc = parseNum(getCol(['cycling', 'km_cycled', 'km']));
           const rawDist = parseNum(getCol(['distance']));
-          const exType = getCol(['exercise_type']);
+          const exTypeRaw = String(getCol(['exercise_type']) || '').trim().toLowerCase();
+          const isCyclingExercise = !exTypeRaw || exTypeRaw === '11007' || exTypeRaw === '11007.0' || exTypeRaw.includes('cycl') || exTypeRaw.includes('bike');
           if (rawCyc !== null) cycling = rawCyc;
-          else if (rawDist !== null && (!exType || exType === '11007')) cycling = Math.round((rawDist / 1000) * 100) / 100;
+          else if (rawDist !== null && isCyclingExercise) cycling = Math.round((rawDist / 1000) * 100) / 100;
           feeling = parseNum(getCol(['feeling', 'mood', 'rating']));
           notes = getCol(['notes', 'note', 'comment']) || '';
         } else {
@@ -1567,11 +1573,11 @@
           const resp = await fetch(window.location.href);
           const rawHtml = await resp.text();
           if (rawHtml && rawHtml.includes('<!DOCTYPE html>')) {
-            copyTextSafe(rawHtml, 'Copied clean v4.4 HTML for GitHub!');
+            copyTextSafe(rawHtml, 'Copied clean v4.5 HTML for GitHub!');
             return;
           }
         } catch (e) {}
-        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.4 HTML for GitHub!');
+        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.5 HTML for GitHub!');
       });
 
       document.getElementById('clear-data-btn').addEventListener('click', () => {
