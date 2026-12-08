@@ -42,7 +42,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.5</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.6</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -84,7 +84,7 @@
       <span><strong>Preview Frame Detected:</strong> Entries saved inside a chat preview frame reset when closed. Use your live <strong>daozinsight.github.io/Pulse08/</strong> link for permanent phone storage.</span>
     </div>
 
-    <!-- Top Rolling Baseline Ribbon (4 Core Metrics: Sleep, Prior-Day Activity Load, Steps, Km Cycled, Feeling) -->
+    <!-- Top Rolling Baseline Ribbon (4 Core Metrics: Sleep, Steps, Km Cycled, Activity -> Sleep r, Feeling) -->
     <section class="grid grid-cols-2 sm:grid-cols-5 gap-3">
       <div class="p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
         <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -422,7 +422,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Import Data (JSON, CSV, or Google Sheets)</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Merges cleanly by date without overwriting existing subjective Feeling ratings unless present.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Supports Samsung Health CSVs (Sleep, Steps, Exercise Cycling), Pulse08 JSON backups, and Google Sheets.</p>
         </div>
         <button id="close-import-btn" type="button" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -431,7 +431,7 @@
 
       <!-- Option 1: Upload .JSON or .CSV files -->
       <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-dashed border-slate-300 dark:border-slate-700 space-y-2">
-        <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">Option 1: Choose Pulse08 .JSON Backup or .CSV File(s)</label>
+        <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">Option 1: Choose Pulse08 .JSON Backup or Samsung .CSV File(s)</label>
         <input id="csv-file-input" type="file" accept=".json,.csv,application/json,text/csv" multiple class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer" />
       </div>
 
@@ -621,7 +621,6 @@
       return Object.values(entriesMap).sort((a, b) => a.date.localeCompare(b.date));
     }
 
-    // Activity Load Score (0–100 scale) combining Steps + Cycling km without Energy Score circularity
     function computeActivityLoadScore(entry) {
       if (!entry) return null;
       const hasSteps = typeof entry.steps === 'number';
@@ -1143,7 +1142,7 @@
       });
     }
 
-    // --- CSV, JSON & Google Sheets Parser ---
+    // --- CSV, JSON & Google Sheets Parser (with Samsung prefix suffix stripping) ---
     function mapFlexibleRecordObject(item, fallbackKey = null) {
       if (!item || typeof item !== 'object') return null;
       const dt = normalizeDateString(item.date || item.day || item.day_time || fallbackKey);
@@ -1211,7 +1210,11 @@
       let headerRowIdx = 0;
       if (lines[0].startsWith('com.samsung.') && lines.length > 1) headerRowIdx = 1;
 
-      const headers = splitLine(lines[headerRowIdx]).map(h => h.toLowerCase().replace(/[^a-z0-9_]/g, ''));
+      // Strip Samsung's dot-prefixed namespace (e.g. com.samsung.health.exercise.distance -> distance)
+      const headers = splitLine(lines[headerRowIdx]).map(h => {
+        const tail = h.split('.').pop();
+        return tail.toLowerCase().replace(/[^a-z0-9_]/g, '');
+      });
       const hasHeader = headers.some(h => ['date', 'day_time', 'wakeup_time', 'start_time', 'sleep', 'sleep_score', 'steps', 'count', 'cycling', 'km_cycled', 'distance'].includes(h));
 
       const mapByDate = {};
@@ -1243,7 +1246,6 @@
         } else {
           dt = normalizeDateString(cols[0]);
           sleep = parseNum(cols[1]);
-          // Support both 5-column (Date, Sleep, Steps, Cycling, Feeling) & 6-column legacy (Date, Sleep, Energy, Steps, Cycling, Feeling)
           if (cols.length >= 6 && parseNum(cols[2]) !== null && parseNum(cols[2]) <= 100 && parseNum(cols[3]) > 100) {
             energy = parseNum(cols[2]);
             steps = parseNum(cols[3]);
@@ -1270,6 +1272,16 @@
       }
 
       return Object.values(mapByDate);
+    }
+
+    function summarizeParsedRecords(records) {
+      let sleepDays = 0, stepDays = 0, rideDays = 0;
+      for (const r of records) {
+        if (typeof r.sleep === 'number') sleepDays++;
+        if (typeof r.steps === 'number') stepDays++;
+        if (typeof r.cycling === 'number' && r.cycling > 0) rideDays++;
+      }
+      return `${records.length} days (Sleep: ${sleepDays}, Steps: ${stepDays}, Cycling rides: ${rideDays})`;
     }
 
     function mergeImportedRecords(records) {
@@ -1497,7 +1509,7 @@
         }
         pendingImportRecords = combined;
         if (combined.length > 0) {
-          previewBox.textContent = `Ready to merge ${combined.length} daily records from ${files.length} file(s).`;
+          previewBox.textContent = `Ready to merge ${summarizeParsedRecords(combined)} from ${files.length} file(s).`;
           previewBox.className = 'p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-700 dark:text-emerald-300 font-semibold';
         } else {
           previewBox.textContent = `0 records detected (file size: ${totalBytes} bytes). If Android blocked the file stream, open the JSON/CSV file in My Files, Copy All, and paste into Option 2 below.`;
@@ -1510,13 +1522,13 @@
         const parsed = parseFlexibleImportText(pasteArea.value);
         pendingImportRecords = parsed;
         if (parsed.length > 0) {
-          previewBox.textContent = `Detected ${parsed.length} daily records ready to merge.`;
+          previewBox.textContent = `Detected ${summarizeParsedRecords(parsed)} ready to merge.`;
           previewBox.classList.remove('hidden');
           if (autoCommit) {
             const merged = mergeImportedRecords(parsed);
             importModal.classList.add('hidden');
             refreshAllViews();
-            showToast(`Auto-merged ${merged} days into Pulse08!`);
+            showToast(`Auto-merged ${summarizeParsedRecords(parsed)}!`);
           }
         }
       };
@@ -1532,10 +1544,11 @@
           showToast('No valid dates found to import.', true);
           return;
         }
-        const merged = mergeImportedRecords(pendingImportRecords);
+        const summary = summarizeParsedRecords(pendingImportRecords);
+        mergeImportedRecords(pendingImportRecords);
         importModal.classList.add('hidden');
         refreshAllViews();
-        showToast(`Merged ${merged} days into Pulse08!`);
+        showToast(`Merged ${summary}!`);
       });
 
       // Exports & GitHub HTML Copy
@@ -1573,11 +1586,11 @@
           const resp = await fetch(window.location.href);
           const rawHtml = await resp.text();
           if (rawHtml && rawHtml.includes('<!DOCTYPE html>')) {
-            copyTextSafe(rawHtml, 'Copied clean v4.5 HTML for GitHub!');
+            copyTextSafe(rawHtml, 'Copied clean v4.6 HTML for GitHub!');
             return;
           }
         } catch (e) {}
-        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.5 HTML for GitHub!');
+        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.6 HTML for GitHub!');
       });
 
       document.getElementById('clear-data-btn').addEventListener('click', () => {
