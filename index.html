@@ -42,7 +42,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.7</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.8</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -1207,13 +1207,7 @@
       }
 
       const rawHeaders = splitLine(lines[headerRowIdx]);
-      const headers = rawHeaders.map(h => {
-        const unquoted = h.replace(/^["']|["']$/g, '').trim();
-        const tail = unquoted.split('.').pop();
-        return tail.toLowerCase().replace(/[^a-z0-9_]/g, '');
-      });
-
-      const hasHeader = headers.some(h => ['date', 'day_time', 'wakeup_time', 'start_time', 'sleep', 'sleep_score', 'steps', 'count', 'cycling', 'km_cycled', 'distance'].includes(h));
+      const hasHeader = headers.some(h => ['date', 'day_time', 'wakeup_time', 'start_time', 'sleep', 'sleep_score', 'steps', 'nr_steps', 'count', 'cycling', 'km_cycled', 'distance'].includes(h));
 
       const mapByDate = {};
       const startRow = hasHeader ? headerRowIdx + 1 : 0;
@@ -1233,8 +1227,8 @@
           dt = normalizeDateString(getCol(['date', 'day_time', 'wakeup_time', 'start_time']));
           sleep = parseNum(getCol(['sleep', 'sleep_score']));
           energy = parseNum(getCol(['energy', 'energy_score', 'vitality_score']));
-          steps = parseNum(getCol(['steps', 'count']));
-          const rawCyc = parseNum(getCol(['cycling', 'km_cycled', 'km']));
+          steps = parseNum(getCol(['steps', 'nr_steps', 'number_of_steps', 'step_count', 'count']));
+          const rawCyc = parseNum(getCol(['cycling', 'km_cycled', 'kmcycled', 'km']));
           const rawDist = parseNum(getCol(['distance']));
           const exTypeRaw = String(getCol(['exercise_type']) || '').replace(/^["']|["']$/g, '').trim().toLowerCase();
           if (exTypeRaw && sampleExTypes.size < 8) sampleExTypes.add(exTypeRaw);
@@ -1246,18 +1240,24 @@
           if (rawCyc !== null) cycling = rawCyc;
           else if (rawDist !== null && isCyclingExercise) cycling = Math.round((rawDist / 1000) * 100) / 100;
 
-          feeling = parseNum(getCol(['feeling', 'mood', 'rating']));
-          notes = (getCol(['notes', 'note', 'comment']) || '').replace(/^["']|["']$/g, '');
+          feeling = parseNum(getCol(['feeling', 'daily_rating', 'mood', 'rating']));
+          const mainComment = (getCol(['comments', 'notes', 'note', 'comment']) || '').replace(/^["']|["']$/g, '').trim();
+          const healthImpact = (getCol(['health_impact', 'impact']) || '').replace(/^["']|["']$/g, '').trim();
+          notes = [mainComment, healthImpact].filter(Boolean).join(' · ');
         } else {
           dt = normalizeDateString(cols[0]);
-          sleep = parseNum(cols[1]);
-          if (cols.length >= 6 && parseNum(cols[2]) !== null && parseNum(cols[2]) <= 100 && parseNum(cols[3]) > 100) {
-            energy = parseNum(cols[2]);
+          if (cols.length >= 7) {
+            // Sheet format without header: Date | energy score | sleep score | nr steps | Km cycled | Comments | Health Impact | Daily Rating
+            energy = parseNum(cols[1]);
+            sleep = parseNum(cols[2]);
             steps = parseNum(cols[3]);
             cycling = parseNum(cols[4]);
-            feeling = parseNum(cols[5]);
-            notes = cols[6] || '';
+            const c1 = (cols[5] || '').trim();
+            const c2 = (cols[6] || '').trim();
+            notes = [c1, c2].filter(Boolean).join(' · ');
+            feeling = parseNum(cols[7]);
           } else {
+            sleep = parseNum(cols[1]);
             steps = parseNum(cols[2]);
             cycling = parseNum(cols[3]);
             feeling = parseNum(cols[4]);
@@ -1281,12 +1281,15 @@
     }
 
     function summarizeParsedRecords(records) {
-      let sleepDays = 0, stepDays = 0, rideDays = 0;
+      let sleepDays = 0, stepDays = 0, rideDays = 0, feelingDays = 0;
       for (const r of records) {
         if (typeof r.sleep === 'number') sleepDays++;
         if (typeof r.steps === 'number') stepDays++;
         if (typeof r.cycling === 'number' && r.cycling > 0) rideDays++;
+        if (typeof r.feeling === 'number') feelingDays++;
       }
+      return `${records.length} days (Sleep: ${sleepDays}, Steps: ${stepDays}, Cycling rides: ${rideDays}, Feeling: ${feelingDays})`;
+    }
       return `${records.length} days (Sleep: ${sleepDays}, Steps: ${stepDays}, Cycling rides: ${rideDays})`;
     }
 
@@ -1591,11 +1594,11 @@
           const resp = await fetch(window.location.href);
           const rawHtml = await resp.text();
           if (rawHtml && rawHtml.includes('<!DOCTYPE html>')) {
-            copyTextSafe(rawHtml, 'Copied clean v4.7 HTML for GitHub!');
+            copyTextSafe(rawHtml, 'Copied clean v4.8 HTML for GitHub!');
             return;
           }
         } catch (e) {}
-        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.7 HTML for GitHub!');
+        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.8 HTML for GitHub!');
       });
 
       document.getElementById('clear-data-btn').addEventListener('click', () => {
