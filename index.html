@@ -1312,29 +1312,21 @@
       const sorted = getSortedEntries();
       document.getElementById('header-dataset-pill').textContent = `${sorted.length} days loaded`;
 
-      const prefixMap = { '1': '1d', '7': '7d', '30': '30d', '90': '90d', '365': '1y', 'all': 'All' };
-      const rangeTextMap = { '1': 'Showing Day (24h)', '7': 'Showing Week (7d)', '30': 'Showing Month (30d)', '90': 'Showing Quarter (90d)', '365': 'Showing Year (365d)', 'all': `Showing All (${sorted.length}d)` };
-      const pfx = prefixMap[activeRange] || '30d';
-      document.getElementById('analytics-range-label').textContent = rangeTextMap[activeRange] || '';
-
-      document.getElementById('lbl-avg-sleep').textContent = `${pfx} Avg Sleep`;
-      document.getElementById('lbl-avg-energy').textContent = `${pfx} Avg Energy`;
-      document.getElementById('lbl-avg-steps').textContent = `${pfx} Avg Steps`;
-      document.getElementById('lbl-sum-cycling').textContent = `${pfx} Cycling`;
-      document.getElementById('lbl-corr-r').textContent = `${pfx} Act → Sleep`;
-      document.getElementById('lbl-avg-feeling').textContent = `${pfx} Avg Feeling`;
-
-      const slice = getFilteredRangeEntries();
-      const base = computeAverages(slice);
+      const refDate = document.getElementById('checkin-date').value || getLocalTodayISO();
+      const base = computeRollingBaseline(refDate, 30);
 
       document.getElementById('stat-avg-sleep').textContent = base.avgSleep !== null ? base.avgSleep : '—';
       document.getElementById('stat-avg-energy').textContent = base.avgEnergy !== null ? base.avgEnergy : '—';
       document.getElementById('stat-avg-steps').textContent = base.avgSteps !== null ? base.avgSteps.toLocaleString() : '—';
-      document.getElementById('stat-sum-cycling').textContent = slice.length ? base.sumCycling.toFixed(1) : '—';
+      document.getElementById('stat-sum-cycling').textContent = sorted.length ? base.sumCycling.toFixed(1) : '—';
       document.getElementById('stat-avg-feeling').textContent = base.avgFeeling !== null ? base.avgFeeling : '—';
 
+      const minDate = shiftDateISO(refDate, -30);
+      const slice = sorted.filter(e => e.date >= minDate && e.date <= refDate);
+      const target = slice.length ? slice : sorted.slice(-30);
+
       const lagPairs = [];
-      for (const e of slice) {
+      for (const e of target) {
         if (typeof e.sleep !== 'number') continue;
         const prev = entriesMap[shiftDateISO(e.date, -1)];
         const load = computeActivityLoad(prev);
@@ -1690,9 +1682,32 @@
 
       document.querySelectorAll('.quick-km-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-      // Timeframe buttons (updates both Top Ribbon & Trends/Insights)
-      document.querySelectorAll('.range-btn').forEach(btn => {
-      // Timeframe buttons
+          const inp = document.getElementById('input-cycling');
+          const nextVal = (parseNum(inp.value) || 0) + Number(btn.getAttribute('data-add-km'));
+          inp.value = Math.round(nextVal * 100) / 100;
+          updateLiveDeltasAndBaselines(dateInput.value);
+          autoSaveCurrentDay(dateInput.value);
+        });
+      });
+
+      // Form Submit (Save Check-In) & Delete Entry
+      document.getElementById('checkin-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        autoSaveCurrentDay(dateInput.value);
+        loadDayIntoForm(dateInput.value);
+        showToast(`Check-in saved for ${dateInput.value}!`);
+      });
+
+      document.getElementById('delete-day-btn').addEventListener('click', () => {
+        const dt = dateInput.value;
+        delete entriesMap[dt];
+        saveStorage();
+        updateTopRibbon();
+        loadDayIntoForm(dt);
+        showToast(`Deleted entry for ${dt}.`);
+      });
+
+      // Timeframe buttons (Trends & Insights)
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeRange = btn.getAttribute('data-range');
