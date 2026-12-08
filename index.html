@@ -42,7 +42,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.3</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.4</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -1435,6 +1435,37 @@
           document.querySelectorAll('.group-btn').forEach(b => {
             b.className = 'group-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
           });
+          btn.className = 'group-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm';
+          renderChartsAndInsights();
+        });
+      });
+
+      // Import & Restore JSON Modal wiring
+      const importModal = document.getElementById('import-modal');
+      const previewBox = document.getElementById('import-preview-box');
+      const pasteArea = document.getElementById('sheets-paste-area');
+      const fileInput = document.getElementById('csv-file-input');
+
+      const openImportModal = () => {
+        pendingImportRecords = [];
+        if (previewBox) {
+          previewBox.textContent = '';
+          previewBox.classList.add('hidden');
+        }
+        if (pasteArea) pasteArea.value = '';
+        if (fileInput) fileInput.value = '';
+        if (importModal) importModal.classList.remove('hidden');
+      };
+
+      const closeImportModal = () => {
+        if (importModal) importModal.classList.add('hidden');
+      };
+
+      document.getElementById('open-import-btn').addEventListener('click', openImportModal);
+      document.getElementById('open-restore-json-btn').addEventListener('click', openImportModal);
+      document.getElementById('close-import-btn').addEventListener('click', closeImportModal);
+      document.getElementById('cancel-import-btn').addEventListener('click', closeImportModal);
+
       const readFileSafe = (file) => new Promise((resolve) => {
         try {
           const reader = new FileReader();
@@ -1536,11 +1567,11 @@
           const resp = await fetch(window.location.href);
           const rawHtml = await resp.text();
           if (rawHtml && rawHtml.includes('<!DOCTYPE html>')) {
-            copyTextSafe(rawHtml, 'Copied clean v4.3 HTML for GitHub!');
+            copyTextSafe(rawHtml, 'Copied clean v4.4 HTML for GitHub!');
             return;
           }
         } catch (e) {}
-        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.3 HTML for GitHub!');
+        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.4 HTML for GitHub!');
       });
 
       document.getElementById('clear-data-btn').addEventListener('click', () => {
