@@ -42,7 +42,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.6</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">v4.7</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               0 days loaded
             </span>
@@ -79,12 +79,12 @@
 
   <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6 pb-24">
 
-    <!-- Sandbox Preview Warning Banner (shown only inside temporary iframe previews) -->
+    <!-- Sandbox Preview Warning Banner -->
     <div id="sandbox-warning-banner" class="hidden p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
       <span><strong>Preview Frame Detected:</strong> Entries saved inside a chat preview frame reset when closed. Use your live <strong>daozinsight.github.io/Pulse08/</strong> link for permanent phone storage.</span>
     </div>
 
-    <!-- Top Rolling Baseline Ribbon (4 Core Metrics: Sleep, Steps, Km Cycled, Activity -> Sleep r, Feeling) -->
+    <!-- Top Rolling Baseline Ribbon -->
     <section class="grid grid-cols-2 sm:grid-cols-5 gap-3">
       <div class="p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
         <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
@@ -168,7 +168,7 @@
         </div>
       </div>
 
-      <!-- Prior-Day Activity Context Card (Day N-1 Steps + Cycling -> Today's Sleep) -->
+      <!-- Prior-Day Activity Context Card -->
       <div id="prior-day-context-card" class="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-indigo-500/10 via-cyan-500/10 to-amber-500/10 border border-indigo-500/20 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Yesterday's Activity Load (Day N−1)</div>
@@ -310,7 +310,6 @@
           <p class="text-xs text-slate-500 dark:text-slate-400">Analyze prior-day activity vs. next-morning sleep across Day, Week, Month, Quarter, Year &amp; All Time</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Time Window Selector: Day, Week, Month, Quarter, Year, All -->
           <div class="inline-flex flex-wrap rounded-xl bg-slate-200/70 dark:bg-slate-800/80 p-1 gap-0.5">
             <button type="button" data-range="1" class="range-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300">Day</button>
             <button type="button" data-range="7" class="range-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300">Week</button>
@@ -319,7 +318,6 @@
             <button type="button" data-range="365" class="range-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300">Year</button>
             <button type="button" data-range="all" class="range-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300">All</button>
           </div>
-          <!-- Grouping Resolution: Auto Group vs. Daily Points -->
           <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-800/80 p-1 gap-0.5">
             <button type="button" data-group="auto" class="group-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-sm">Auto Group</button>
             <button type="button" data-group="day" class="group-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300">Daily Pts</button>
@@ -327,7 +325,7 @@
         </div>
       </div>
 
-      <!-- Chart 1: Prior-Day Activity Load vs. Next-Morning Sleep Score & Feeling -->
+      <!-- Chart 1 -->
       <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -341,7 +339,7 @@
         </div>
       </div>
 
-      <!-- Chart 2: Daily Steps & Cycling Volume -->
+      <!-- Chart 2 -->
       <div class="p-5 rounded-3xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -354,7 +352,6 @@
         </div>
       </div>
 
-      <!-- Prior-Day Activity -> Next-Morning Sleep Correlation Cards -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="insights-grid"></div>
     </section>
 
@@ -416,7 +413,7 @@
     </section>
   </main>
 
-  <!-- IMPORT MODAL (CSV, JSON & Google Sheets Paste) -->
+  <!-- IMPORT MODAL -->
   <div id="import-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 shadow-2xl">
       <div class="flex items-center justify-between">
@@ -429,19 +426,17 @@
         </button>
       </div>
 
-      <!-- Option 1: Upload .JSON or .CSV files -->
       <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/70 border border-dashed border-slate-300 dark:border-slate-700 space-y-2">
         <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">Option 1: Choose Pulse08 .JSON Backup or Samsung .CSV File(s)</label>
         <input id="csv-file-input" type="file" accept=".json,.csv,application/json,text/csv" multiple class="block w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer" />
       </div>
 
-      <!-- Option 2: Paste JSON or Google Sheets rows -->
       <div class="space-y-2">
         <label for="sheets-paste-area" class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">Option 2: Paste JSON Backup or Google Sheets Rows (Auto-Merges on Paste)</label>
         <textarea id="sheets-paste-area" rows="5" placeholder="Paste your pulse08_backup.json contents or copied Google Sheets rows here..." class="w-full p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/90 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
       </div>
 
-      <div id="import-preview-box" class="hidden p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-700 dark:text-emerald-300 font-semibold"></div>
+      <div id="import-preview-box" class="hidden p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-700 dark:text-emerald-300 font-semibold whitespace-pre-wrap break-all"></div>
 
       <div class="flex items-center justify-end gap-2 pt-2">
         <button id="cancel-import-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Cancel</button>
@@ -481,7 +476,6 @@
       10: '10 — Peak Vitality'
     };
 
-    // --- IndexedDB + localStorage Dual Persistence ---
     function openPulseIDB() {
       return new Promise((resolve, reject) => {
         if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
@@ -588,7 +582,7 @@
 
     function normalizeDateString(raw) {
       if (!raw) return null;
-      const s = String(raw).trim();
+      const s = String(raw).trim().replace(/^["']|["']$/g, '');
       if (/^\d{13}(\.\d+)?$/.test(s)) {
         const d = new Date(Number(s));
         return isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
@@ -597,11 +591,11 @@
       if (isoMatch) {
         return `${isoMatch[1]}-${isoMatch[2].padStart(2, '0')}-${isoMatch[3].padStart(2, '0')}`;
       }
-      const dmy4Match = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s|$)/);
+      const dmy4Match = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})(?:\s|T|$)/);
       if (dmy4Match) {
         return `${dmy4Match[3]}-${dmy4Match[2].padStart(2, '0')}-${dmy4Match[1].padStart(2, '0')}`;
       }
-      const dmy2Match = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{2})(?:\s|$)/);
+      const dmy2Match = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{2})(?:\s|T|$)/);
       if (dmy2Match) {
         const fullYear = Number(dmy2Match[3]) >= 70 ? `19${dmy2Match[3]}` : `20${dmy2Match[3]}`;
         return `${fullYear}-${dmy2Match[2].padStart(2, '0')}-${dmy2Match[1].padStart(2, '0')}`;
@@ -611,7 +605,7 @@
 
     function parseNum(val) {
       if (val === null || val === undefined || val === '') return null;
-      const cleaned = String(val).replace(/,/g, '').trim();
+      const cleaned = String(val).replace(/^["']|["']$/g, '').replace(/,/g, '').trim();
       if (cleaned === '' || cleaned === '-' || cleaned.toLowerCase() === 'null' || cleaned.toLowerCase() === 'nan') return null;
       const n = Number(cleaned);
       return Number.isFinite(n) ? n : null;
@@ -819,7 +813,6 @@
       document.getElementById('stat-corr-r').textContent = rVal !== null ? `${rVal > 0 ? '+' : ''}${rVal.toFixed(2)}` : '—';
     }
 
-    // --- Time Window & Grouping Helpers (Day, Week, Month, Quarter, Year, All) ---
     function getFilteredRangeEntries() {
       const sorted = getSortedEntries();
       if (currentRange === 'all' || sorted.length === 0) return sorted;
@@ -1142,7 +1135,7 @@
       });
     }
 
-    // --- CSV, JSON & Google Sheets Parser (with Samsung prefix suffix stripping) ---
+    // --- CSV, JSON & Google Sheets Parser + Diagnostics ---
     function mapFlexibleRecordObject(item, fallbackKey = null) {
       if (!item || typeof item !== 'object') return null;
       const dt = normalizeDateString(item.date || item.day || item.day_time || fallbackKey);
@@ -1158,11 +1151,11 @@
       };
     }
 
-    function parseFlexibleImportText(text) {
+    function parseFlexibleImportWithDiagnostics(text) {
       const cleanedText = String(text || '').replace(/^\uFEFF/, '').trim();
-      if (!cleanedText) return [];
+      if (!cleanedText) return { records: [], diag: 'Empty text' };
 
-      // 1. JSON format (Pulse08 backup, raw array, or date-keyed object)
+      // 1. JSON format
       if (cleanedText.startsWith('{') || cleanedText.startsWith('[')) {
         try {
           const parsed = JSON.parse(cleanedText);
@@ -1184,13 +1177,13 @@
               if (mapped) out.push(mapped);
             }
           }
-          if (out.length > 0) return out;
+          if (out.length > 0) return { records: out, diag: 'JSON format' };
         } catch (e) {}
       }
 
-      // 2. CSV / TSV (Google Sheets or Samsung Health CSV)
+      // 2. CSV / TSV
       const lines = cleanedText.split(/\r?\n/).filter(l => l.trim().length > 0);
-      if (lines.length === 0) return [];
+      if (lines.length === 0) return { records: [], diag: '0 lines' };
 
       const delimiter = lines[0].includes('\t') ? '\t' : ',';
       const splitLine = (line) => {
@@ -1208,17 +1201,23 @@
       };
 
       let headerRowIdx = 0;
-      if (lines[0].startsWith('com.samsung.') && lines.length > 1) headerRowIdx = 1;
+      const firstLineClean = lines[0].replace(/^["']/, '').toLowerCase();
+      if ((firstLineClean.startsWith('com.samsung.') || firstLineClean.startsWith('shealth.')) && lines.length > 1) {
+        headerRowIdx = 1;
+      }
 
-      // Strip Samsung's dot-prefixed namespace (e.g. com.samsung.health.exercise.distance -> distance)
-      const headers = splitLine(lines[headerRowIdx]).map(h => {
-        const tail = h.split('.').pop();
+      const rawHeaders = splitLine(lines[headerRowIdx]);
+      const headers = rawHeaders.map(h => {
+        const unquoted = h.replace(/^["']|["']$/g, '').trim();
+        const tail = unquoted.split('.').pop();
         return tail.toLowerCase().replace(/[^a-z0-9_]/g, '');
       });
+
       const hasHeader = headers.some(h => ['date', 'day_time', 'wakeup_time', 'start_time', 'sleep', 'sleep_score', 'steps', 'count', 'cycling', 'km_cycled', 'distance'].includes(h));
 
       const mapByDate = {};
       const startRow = hasHeader ? headerRowIdx + 1 : 0;
+      let sampleExTypes = new Set();
 
       for (let r = startRow; r < lines.length; r++) {
         const cols = splitLine(lines[r]);
@@ -1237,12 +1236,18 @@
           steps = parseNum(getCol(['steps', 'count']));
           const rawCyc = parseNum(getCol(['cycling', 'km_cycled', 'km']));
           const rawDist = parseNum(getCol(['distance']));
-          const exTypeRaw = String(getCol(['exercise_type']) || '').trim().toLowerCase();
-          const isCyclingExercise = !exTypeRaw || exTypeRaw === '11007' || exTypeRaw === '11007.0' || exTypeRaw.includes('cycl') || exTypeRaw.includes('bike');
+          const exTypeRaw = String(getCol(['exercise_type']) || '').replace(/^["']|["']$/g, '').trim().toLowerCase();
+          if (exTypeRaw && sampleExTypes.size < 8) sampleExTypes.add(exTypeRaw);
+
+          const exNum = Number(exTypeRaw);
+          const isCyclingCode = Number.isFinite(exNum) && exNum >= 11001 && exNum <= 11009;
+          const isCyclingExercise = !exTypeRaw || isCyclingCode || exTypeRaw.includes('cycl') || exTypeRaw.includes('bike');
+
           if (rawCyc !== null) cycling = rawCyc;
           else if (rawDist !== null && isCyclingExercise) cycling = Math.round((rawDist / 1000) * 100) / 100;
+
           feeling = parseNum(getCol(['feeling', 'mood', 'rating']));
-          notes = getCol(['notes', 'note', 'comment']) || '';
+          notes = (getCol(['notes', 'note', 'comment']) || '').replace(/^["']|["']$/g, '');
         } else {
           dt = normalizeDateString(cols[0]);
           sleep = parseNum(cols[1]);
@@ -1271,7 +1276,8 @@
         if (notes) rec.notes = notes;
       }
 
-      return Object.values(mapByDate);
+      const diag = `Headers[${headerRowIdx}]: ${headers.slice(0, 10).join(', ')} | ExTypes: ${Array.from(sampleExTypes).join(', ') || 'none'} | SampleRow: ${(lines[startRow] || '').slice(0, 120)}`;
+      return { records: Object.values(mapByDate), diag };
     }
 
     function summarizeParsedRecords(records) {
@@ -1434,7 +1440,6 @@
         showToast(`Saved Pulse08 check-in for ${dt}!`);
       });
 
-      // Range selector buttons (Day, Week, Month, Quarter, Year, All)
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentRange = btn.dataset.range;
@@ -1446,7 +1451,6 @@
         });
       });
 
-      // Grouping toggle buttons (Auto Group vs Daily Pts)
       document.querySelectorAll('.group-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentGroupMode = btn.dataset.group;
@@ -1458,7 +1462,6 @@
         });
       });
 
-      // Import & Restore JSON Modal wiring
       const importModal = document.getElementById('import-modal');
       const previewBox = document.getElementById('import-preview-box');
       const pasteArea = document.getElementById('sheets-paste-area');
@@ -1498,6 +1501,7 @@
       document.getElementById('csv-file-input').addEventListener('change', async (ev) => {
         const files = Array.from(ev.target.files || []);
         let combined = [];
+        let diags = [];
         let totalBytes = 0;
         for (const f of files) {
           totalBytes += f.size || 0;
@@ -1505,30 +1509,32 @@
           if (!txt && f.text) {
             try { txt = await f.text(); } catch (e) {}
           }
-          combined = combined.concat(parseFlexibleImportText(txt));
+          const res = parseFlexibleImportWithDiagnostics(txt);
+          combined = combined.concat(res.records);
+          diags.push(`${f.name}: ${res.diag}`);
         }
         pendingImportRecords = combined;
         if (combined.length > 0) {
-          previewBox.textContent = `Ready to merge ${summarizeParsedRecords(combined)} from ${files.length} file(s).`;
-          previewBox.className = 'p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-700 dark:text-emerald-300 font-semibold';
+          previewBox.textContent = `Ready to merge ${summarizeParsedRecords(combined)} from ${files.length} file(s).\n${diags.join('\n')}`;
+          previewBox.className = 'p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-700 dark:text-emerald-300 font-semibold whitespace-pre-wrap break-all';
         } else {
-          previewBox.textContent = `0 records detected (file size: ${totalBytes} bytes). If Android blocked the file stream, open the JSON/CSV file in My Files, Copy All, and paste into Option 2 below.`;
-          previewBox.className = 'p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200 font-semibold';
+          previewBox.textContent = `0 records detected (${totalBytes} bytes).\n${diags.join('\n')}`;
+          previewBox.className = 'p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-xs text-amber-800 dark:text-amber-200 font-semibold whitespace-pre-wrap break-all';
         }
         previewBox.classList.remove('hidden');
       });
 
       const handlePasteEvaluate = (autoCommit = false) => {
-        const parsed = parseFlexibleImportText(pasteArea.value);
-        pendingImportRecords = parsed;
-        if (parsed.length > 0) {
-          previewBox.textContent = `Detected ${summarizeParsedRecords(parsed)} ready to merge.`;
+        const res = parseFlexibleImportWithDiagnostics(pasteArea.value);
+        pendingImportRecords = res.records;
+        if (res.records.length > 0) {
+          previewBox.textContent = `Detected ${summarizeParsedRecords(res.records)} ready to merge.\n${res.diag}`;
           previewBox.classList.remove('hidden');
           if (autoCommit) {
-            const merged = mergeImportedRecords(parsed);
+            mergeImportedRecords(res.records);
             importModal.classList.add('hidden');
             refreshAllViews();
-            showToast(`Auto-merged ${summarizeParsedRecords(parsed)}!`);
+            showToast(`Auto-merged ${summarizeParsedRecords(res.records)}!`);
           }
         }
       };
@@ -1538,7 +1544,7 @@
 
       document.getElementById('confirm-import-btn').addEventListener('click', () => {
         if (pendingImportRecords.length === 0 && pasteArea.value.trim()) {
-          pendingImportRecords = parseFlexibleImportText(pasteArea.value);
+          pendingImportRecords = parseFlexibleImportWithDiagnostics(pasteArea.value).records;
         }
         if (pendingImportRecords.length === 0) {
           showToast('No valid dates found to import.', true);
@@ -1551,7 +1557,6 @@
         showToast(`Merged ${summary}!`);
       });
 
-      // Exports & GitHub HTML Copy
       document.getElementById('copy-sheets-btn').addEventListener('click', () => {
         const rows = [['Date', 'Sleep Score', 'Steps', 'Km Cycled', 'Feeling', 'Notes']];
         for (const e of getSortedEntries()) {
@@ -1586,11 +1591,11 @@
           const resp = await fetch(window.location.href);
           const rawHtml = await resp.text();
           if (rawHtml && rawHtml.includes('<!DOCTYPE html>')) {
-            copyTextSafe(rawHtml, 'Copied clean v4.6 HTML for GitHub!');
+            copyTextSafe(rawHtml, 'Copied clean v4.7 HTML for GitHub!');
             return;
           }
         } catch (e) {}
-        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.6 HTML for GitHub!');
+        copyTextSafe('<!DOCTYPE html>\n' + document.documentElement.outerHTML, 'Copied v4.7 HTML for GitHub!');
       });
 
       document.getElementById('clear-data-btn').addEventListener('click', () => {
