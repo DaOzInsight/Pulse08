@@ -112,12 +112,12 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
             <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">Pulse08</h1>
-            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 leading-none">v7.3</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 leading-none">v7.6</span>
             <span id="header-dataset-pill" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 whitespace-nowrap leading-none">
               0 days loaded
             </span>
           </div>
-          <p class="hidden sm:block text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Sleep · Energy · Steps · Km Cycled · Feeling &amp; Prior-Day Activity Intelligence</p>
+          <p class="hidden sm:block text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Sleep · Energy · Steps · Km Cycled · VO2 Max · Feeling &amp; Prior-Day Activity Intelligence</p>
         </div>
       </div>
 
@@ -372,27 +372,56 @@
             </div>
           </div>
 
-        </div>
-
-        <!-- Full-Width Subjective Feeling + 4-Line Context / Session Notes (Compact Vertical Padding) -->
-        <div class="px-3.5 py-2.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-2">
-          <div class="space-y-0.5">
-            <!-- Row 1: Icon + Title + Inline Rating Badge -->
-            <div class="flex items-center justify-between gap-2">
+          <!-- 5. Feeling Score (1-10 Input Box, 50% width) -->
+          <div class="px-3 py-2 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
               <div class="flex items-center gap-1.5 min-w-0">
                 <div class="w-6 h-6 rounded-lg bg-violet-500/15 text-violet-500 flex items-center justify-center font-bold shrink-0">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
-                <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-tight truncate">How Do You Feel Today?</h2>
+                <div class="min-w-0 leading-none">
+                  <h2 class="text-[11px] sm:text-sm font-bold text-slate-900 dark:text-white">Feeling</h2>
+                  <p class="text-[9px] sm:text-[10px] text-slate-400 mt-0.5">1–10 scale</p>
+                </div>
               </div>
-              <span id="feeling-label" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300 shrink-0">Not rated yet</span>
+              <span id="feeling-label" class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300 shrink-0">—</span>
             </div>
-            <!-- Row 2: Single-line Scale Guide -->
-            <p class="text-[11px] text-slate-400 leading-tight truncate">1 = Drained · 5 = Steady · 10 = Unstoppable</p>
+
+            <input id="input-feeling" type="number" min="1" max="10" step="0.5" placeholder="7" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-violet-500 focus:outline-none leading-tight" />
+
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400 leading-none">
+              <span>30d: <strong id="base-feeling" class="text-slate-600 dark:text-slate-300">—</strong></span>
+              <span id="delta-feeling" class="font-semibold"></span>
+            </div>
           </div>
 
-          <div id="feeling-buttons" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
+          <!-- 6. VO2 Max Score (50% width) -->
+          <div class="px-3 py-2 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <div class="w-6 h-6 rounded-lg bg-rose-500/15 text-rose-500 flex items-center justify-center font-bold shrink-0">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </div>
+                <div class="min-w-0 leading-none">
+                  <h2 class="text-[11px] sm:text-sm font-bold text-slate-900 dark:text-white">VO2 Max</h2>
+                  <p class="text-[9px] sm:text-[10px] text-slate-400 mt-0.5">mL/kg/min</p>
+                </div>
+              </div>
+              <span id="vo2-tier-badge" class="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-300 shrink-0">—</span>
+            </div>
 
+            <input id="input-vo2" type="number" min="15" max="95" step="0.1" placeholder="46.0" class="w-full px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white focus:ring-2 focus:ring-rose-500 focus:outline-none leading-tight" />
+
+            <div class="flex justify-between text-[10px] sm:text-[11px] text-slate-400 leading-none">
+              <span>Peak: <strong id="base-vo2" class="text-slate-600 dark:text-slate-300">—</strong></span>
+              <span id="delta-vo2" class="font-semibold"></span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Full-Width 4-Line Context / Session Notes -->
+        <div class="px-3.5 py-2.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-2">
           <div>
             <label for="input-notes" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
               Context / Session Notes
@@ -531,19 +560,36 @@
         </div>
       </div>
 
-      <!-- Prior-Day Activity -> Next-Morning Sleep Intelligence (Compact Vertical Spacing) -->
-      <div class="px-3.5 py-2.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-2">
-        <div class="flex flex-wrap items-center justify-between gap-1.5">
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight">Prior-Day Activity → Next-Morning Sleep</h3>
-              <button id="open-engine-help-btn" type="button" title="How these numbers are calculated" class="w-5 h-5 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold flex items-center justify-center transition shrink-0">
-                ?
-              </button>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-snug">How yesterday's activity shapes next-morning Sleep · <button type="button" id="open-engine-help-link" class="underline text-indigo-600 dark:text-indigo-400 font-semibold hover:opacity-80">Tap card or ? for guide</button></p>
+      <!-- Full-Width Slim VO2 Max Period Average vs All-Time Peak Target Bar -->
+      <div class="px-3 py-1.5 rounded-2xl bg-gradient-to-r from-rose-500/10 via-amber-500/10 to-emerald-500/10 border border-rose-500/20 flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-rose-500 shrink-0"></span>
+          <span class="text-[11px] font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap"><span class="tf-prefix">30d</span> Avg VO2 Max</span>
+          <span id="tf-avg-vo2" class="text-base sm:text-lg font-extrabold text-rose-600 dark:text-rose-400 leading-none">—</span>
+          <span class="text-[10px] text-slate-400 hidden sm:inline">mL/kg/min</span>
+        </div>
+
+        <div class="flex-1 max-w-xs hidden sm:block">
+          <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div id="vo2-target-progress" class="h-full rounded-full bg-gradient-to-r from-rose-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
           </div>
-          <span id="insight-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">Analyzing...</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Peak Target:</span>
+          <span id="tf-max-vo2" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">—</span>
+        </div>
+      </div>
+
+      <!-- Prior-Day Activity -> Next-Morning Sleep Intelligence (Compact Header) -->
+      <div class="px-3.5 py-2 sm:p-3.5 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-2">
+        <div class="flex items-center justify-between gap-1.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight truncate">Prior-Day Activity → Next-Morning Sleep</h3>
+            <button id="open-engine-help-btn" type="button" title="How these numbers are calculated" class="w-5 h-5 rounded-full bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold flex items-center justify-center transition shrink-0">
+              ?
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
@@ -599,8 +645,8 @@
         </div>
 
         <div class="px-3.5 py-2.5 sm:p-4 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
-          <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Daily Steps &amp; Km Cycled</h4>
-          <p class="text-[11px] text-slate-400 mb-1.5 leading-tight">Daily step volume paired with ride distance (km)</p>
+          <h4 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">Daily Steps, Km Cycled &amp; VO2 Max</h4>
+          <p class="text-[11px] text-slate-400 mb-1.5 leading-tight">Steps (cyan), ride distance km (amber), and VO2 Max (rose)</p>
           <div class="h-48 sm:h-56 relative">
             <canvas id="chart-activity"></canvas>
           </div>
@@ -677,6 +723,7 @@
                 <th class="py-2 px-3 font-bold">Day N−1 Load</th>
                 <th class="py-2 px-3 font-bold">Steps</th>
                 <th class="py-2 px-3 font-bold">Km Cycled</th>
+                <th class="py-2 px-3 font-bold">VO2 Max</th>
                 <th class="py-2 px-3 font-bold">Feeling</th>
                 <th class="py-2 px-3 font-bold">Notes</th>
                 <th class="py-2 px-3 font-bold text-right">Edit</th>
@@ -765,7 +812,7 @@
         <!-- Paste Box -->
         <div class="space-y-1.5">
           <label for="paste-area" class="block text-xs font-bold text-slate-800 dark:text-slate-200">Option 2: Paste JSON Backup or Google Sheets Rows</label>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">Copy rows directly from Google Sheets (e.g. Date, energy score, sleep score, nr steps, Km cycled, Comments, Health Impact, Daily Rating) and paste below:</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Copy rows directly from Google Sheets (e.g. Date, energy score, sleep score, nr steps, Km cycled, VO2 max, Comments, Daily Rating) and paste below:</p>
           <textarea id="paste-area" rows="5" placeholder="Paste Google Sheets cells or JSON backup here..." class="w-full p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-xs font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
 
@@ -789,7 +836,6 @@
     const IDB_STORE = 'wellness_store';
     let entriesMap = {};
     let pendingParsedRecords = [];
-    let selectedFeeling = null;
     let activeRange = '30';
     let chartZoomMode = 'smoothed'; // 'smoothed' | 'raw'
     let loadChartMode = 'zones'; // 'zones' | 'scatter'
@@ -959,7 +1005,9 @@
 
     function computeRollingBaseline(refDateStr, windowDays = 30) {
       const sorted = getSortedEntries();
-      if (!sorted.length) return { avgSleep: null, avgEnergy: null, avgSteps: null, sumSteps: null, sumCycling: 0, avgRideKm: null, rideDays: 0, avgFeeling: null };
+      if (!sorted.length) {
+        return { avgSleep: null, avgEnergy: null, avgSteps: null, sumSteps: null, sumCycling: 0, avgRideKm: null, rideDays: 0, avgFeeling: null, avgVo2: null, maxVo2: null };
+      }
       const minDate = shiftDateISO(refDateStr, -windowDays);
       const slice = sorted.filter(e => e.date >= minDate && e.date <= refDateStr);
       const target = slice.length ? slice : sorted.slice(-windowDays);
@@ -972,6 +1020,7 @@
       let stSum = 0, stCnt = 0;
       let cSum = 0, cRideDays = 0;
       let fSum = 0, fCnt = 0;
+      let vSum = 0, vCnt = 0, vMax = null;
 
       for (const e of list) {
         if (typeof e.sleep === 'number') { sSum += e.sleep; sCnt++; }
@@ -979,6 +1028,11 @@
         if (typeof e.steps === 'number') { stSum += e.steps; stCnt++; }
         if (typeof e.cycling === 'number' && e.cycling > 0) { cSum += e.cycling; cRideDays++; }
         if (typeof e.feeling === 'number') { fSum += e.feeling; fCnt++; }
+        if (typeof e.vo2 === 'number' && e.vo2 > 0) {
+          vSum += e.vo2;
+          vCnt++;
+          if (vMax === null || e.vo2 > vMax) vMax = e.vo2;
+        }
       }
 
       return {
@@ -989,15 +1043,27 @@
         sumCycling: Math.round(cSum * 10) / 10,
         avgRideKm: cRideDays ? Math.round((cSum / cRideDays) * 10) / 10 : null,
         rideDays: cRideDays,
-        avgFeeling: fCnt ? Math.round((fSum / fCnt) * 10) / 10 : null
+        avgFeeling: fCnt ? Math.round((fSum / fCnt) * 10) / 10 : null,
+        avgVo2: vCnt ? Math.round((vSum / vCnt) * 10) / 10 : null,
+        maxVo2: vMax !== null ? Math.round(vMax * 10) / 10 : null
       };
+    }
+
+    function getAllTimePeakVo2() {
+      let peak = null;
+      for (const e of Object.values(entriesMap)) {
+        if (typeof e.vo2 === 'number' && e.vo2 > 0) {
+          if (peak === null || e.vo2 > peak) peak = e.vo2;
+        }
+      }
+      return peak !== null ? Math.round(peak * 10) / 10 : null;
     }
 
     // =========================================================================
     // 3. FLEXIBLE IMPORTER (JSON, Google Sheets Paste, Samsung Health CSV)
     // =========================================================================
     function splitDelimitedLine(line, delimiter) {
-      const out = [];
+      const result = [];
       let cur = '';
       let inQuotes = false;
       for (let i = 0; i < line.length; i++) {
@@ -1010,189 +1076,132 @@
             inQuotes = !inQuotes;
           }
         } else if (ch === delimiter && !inQuotes) {
-          out.push(cur.trim());
+          result.push(cur.trim());
           cur = '';
         } else {
           cur += ch;
         }
       }
-      out.push(cur.trim());
-      return out;
+      result.push(cur.trim());
+      return result;
     }
 
-    function parseFlexibleImportText(rawText) {
-      const records = [];
-      let debugInfo = '';
-      if (!rawText) return { records, debugInfo };
-      const text = rawText.replace(/^\uFEFF/, '').trim();
-      if (!text) return { records, debugInfo };
+    function parseImportPayload(rawText) {
+      const text = (rawText || '').trim();
+      if (!text) return [];
 
       if (text.startsWith('{') || text.startsWith('[')) {
         try {
           const parsed = JSON.parse(text);
-          let items = [];
-          if (Array.isArray(parsed)) {
-            items = parsed;
-          } else if (parsed && typeof parsed === 'object') {
-            if (Array.isArray(parsed.records)) items = parsed.records;
-            else if (Array.isArray(parsed.entries)) items = parsed.entries;
-            else if (Array.isArray(parsed.data)) items = parsed.data;
-            else if (parsed.entries && typeof parsed.entries === 'object') items = Object.values(parsed.entries);
-            else items = Object.entries(parsed).map(([k, v]) => (typeof v === 'object' && v !== null ? { date: k, ...v } : null)).filter(Boolean);
+          const arr = Array.isArray(parsed)
+            ? parsed
+            : (parsed.entries ? Object.values(parsed.entries) : Object.values(parsed));
+          const out = [];
+          for (const item of arr) {
+            if (!item || typeof item !== 'object') continue;
+            const d = normalizeDateString(item.date || item.Date || item.day_time || item.start_time);
+            if (!d) continue;
+            out.push({
+              date: d,
+              sleep: parseNum(item.sleep ?? item.sleep_score ?? item['sleep score']),
+              energy: parseNum(item.energy ?? item.energy_score ?? item['energy score']),
+              steps: parseNum(item.steps ?? item.step_count ?? item['nr steps']),
+              cycling: parseNum(item.cycling ?? item.km_cycled ?? item['Km cycled'] ?? item.distance_km),
+              vo2: parseNum(item.vo2 ?? item.vo2_max ?? item['VO2 max'] ?? item.vo2max),
+              feeling: parseNum(item.feeling ?? item.daily_rating ?? item['Daily Rating']),
+              notes: (item.notes ?? item.Comments ?? item.comment ?? '').toString().trim()
+            });
           }
-
-          for (const item of items) {
-            const dt = normalizeDateString(item.date || item.Date || item.day);
-            if (!dt) continue;
-            const sleep = parseNum(item.sleep ?? item.sleepScore ?? item.sleep_score);
-            const energy = parseNum(item.energy ?? item.energyScore ?? item.energy_score);
-            const steps = parseNum(item.steps ?? item.nrSteps ?? item.nr_steps);
-            const cycling = parseNum(item.cycling ?? item.km ?? item.kmCycled ?? item.km_cycled);
-            const feeling = parseNum(item.feeling ?? item.rating ?? item.dailyRating ?? item.daily_rating);
-            const notes = String(item.notes ?? item.comments ?? item.note ?? '').trim();
-            records.push({ date: dt, sleep, energy, steps, cycling, feeling, notes });
-          }
-          return { records, debugInfo: `JSON format (${records.length} rows)` };
+          if (out.length) return out;
         } catch (e) {}
       }
 
-      const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
-      if (!lines.length) return { records, debugInfo };
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return [];
 
-      let headerRowIdx = 0;
-      const firstClean = lines[0].replace(/^["']+|["']+$/g, '').trim();
-      if (firstClean.startsWith('com.samsung.') && lines.length > 1) {
-        headerRowIdx = 1;
+      let startIdx = 0;
+      if (lines[0].toLowerCase().startsWith('sep=')) {
+        startIdx = 1;
+      }
+      if (startIdx >= lines.length) return [];
+
+      const sampleLine = lines[startIdx];
+      const delimiter = sampleLine.includes('\t') ? '\t' : (sampleLine.split(';').length > sampleLine.split(',').length ? ';' : ',');
+      const firstCells = splitDelimitedLine(lines[startIdx], delimiter);
+      const lowerCells = firstCells.map(c => c.toLowerCase().replace(/[^a-z0-9_ ]/g, '').trim());
+
+      const headerKeywords = ['date', 'sleep', 'energy', 'step', 'km', 'cycl', 'vo2', 'comment', 'note', 'rating', 'feel', 'time', 'score', 'distance'];
+      const hasHeader = lowerCells.some(c => headerKeywords.some(k => c.includes(k)));
+
+      let colMap = { date: -1, energy: -1, sleep: -1, steps: -1, cycling: -1, vo2: -1, notes: -1, impact: -1, feeling: -1 };
+
+      if (hasHeader) {
+        lowerCells.forEach((h, idx) => {
+          if (colMap.date === -1 && (h === 'date' || h.includes('day_time') || h.includes('start_time') || h.includes('date'))) colMap.date = idx;
+          else if (colMap.energy === -1 && h.includes('energy')) colMap.energy = idx;
+          else if (colMap.sleep === -1 && h.includes('sleep')) colMap.sleep = idx;
+          else if (colMap.steps === -1 && h.includes('step')) colMap.steps = idx;
+          else if (colMap.cycling === -1 && (h.includes('cycl') || h === 'km' || h.includes('km ') || h.includes('distance'))) colMap.cycling = idx;
+          else if (colMap.vo2 === -1 && h.includes('vo2')) colMap.vo2 = idx;
+          else if (colMap.feeling === -1 && (h.includes('rating') || h.includes('feel'))) colMap.feeling = idx;
+          else if (colMap.impact === -1 && h.includes('impact')) colMap.impact = idx;
+          else if (colMap.notes === -1 && (h.includes('comment') || h.includes('note') || h.includes('remark'))) colMap.notes = idx;
+        });
+        startIdx++;
+      } else {
+        colMap = { date: 0, energy: 1, sleep: 2, steps: 3, cycling: 4, notes: 5, impact: 6, feeling: 7, vo2: 8 };
       }
 
-      const sampleLine = lines[headerRowIdx];
-      const delimiter = sampleLine.includes('\t') ? '\t' : ',';
-      const rawHeaders = splitDelimitedLine(sampleLine, delimiter);
-      const headers = rawHeaders.map(h => {
-        const suffix = h.split('.').pop();
-        return suffix.toLowerCase().replace(/[^a-z0-9_]/g, '');
-      });
+      const records = [];
+      for (let i = startIdx; i < lines.length; i++) {
+        const cells = splitDelimitedLine(lines[i], delimiter);
+        if (!cells.length) continue;
 
-      const getCol = (candidates) => headers.findIndex(h => candidates.includes(h));
-
-      const dateIdx = getCol(['date', 'day_time', 'start_time', 'wakeup_time', 'create_time', 'day']);
-      const sleepIdx = getCol(['sleep', 'sleepscore', 'sleep_score', 'score']);
-      const energyIdx = getCol(['energy', 'energyscore', 'energy_score']);
-      const stepsIdx = getCol(['steps', 'nrsteps', 'nr_steps', 'count', 'step_count']);
-      const cycIdx = getCol(['cycling', 'km', 'kmcycled', 'km_cycled', 'distance']);
-      const feelIdx = getCol(['feeling', 'rating', 'dailyrating', 'daily_rating', 'mood']);
-      const notesIdx = getCol(['notes', 'note', 'comments', 'comment']);
-      const impactIdx = getCol(['healthimpact', 'health_impact']);
-      const exTypeIdx = getCol(['exercisetype', 'exercise_type']);
-
-      const hasHeader = dateIdx !== -1 || sleepIdx !== -1 || stepsIdx !== -1 || cycIdx !== -1;
-      const startRow = hasHeader ? headerRowIdx + 1 : 0;
-
-      const dayAgg = {};
-      const exTypesSeen = new Set();
-
-      for (let i = startRow; i < lines.length; i++) {
-        const cols = splitDelimitedLine(lines[i], delimiter);
-        if (!cols.length) continue;
-
-        if (hasHeader) {
-          const rawDate = dateIdx !== -1 ? cols[dateIdx] : cols[0];
-          const dt = normalizeDateString(rawDate);
-          if (!dt) continue;
-
-          if (!dayAgg[dt]) dayAgg[dt] = { date: dt, sleep: null, energy: null, steps: null, cycling: null, feeling: null, notes: '' };
-          const rec = dayAgg[dt];
-
-          if (sleepIdx !== -1) {
-            const v = parseNum(cols[sleepIdx]);
-            if (v !== null && v > 0 && v <= 100) rec.sleep = v;
+        let d = colMap.date >= 0 ? normalizeDateString(cells[colMap.date]) : null;
+        if (!d) {
+          for (const c of cells) {
+            const candidate = normalizeDateString(c);
+            if (candidate) { d = candidate; break; }
           }
-          if (energyIdx !== -1) {
-            const v = parseNum(cols[energyIdx]);
-            if (v !== null && v > 0 && v <= 100) rec.energy = v;
-          }
-          if (stepsIdx !== -1) {
-            const v = parseNum(cols[stepsIdx]);
-            if (v !== null && v >= 0) rec.steps = Math.max(rec.steps || 0, Math.round(v));
-          }
-          if (cycIdx !== -1) {
-            let v = parseNum(cols[cycIdx]);
-            if (v !== null && v > 0) {
-              let isBike = true;
-              if (exTypeIdx !== -1 && cols[exTypeIdx] !== undefined) {
-                const et = String(cols[exTypeIdx]).trim().toLowerCase().replace(/\.0$/, '');
-                exTypesSeen.add(et);
-                const bikeCodes = ['11001', '11002', '11003', '11004', '11005', '11006', '11007', '11008', '11009'];
-                isBike = bikeCodes.includes(et) || et.includes('cycl') || et.includes('bike');
-              }
-              if (isBike) {
-                if (firstClean.includes('samsung') || v > 300) {
-                  v = Math.round((v / 1000) * 100) / 100;
-                }
-                rec.cycling = Math.round(((rec.cycling || 0) + v) * 100) / 100;
-              }
-            }
-          }
-          if (feelIdx !== -1) {
-            const v = parseNum(cols[feelIdx]);
-            if (v !== null && v >= 1 && v <= 10) rec.feeling = v;
-          }
-
-          const nParts = [];
-          if (notesIdx !== -1 && cols[notesIdx]) nParts.push(cols[notesIdx]);
-          if (impactIdx !== -1 && cols[impactIdx]) nParts.push(cols[impactIdx]);
-          if (nParts.length) rec.notes = nParts.join(' · ');
-        } else {
-          const dt = normalizeDateString(cols[0]);
-          if (!dt) continue;
-          if (!dayAgg[dt]) dayAgg[dt] = { date: dt, sleep: null, energy: null, steps: null, cycling: null, feeling: null, notes: '' };
-          const rec = dayAgg[dt];
-          const c1 = parseNum(cols[1]);
-          const c2 = parseNum(cols[2]);
-          const c3 = parseNum(cols[3]);
-          const c4 = parseNum(cols[4]);
-          const c7 = parseNum(cols[7]);
-          if (c1 !== null && c1 <= 100) rec.energy = c1;
-          if (c2 !== null && c2 <= 100) rec.sleep = c2;
-          if (c3 !== null) rec.steps = Math.round(c3);
-          if (c4 !== null) rec.cycling = Math.round(c4 * 100) / 100;
-          if (c7 !== null && c7 >= 1 && c7 <= 10) rec.feeling = c7;
-          const noteJoined = [cols[5], cols[6]].filter(Boolean).join(' · ').trim();
-          if (noteJoined) rec.notes = noteJoined;
         }
-      }
+        if (!d) continue;
 
-      const outRecords = Object.values(dayAgg);
-      debugInfo = `Headers: [${headers.slice(0, 8).join(', ')}]${exTypesSeen.size ? ` | ExTypes: [${[...exTypesSeen].join(', ')}]` : ''}`;
-      return { records: outRecords, debugInfo };
+        let cycVal = colMap.cycling >= 0 ? parseNum(cells[colMap.cycling]) : null;
+        if (cycVal !== null && cycVal > 500) {
+          cycVal = Math.round((cycVal / 1000) * 100) / 100;
+        }
+
+        const noteParts = [];
+        if (colMap.notes >= 0 && cells[colMap.notes]) noteParts.push(cells[colMap.notes]);
+        if (colMap.impact >= 0 && cells[colMap.impact]) noteParts.push(`Impact: ${cells[colMap.impact]}`);
+
+        records.push({
+          date: d,
+          energy: colMap.energy >= 0 ? parseNum(cells[colMap.energy]) : null,
+          sleep: colMap.sleep >= 0 ? parseNum(cells[colMap.sleep]) : null,
+          steps: colMap.steps >= 0 ? parseNum(cells[colMap.steps]) : null,
+          cycling: cycVal,
+          vo2: colMap.vo2 >= 0 ? parseNum(cells[colMap.vo2]) : null,
+          feeling: colMap.feeling >= 0 ? parseNum(cells[colMap.feeling]) : null,
+          notes: noteParts.join(' · ').trim()
+        });
+      }
+      return records;
     }
 
-    function summarizeParsedRecords(records) {
-      let sleepCnt = 0, energyCnt = 0, stepsCnt = 0, rideCnt = 0, feelCnt = 0;
-      for (const r of records) {
-        if (typeof r.sleep === 'number') sleepCnt++;
-        if (typeof r.energy === 'number') energyCnt++;
-        if (typeof r.steps === 'number') stepsCnt++;
-        if (typeof r.cycling === 'number' && r.cycling > 0) rideCnt++;
-        if (typeof r.feeling === 'number') feelCnt++;
-      }
-      return { sleepCnt, energyCnt, stepsCnt, rideCnt, feelCnt };
-    }
-
-    function mergeRecordsIntoStore(records) {
+    function mergeImportedRecords(records) {
       let mergedCount = 0;
-      for (const r of records) {
-        if (!r.date) continue;
-        const prev = entriesMap[r.date] || { date: r.date, sleep: null, energy: null, steps: null, cycling: null, feeling: null, notes: '' };
-        entriesMap[r.date] = {
-          date: r.date,
-          sleep: r.sleep !== null && r.sleep !== undefined ? r.sleep : prev.sleep,
-          energy: r.energy !== null && r.energy !== undefined ? r.energy : prev.energy,
-          steps: r.steps !== null && r.steps !== undefined ? r.steps : prev.steps,
-          cycling: r.cycling !== null && r.cycling !== undefined ? r.cycling : prev.cycling,
-          feeling: r.feeling !== null && r.feeling !== undefined ? r.feeling : prev.feeling,
-          notes: r.notes ? r.notes : prev.notes
-        };
+      for (const rec of records) {
+        if (!rec.date) continue;
+        const existing = entriesMap[rec.date] || { date: rec.date };
+        if (rec.sleep !== null && !isNaN(rec.sleep)) existing.sleep = Math.round(rec.sleep);
+        if (rec.energy !== null && !isNaN(rec.energy)) existing.energy = Math.round(rec.energy);
+        if (rec.steps !== null && !isNaN(rec.steps)) existing.steps = Math.round(rec.steps);
+        if (rec.cycling !== null && !isNaN(rec.cycling)) existing.cycling = Math.round(rec.cycling * 100) / 100;
+        if (rec.vo2 !== null && !isNaN(rec.vo2)) existing.vo2 = Math.round(rec.vo2 * 10) / 10;
+        if (rec.feeling !== null && !isNaN(rec.feeling)) existing.feeling = Math.round(rec.feeling * 10) / 10;
+        if (rec.notes) existing.notes = rec.notes;
+        entriesMap[rec.date] = existing;
         mergedCount++;
       }
       saveStorage();
@@ -1200,14 +1209,8 @@
     }
 
     // =========================================================================
-    // 4. UI RENDERING & AUTO-SAVE LOGIC
+    // 4. UI UPDATES (CHECK-IN, BASELINES, CHARTS & INSPECTOR)
     // =========================================================================
-    const FEELING_WORDS = {
-      1: '1 · Exhausted', 2: '2 · Very Low', 3: '3 · Sluggish', 4: '4 · Below Par',
-      5: '5 · Steady', 6: '6 · Decent', 7: '7 · Good', 8: '8 · Strong',
-      9: '9 · Energized', 10: '10 · Peak Flow'
-    };
-
     function showToast(msg) {
       const el = document.getElementById('toast-banner');
       el.textContent = msg;
@@ -1216,174 +1219,117 @@
       el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
-    function renderFeelingButtons() {
-      const container = document.getElementById('feeling-buttons');
-      container.innerHTML = '';
-      for (let i = 1; i <= 10; i++) {
-        const isSel = selectedFeeling === i;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = i;
-        btn.className = isSel
-          ? 'py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-violet-600 text-white shadow-md shadow-violet-500/30 scale-105 transition'
-          : 'py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-violet-500/15 transition';
-        btn.addEventListener('click', () => {
-          selectedFeeling = selectedFeeling === i ? null : i;
-          renderFeelingButtons();
-          updateFeelingLabel();
-          autoSaveCurrentDay();
-        });
-        container.appendChild(btn);
-      }
+    function getScoreTier(val) {
+      if (val === null || val === undefined || val === '') return ['—', 'bg-slate-100 dark:bg-slate-800 text-slate-500'];
+      const n = Number(val);
+      if (n >= 85) return ['Optimal', 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'];
+      if (n >= 70) return ['Good', 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300'];
+      if (n >= 55) return ['Fair', 'bg-amber-500/15 text-amber-600 dark:text-amber-300'];
+      return ['Low', 'bg-rose-500/15 text-rose-600 dark:text-rose-300'];
     }
 
-    function updateFeelingLabel() {
+    function getVo2Tier(val) {
+      if (val === null || val === undefined || val === '') return ['—', 'bg-rose-500/15 text-rose-600 dark:text-rose-300'];
+      const n = Number(val);
+      if (n >= 52) return ['Superior', 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'];
+      if (n >= 45) return ['Excellent', 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300'];
+      if (n >= 38) return ['Good', 'bg-cyan-500/15 text-cyan-600 dark:text-cyan-300'];
+      return ['Fair', 'bg-amber-500/15 text-amber-600 dark:text-amber-300'];
+    }
+
+    function getFeelingDescriptor(val) {
+      if (!val && val !== 0) return '—';
+      const n = Number(val);
+      if (n >= 9) return 'Peak';
+      if (n >= 7.5) return 'Strong';
+      if (n >= 6) return 'Steady';
+      if (n >= 4) return 'Flat';
+      return 'Drained';
+    }
+
+    function updateFeelingUI(val) {
       const lbl = document.getElementById('feeling-label');
-      lbl.textContent = selectedFeeling ? FEELING_WORDS[selectedFeeling] : 'Not rated yet';
-    }
-
-    function autoSaveCurrentDay(dateStr) {
-      const dt = dateStr || document.getElementById('checkin-date').value;
-      if (!dt) return;
-      const sleepVal = parseNum(document.getElementById('input-sleep').value);
-      const energyVal = parseNum(document.getElementById('input-energy').value);
-      const stepsVal = parseNum(document.getElementById('input-steps').value);
-      const cyclingVal = parseNum(document.getElementById('input-cycling').value);
-      const notesVal = document.getElementById('input-notes').value.trim();
-      const existing = entriesMap[dt];
-
-      const hasAnyValue = sleepVal !== null || energyVal !== null || stepsVal !== null || cyclingVal !== null || selectedFeeling !== null || notesVal !== '';
-      if (!hasAnyValue && !existing) return;
-
-      entriesMap[dt] = {
-        date: dt,
-        sleep: sleepVal,
-        energy: energyVal,
-        steps: stepsVal,
-        cycling: cyclingVal,
-        feeling: selectedFeeling,
-        notes: notesVal
-      };
-      saveStorage();
-      updateTopRibbon();
-      const badge = document.getElementById('day-status-badge');
-      if (badge) {
-        badge.textContent = 'Auto-Saved';
-        badge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300';
-      }
-    }
-
-    function updatePriorDayContext(dateStr) {
-      const prevDate = shiftDateISO(dateStr, -1);
-      const prevEntry = entriesMap[prevDate];
-      document.getElementById('prior-day-date').textContent = `(${prevDate})`;
-      const summaryEl = document.getElementById('prior-day-summary');
-      const loadBadge = document.getElementById('prior-load-badge');
-
-      if (!prevEntry) {
-        summaryEl.textContent = `No activity logged for ${prevDate}`;
-        loadBadge.textContent = '—';
-        return;
-      }
-
-      const load = computeActivityLoad(prevEntry);
-      const stepsTxt = typeof prevEntry.steps === 'number' ? `${prevEntry.steps.toLocaleString()} steps` : '0 steps';
-      const cycTxt = typeof prevEntry.cycling === 'number' && prevEntry.cycling > 0 ? `${prevEntry.cycling} km` : '0 km';
-      summaryEl.textContent = `${stepsTxt} · ${cycTxt}`;
-      loadBadge.textContent = load !== null ? `${load}/100` : '—';
-    }
-
-    function loadDayIntoForm(dateStr) {
-      const entry = entriesMap[dateStr];
-      const badge = document.getElementById('day-status-badge');
-      const delBtn = document.getElementById('delete-day-btn');
-      const sleepIn = document.getElementById('input-sleep');
-      const energyIn = document.getElementById('input-energy');
-      const stepsIn = document.getElementById('input-steps');
-      const cycIn = document.getElementById('input-cycling');
-      const notesIn = document.getElementById('input-notes');
-
-      if (entry) {
-        badge.textContent = 'Saved Entry';
-        badge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300';
-        delBtn.classList.remove('hidden');
-        sleepIn.value = entry.sleep !== null && entry.sleep !== undefined ? entry.sleep : '';
-        energyIn.value = entry.energy !== null && entry.energy !== undefined ? entry.energy : '';
-        stepsIn.value = entry.steps !== null && entry.steps !== undefined ? entry.steps : '';
-        cycIn.value = entry.cycling !== null && entry.cycling !== undefined ? entry.cycling : '';
-        notesIn.value = entry.notes || '';
-        selectedFeeling = entry.feeling !== null && entry.feeling !== undefined ? entry.feeling : null;
+      if (val !== null && val !== undefined && val !== '') {
+        lbl.textContent = getFeelingDescriptor(val);
       } else {
-        badge.textContent = 'New Entry';
-        badge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300';
-        delBtn.classList.add('hidden');
-        sleepIn.value = '';
-        energyIn.value = '';
-        stepsIn.value = '';
-        cycIn.value = '';
-        notesIn.value = '';
-        selectedFeeling = null;
+        lbl.textContent = '—';
       }
-
-      renderFeelingButtons();
-      updateFeelingLabel();
-      updatePriorDayContext(dateStr);
-      updateLiveDeltasAndBaselines(dateStr);
     }
 
     function updateLiveDeltasAndBaselines(dateStr) {
       const base = computeRollingBaseline(dateStr, 30);
+      const peakVo2 = getAllTimePeakVo2();
+
       document.getElementById('base-sleep').textContent = base.avgSleep !== null ? base.avgSleep : '—';
       document.getElementById('base-energy').textContent = base.avgEnergy !== null ? base.avgEnergy : '—';
       document.getElementById('base-steps').textContent = base.avgSteps !== null ? base.avgSteps.toLocaleString() : '—';
       document.getElementById('base-cycling').textContent = base.avgRideKm !== null ? `${base.avgRideKm} km` : '—';
+      document.getElementById('base-feeling').textContent = base.avgFeeling !== null ? `${base.avgFeeling}/10` : '—';
+      document.getElementById('base-vo2').textContent = peakVo2 !== null ? `${peakVo2}` : '—';
 
       const sVal = parseNum(document.getElementById('input-sleep').value);
       const eVal = parseNum(document.getElementById('input-energy').value);
       const stVal = parseNum(document.getElementById('input-steps').value);
       const cVal = parseNum(document.getElementById('input-cycling').value);
+      const fVal = parseNum(document.getElementById('input-feeling').value);
+      const vVal = parseNum(document.getElementById('input-vo2').value);
 
-      const tier = document.getElementById('sleep-tier-badge');
-      if (sVal === null) tier.textContent = '—';
-      else if (sVal >= 85) tier.textContent = 'Optimal';
-      else if (sVal >= 70) tier.textContent = 'Good';
-      else if (sVal >= 55) tier.textContent = 'Fair';
-      else tier.textContent = 'Low';
+      const [sTxt, sCls] = getScoreTier(sVal);
+      const sBadge = document.getElementById('sleep-tier-badge');
+      sBadge.textContent = sTxt;
+      sBadge.className = `text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${sCls}`;
 
-      const eTier = document.getElementById('energy-tier-badge');
-      if (eVal === null) eTier.textContent = '—';
-      else if (eVal >= 85) eTier.textContent = 'Peak';
-      else if (eVal >= 70) eTier.textContent = 'High';
-      else if (eVal >= 55) eTier.textContent = 'Moderate';
-      else eTier.textContent = 'Low';
+      const [eTxt, eCls] = getScoreTier(eVal);
+      const eBadge = document.getElementById('energy-tier-badge');
+      eBadge.textContent = eTxt;
+      eBadge.className = `text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${eCls}`;
+
+      const [vTxt, vCls] = getVo2Tier(vVal);
+      const vBadge = document.getElementById('vo2-tier-badge');
+      vBadge.textContent = vTxt;
+      vBadge.className = `text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full shrink-0 ${vCls}`;
 
       const dSleep = document.getElementById('delta-sleep');
       if (sVal !== null && base.avgSleep !== null) {
         const diff = Math.round((sVal - base.avgSleep) * 10) / 10;
-        dSleep.textContent = `${diff >= 0 ? '+' : ''}${diff}`;
-        dSleep.className = diff >= 0 ? 'font-semibold text-emerald-500' : 'font-semibold text-amber-500';
+        dSleep.textContent = `${diff >= 0 ? '+' : ''}${diff} vs 30d`;
+        dSleep.className = diff >= 0 ? 'font-semibold text-emerald-500' : 'font-semibold text-rose-500';
       } else dSleep.textContent = '';
 
       const dEnergy = document.getElementById('delta-energy');
       if (eVal !== null && base.avgEnergy !== null) {
         const diff = Math.round((eVal - base.avgEnergy) * 10) / 10;
-        dEnergy.textContent = `${diff >= 0 ? '+' : ''}${diff}`;
-        dEnergy.className = diff >= 0 ? 'font-semibold text-emerald-500' : 'font-semibold text-amber-500';
+        dEnergy.textContent = `${diff >= 0 ? '+' : ''}${diff} vs 30d`;
+        dEnergy.className = diff >= 0 ? 'font-semibold text-emerald-500' : 'font-semibold text-rose-500';
       } else dEnergy.textContent = '';
 
       const dSteps = document.getElementById('delta-steps');
       if (stVal !== null && base.avgSteps !== null) {
         const diff = Math.round(stVal - base.avgSteps);
         dSteps.textContent = `${diff >= 0 ? '+' : ''}${diff.toLocaleString()}`;
-        dSteps.className = diff >= 0 ? 'font-semibold text-emerald-500' : 'font-semibold text-slate-400';
+        dSteps.className = diff >= 0 ? 'font-semibold text-cyan-500' : 'font-semibold text-slate-400';
       } else dSteps.textContent = '';
 
       const dCyc = document.getElementById('delta-cycling');
       if (cVal !== null && cVal > 0 && base.avgRideKm !== null) {
         const diff = Math.round((cVal - base.avgRideKm) * 10) / 10;
         dCyc.textContent = `${diff >= 0 ? '+' : ''}${diff} km`;
-        dCyc.className = diff >= 0 ? 'font-semibold text-emerald-500' : 'font-semibold text-slate-400';
+        dCyc.className = diff >= 0 ? 'font-semibold text-amber-500' : 'font-semibold text-slate-400';
       } else dCyc.textContent = '';
+
+      const dFeel = document.getElementById('delta-feeling');
+      if (fVal !== null && base.avgFeeling !== null) {
+        const diff = Math.round((fVal - base.avgFeeling) * 10) / 10;
+        dFeel.textContent = `${diff >= 0 ? '+' : ''}${diff} vs 30d`;
+        dFeel.className = diff >= 0 ? 'font-semibold text-violet-500' : 'font-semibold text-slate-400';
+      } else dFeel.textContent = '';
+
+      const dVo2 = document.getElementById('delta-vo2');
+      if (vVal !== null && peakVo2 !== null) {
+        const diff = Math.round((vVal - peakVo2) * 10) / 10;
+        dVo2.textContent = diff === 0 ? 'Peak!' : `${diff >= 0 ? '+' : ''}${diff}`;
+        dVo2.className = diff >= 0 ? 'font-semibold text-emerald-500' : 'font-semibold text-slate-400';
+      } else dVo2.textContent = '';
     }
 
     function updateTopRibbon() {
@@ -1396,171 +1342,279 @@
       document.getElementById('stat-avg-sleep').textContent = base.avgSleep !== null ? base.avgSleep : '—';
       document.getElementById('stat-avg-energy').textContent = base.avgEnergy !== null ? base.avgEnergy : '—';
       document.getElementById('stat-avg-steps').textContent = base.avgSteps !== null ? base.avgSteps.toLocaleString() : '—';
-      document.getElementById('stat-sum-cycling').textContent = sorted.length ? base.sumCycling.toFixed(1) : '—';
+      document.getElementById('stat-sum-cycling').textContent = base.sumCycling !== null ? base.sumCycling.toLocaleString() : '—';
       document.getElementById('stat-avg-feeling').textContent = base.avgFeeling !== null ? base.avgFeeling : '—';
 
-      const minDate = shiftDateISO(refDate, -30);
-      const slice = sorted.filter(e => e.date >= minDate && e.date <= refDate);
-      const target = slice.length ? slice : sorted.slice(-30);
-
-      const lagPairs = [];
-      for (const e of target) {
-        if (typeof e.sleep !== 'number') continue;
-        const prev = entriesMap[shiftDateISO(e.date, -1)];
-        const load = computeActivityLoad(prev);
-        if (load !== null) lagPairs.push([load, e.sleep]);
+      const pairs = [];
+      for (let i = 1; i < sorted.length; i++) {
+        const prev = sorted[i - 1];
+        const curr = sorted[i];
+        if (shiftDateISO(prev.date, 1) === curr.date && typeof curr.sleep === 'number') {
+          const load = computeActivityLoad(prev);
+          if (load !== null) pairs.push([load, curr.sleep]);
+        }
       }
-      const rVal = pearsonR(lagPairs);
-      document.getElementById('stat-corr-r').textContent = rVal !== null ? (rVal >= 0 ? `+${rVal.toFixed(2)}` : rVal.toFixed(2)) : '—';
+      const rVal = pearsonR(pairs);
+      document.getElementById('stat-corr-r').textContent = rVal !== null ? (rVal >= 0 ? `+${rVal}` : `${rVal}`) : '—';
+    }
+
+    function loadDayIntoForm(dateStr) {
+      document.getElementById('checkin-date').value = dateStr;
+      const entry = entriesMap[dateStr];
+      const statusBadge = document.getElementById('day-status-badge');
+      const deleteBtn = document.getElementById('delete-day-btn');
+
+      if (entry) {
+        statusBadge.textContent = 'Saved Entry';
+        statusBadge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300';
+        deleteBtn.classList.remove('hidden');
+      } else {
+        statusBadge.textContent = 'New Entry';
+        statusBadge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300';
+        deleteBtn.classList.add('hidden');
+      }
+
+      document.getElementById('input-sleep').value = entry && entry.sleep !== undefined && entry.sleep !== null ? entry.sleep : '';
+      document.getElementById('input-energy').value = entry && entry.energy !== undefined && entry.energy !== null ? entry.energy : '';
+      document.getElementById('input-steps').value = entry && entry.steps !== undefined && entry.steps !== null ? entry.steps : '';
+      document.getElementById('input-cycling').value = entry && entry.cycling !== undefined && entry.cycling !== null ? entry.cycling : '';
+      document.getElementById('input-feeling').value = entry && entry.feeling !== undefined && entry.feeling !== null ? entry.feeling : '';
+      document.getElementById('input-vo2').value = entry && entry.vo2 !== undefined && entry.vo2 !== null ? entry.vo2 : '';
+      document.getElementById('input-notes').value = entry && entry.notes ? entry.notes : '';
+
+      updateFeelingUI(entry ? entry.feeling : null);
+
+      const yestStr = shiftDateISO(dateStr, -1);
+      const yestEntry = entriesMap[yestStr];
+      document.getElementById('prior-day-date').textContent = `(${yestStr})`;
+      if (yestEntry) {
+        const st = typeof yestEntry.steps === 'number' ? `${yestEntry.steps.toLocaleString()} steps` : '— steps';
+        const cyc = typeof yestEntry.cycling === 'number' && yestEntry.cycling > 0 ? ` · ${yestEntry.cycling} km ride` : ' · 0 km ride';
+        document.getElementById('prior-day-summary').textContent = `${st}${cyc}`;
+        const ld = computeActivityLoad(yestEntry);
+        document.getElementById('prior-load-badge').textContent = ld !== null ? `${ld} / 100` : '—';
+      } else {
+        document.getElementById('prior-day-summary').textContent = 'No activity logged for yesterday yet.';
+        document.getElementById('prior-load-badge').textContent = '—';
+      }
+
+      updateLiveDeltasAndBaselines(dateStr);
+      updateTopRibbon();
+    }
+
+    function autoSaveCurrentForm() {
+      const dateStr = document.getElementById('checkin-date').value;
+      if (!dateStr) return;
+
+      const sleep = parseNum(document.getElementById('input-sleep').value);
+      const energy = parseNum(document.getElementById('input-energy').value);
+      const steps = parseNum(document.getElementById('input-steps').value);
+      const cycling = parseNum(document.getElementById('input-cycling').value);
+      const feeling = parseNum(document.getElementById('input-feeling').value);
+      const vo2 = parseNum(document.getElementById('input-vo2').value);
+      const notes = document.getElementById('input-notes').value.trim();
+
+      if (sleep === null && energy === null && steps === null && cycling === null && feeling === null && vo2 === null && !notes) {
+        return;
+      }
+
+      const existing = entriesMap[dateStr] || { date: dateStr };
+      existing.sleep = sleep !== null ? Math.round(sleep) : null;
+      existing.energy = energy !== null ? Math.round(energy) : null;
+      existing.steps = steps !== null ? Math.round(steps) : null;
+      existing.cycling = cycling !== null ? Math.round(cycling * 100) / 100 : null;
+      existing.feeling = feeling !== null ? Math.round(feeling * 10) / 10 : null;
+      existing.vo2 = vo2 !== null ? Math.round(vo2 * 10) / 10 : null;
+      existing.notes = notes;
+      entriesMap[dateStr] = existing;
+      saveStorage();
+
+      const statusBadge = document.getElementById('day-status-badge');
+      statusBadge.textContent = 'Saved Entry';
+      statusBadge.className = 'px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-300';
+      document.getElementById('delete-day-btn').classList.remove('hidden');
+
+      updateLiveDeltasAndBaselines(dateStr);
+      updateTopRibbon();
     }
 
     // =========================================================================
     // 5. ANALYTICS & CHARTS
     // =========================================================================
-    function getFilteredRangeEntries() {
+    function getFilteredAnalyticsSlice() {
       const sorted = getSortedEntries();
       if (!sorted.length) return [];
       if (activeRange === 'all') return sorted;
       const days = Number(activeRange);
       const latestDate = sorted[sorted.length - 1].date;
-      const minDate = shiftDateISO(latestDate, -(days - 1));
-      return sorted.filter(e => e.date >= minDate);
+      const cutoff = shiftDateISO(latestDate, -(days - 1));
+      return sorted.filter(e => e.date >= cutoff);
     }
 
-    function bucketSeriesForChart(list, mode) {
-      if (mode === 'raw' || list.length <= 14) {
-        return {
-          labels: list.map(e => e.date.slice(5)),
-          sleep: list.map(e => e.sleep),
-          energy: list.map(e => e.energy),
-          steps: list.map(e => e.steps),
-          cycling: list.map(e => e.cycling),
-          bucketLabel: 'Daily points'
-        };
+    function bucketizeEntries(list, targetBuckets = 24) {
+      if (list.length <= targetBuckets) {
+        return list.map(e => ({
+          label: e.date.slice(5),
+          sleep: typeof e.sleep === 'number' ? e.sleep : null,
+          energy: typeof e.energy === 'number' ? e.energy : null,
+          steps: typeof e.steps === 'number' ? e.steps : null,
+          cycling: typeof e.cycling === 'number' ? e.cycling : 0,
+          vo2: typeof e.vo2 === 'number' && e.vo2 > 0 ? e.vo2 : null
+        }));
       }
 
-      let bucketSize = 3;
-      if (list.length > 400) bucketSize = 30;
-      else if (list.length > 120) bucketSize = 14;
-      else if (list.length > 45) bucketSize = 7;
-
-      const labels = [], sleep = [], energy = [], steps = [], cycling = [];
+      const bucketSize = Math.ceil(list.length / targetBuckets);
+      const out = [];
       for (let i = 0; i < list.length; i += bucketSize) {
         const chunk = list.slice(i, i + bucketSize);
         const avg = computeAverages(chunk);
         const startLbl = chunk[0].date.slice(5);
         const endLbl = chunk[chunk.length - 1].date.slice(5);
-        labels.push(chunk.length > 1 ? `${startLbl}–${endLbl}` : startLbl);
-        sleep.push(avg.avgSleep);
-        energy.push(avg.avgEnergy);
-        steps.push(avg.avgSteps);
-        cycling.push(avg.sumCycling > 0 ? avg.sumCycling : null);
+        out.push({
+          label: startLbl === endLbl ? startLbl : `${startLbl}–${endLbl}`,
+          sleep: avg.avgSleep,
+          energy: avg.avgEnergy,
+          steps: avg.avgSteps,
+          cycling: avg.sumCycling,
+          vo2: avg.avgVo2
+        });
       }
-
-      return {
-        labels,
-        sleep,
-        energy,
-        steps,
-        cycling,
-        bucketLabel: `${bucketSize}-day averages`
-      };
+      return out;
     }
 
     function renderAnalytics() {
-      const list = getFilteredRangeEntries();
-      const rangeNames = { '1': 'Last 24 hours', '7': 'Last 7 days', '30': 'Last 30 days', '90': 'Last 90 days', '365': 'Last 365 days', 'all': `All ${list.length} loaded days` };
-      const prefixNames = { '1': '1d', '7': '7d', '30': '30d', '90': '90d', '365': '1y', 'all': 'All' };
-      const series = bucketSeriesForChart(list, chartZoomMode);
+      const slice = getFilteredAnalyticsSlice();
+      const rangeLabels = {
+        '1': ['1d', 'Latest day'],
+        '7': ['7d', 'Last 7 days'],
+        '30': ['30d', 'Last 30 days'],
+        '90': ['90d', 'Last 90 days'],
+        '365': ['1y', 'Last 365 days'],
+        'all': ['All', `All ${slice.length} days`]
+      };
+      const [prefix, fullLbl] = rangeLabels[activeRange] || ['30d', 'Last 30 days'];
+      document.getElementById('analytics-range-label').textContent = fullLbl;
+      document.querySelectorAll('.tf-prefix').forEach(el => { el.textContent = prefix; });
 
-      document.getElementById('analytics-range-label').textContent = `${rangeNames[activeRange] || ''} · ${series.bucketLabel}`;
-      document.querySelectorAll('.tf-prefix').forEach(el => {
-        el.textContent = prefixNames[activeRange] || '30d';
-      });
+      const stats = computeAverages(slice);
+      const allTimePeakVo2 = getAllTimePeakVo2();
 
-      const tfAvg = computeAverages(list);
-      document.getElementById('tf-avg-sleep').textContent = tfAvg.avgSleep !== null ? tfAvg.avgSleep : '—';
-      document.getElementById('tf-avg-energy').textContent = tfAvg.avgEnergy !== null ? tfAvg.avgEnergy : '—';
-      document.getElementById('tf-avg-steps').textContent = tfAvg.avgSteps !== null ? tfAvg.avgSteps.toLocaleString() : '—';
-      document.getElementById('tf-sum-steps').textContent = tfAvg.sumSteps !== null ? tfAvg.sumSteps.toLocaleString() : '—';
-      document.getElementById('tf-sum-cycling').textContent = list.length ? tfAvg.sumCycling.toFixed(1) : '—';
-      document.getElementById('tf-avg-cycling').textContent = tfAvg.avgRideKm !== null ? `${tfAvg.avgRideKm} km/ride` : '0 km';
-      document.getElementById('tf-ride-count').textContent = tfAvg.rideDays ? `(${tfAvg.rideDays}d)` : '';
-      document.getElementById('tf-avg-feeling').textContent = tfAvg.avgFeeling !== null ? tfAvg.avgFeeling : '—';
+      document.getElementById('tf-avg-sleep').textContent = stats.avgSleep !== null ? stats.avgSleep : '—';
+      document.getElementById('tf-avg-energy').textContent = stats.avgEnergy !== null ? stats.avgEnergy : '—';
+      document.getElementById('tf-avg-steps').textContent = stats.avgSteps !== null ? stats.avgSteps.toLocaleString() : '—';
+      document.getElementById('tf-sum-steps').textContent = stats.sumSteps !== null ? stats.sumSteps.toLocaleString() : '—';
+      document.getElementById('tf-sum-cycling').textContent = stats.sumCycling !== null ? stats.sumCycling.toLocaleString() : '—';
+      document.getElementById('tf-avg-cycling').textContent = stats.avgRideKm !== null ? `${stats.avgRideKm} km` : '0 km';
+      document.getElementById('tf-ride-count').textContent = stats.rideDays ? `(${stats.rideDays}d)` : '';
+      document.getElementById('tf-avg-feeling').textContent = stats.avgFeeling !== null ? stats.avgFeeling : '—';
 
-      const activeNextSleep = [], restNextSleep = [];
-      const rideNextSleep = [], noRideNextSleep = [];
-      const highSleepFeel = [], lowSleepFeel = [];
-      const scatterPts = [];
+      // VO2 Max Slim Bar
+      const tfAvgVo2El = document.getElementById('tf-avg-vo2');
+      const tfMaxVo2El = document.getElementById('tf-max-vo2');
+      const vo2ProgEl = document.getElementById('vo2-target-progress');
+      tfAvgVo2El.textContent = stats.avgVo2 !== null ? stats.avgVo2 : '—';
+      tfMaxVo2El.textContent = allTimePeakVo2 !== null ? `${allTimePeakVo2} mL/kg` : '—';
+      if (stats.avgVo2 !== null && allTimePeakVo2 !== null && allTimePeakVo2 > 0) {
+        const pct = Math.min(100, Math.max(10, Math.round((stats.avgVo2 / allTimePeakVo2) * 100)));
+        vo2ProgEl.style.width = `${pct}%`;
+      } else {
+        vo2ProgEl.style.width = '0%';
+      }
 
-      for (const e of list) {
+      // Lagged comparisons across slice
+      const lagPairs = [];
+      const activeSleepArr = [], restSleepArr = [];
+      const rideSleepArr = [], noRideSleepArr = [];
+      const highSleepFeelArr = [], lowSleepFeelArr = [];
+
+      for (const e of slice) {
         if (typeof e.sleep === 'number' && typeof e.feeling === 'number') {
-          if (e.sleep >= 80) highSleepFeel.push(e.feeling);
-          else if (e.sleep < 70) lowSleepFeel.push(e.feeling);
+          if (e.sleep >= 80) highSleepFeelArr.push(e.feeling);
+          else if (e.sleep < 70) lowSleepFeelArr.push(e.feeling);
         }
+      }
 
-        const prev = entriesMap[shiftDateISO(e.date, -1)];
-        if (prev && typeof e.sleep === 'number') {
+      for (let i = 1; i < slice.length; i++) {
+        const prev = slice[i - 1];
+        const curr = slice[i];
+        if (shiftDateISO(prev.date, 1) === curr.date && typeof curr.sleep === 'number') {
           const load = computeActivityLoad(prev);
-          if (load !== null) {
-            scatterPts.push({
-              x: load,
-              y: e.sleep,
-              date: e.date,
-              prevSteps: typeof prev.steps === 'number' ? prev.steps : 0,
-              prevKm: typeof prev.cycling === 'number' ? prev.cycling : 0
-            });
-          }
+          if (load !== null) lagPairs.push({ x: load, y: curr.sleep, prev });
 
-          const wasActive = (typeof prev.steps === 'number' && prev.steps >= 8000) || (typeof prev.cycling === 'number' && prev.cycling > 0);
-          if (wasActive) activeNextSleep.push(e.sleep);
-          else restNextSleep.push(e.sleep);
+          const isActive = (typeof prev.steps === 'number' && prev.steps >= 8000) || (typeof prev.cycling === 'number' && prev.cycling > 0);
+          if (isActive) activeSleepArr.push(curr.sleep);
+          else restSleepArr.push(curr.sleep);
 
-          if (typeof prev.cycling === 'number' && prev.cycling > 0) rideNextSleep.push(e.sleep);
-          else noRideNextSleep.push(e.sleep);
+          if (typeof prev.cycling === 'number' && prev.cycling > 0) rideSleepArr.push(curr.sleep);
+          else noRideSleepArr.push(curr.sleep);
         }
       }
 
       const avgArr = (arr) => arr.length ? (Math.round((arr.reduce((a, b) => a + b, 0) / arr.length) * 10) / 10).toFixed(1) : '—';
 
-      document.getElementById('cmp-active-sleep').textContent = avgArr(activeNextSleep);
-      document.getElementById('cmp-rest-sleep').textContent = avgArr(restNextSleep);
-      document.getElementById('cmp-ride-sleep').textContent = avgArr(rideNextSleep);
-      document.getElementById('cmp-noride-sleep').textContent = avgArr(noRideNextSleep);
-      document.getElementById('cmp-highsleep-feel').textContent = avgArr(highSleepFeel);
-      document.getElementById('cmp-lowsleep-feel').textContent = avgArr(lowSleepFeel);
+      const rVal = pearsonR(lagPairs.map(p => [p.x, p.y]));
+      document.getElementById('tf-corr-r').textContent = rVal !== null ? (rVal >= 0 ? `+${rVal}` : `${rVal}`) : '—';
 
-      const rRange = pearsonR(scatterPts.map(p => [p.x, p.y]));
-      document.getElementById('tf-corr-r').textContent = rRange !== null ? (rRange >= 0 ? `+${rRange.toFixed(2)}` : rRange.toFixed(2)) : '—';
+      document.getElementById('cmp-active-sleep').textContent = avgArr(activeSleepArr);
+      document.getElementById('cmp-rest-sleep').textContent = avgArr(restSleepArr);
+      document.getElementById('cmp-ride-sleep').textContent = avgArr(rideSleepArr);
+      document.getElementById('cmp-noride-sleep').textContent = avgArr(noRideSleepArr);
+      document.getElementById('cmp-highsleep-feel').textContent = avgArr(highSleepFeelArr);
+      document.getElementById('cmp-lowsleep-feel').textContent = avgArr(lowSleepFeelArr);
 
-      const badge = document.getElementById('insight-badge');
-      if (rRange === null) badge.textContent = 'Need ≥3 paired days';
-      else if (rRange >= 0.2) badge.textContent = `Positive Lift (r = +${rRange.toFixed(2)})`;
-      else if (rRange <= -0.2) badge.textContent = `Recovery Watch (r = ${rRange.toFixed(2)})`;
-      else badge.textContent = `Steady Sleep (r = ${rRange.toFixed(2)})`;
+      const series = (chartZoomMode === 'smoothed' && slice.length > 24)
+        ? bucketizeEntries(slice, 24)
+        : slice.map(e => ({
+            label: e.date.slice(5),
+            sleep: typeof e.sleep === 'number' ? e.sleep : null,
+            energy: typeof e.energy === 'number' ? e.energy : null,
+            steps: typeof e.steps === 'number' ? e.steps : null,
+            cycling: typeof e.cycling === 'number' ? e.cycling : 0,
+            vo2: typeof e.vo2 === 'number' && e.vo2 > 0 ? e.vo2 : null
+          }));
 
       const isDark = document.documentElement.classList.contains('dark');
       const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(15, 23, 42, 0.08)';
       const tickColor = isDark ? '#94a3b8' : '#64748b';
 
-      if (charts.sleep) charts.sleep.destroy();
-      charts.sleep = new Chart(document.getElementById('chart-sleep-feeling'), {
+      if (charts.sleepEnergy) charts.sleepEnergy.destroy();
+      charts.sleepEnergy = new Chart(document.getElementById('chart-sleep-feeling'), {
         type: 'line',
         data: {
-          labels: series.labels,
+          labels: series.map(d => d.label),
           datasets: [
-            { label: 'Sleep Score', data: series.sleep, borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.12)', tension: 0.3, spanGaps: true, fill: true },
-            { label: 'Energy Score', data: series.energy, borderColor: '#14b8a6', backgroundColor: 'rgba(20,184,166,0.1)', tension: 0.3, spanGaps: true }
+            {
+              label: 'Sleep Score',
+              data: series.map(d => d.sleep),
+              borderColor: '#6366f1',
+              backgroundColor: 'rgba(99, 102, 241, 0.14)',
+              borderWidth: 2.5,
+              tension: 0.3,
+              fill: true,
+              spanGaps: true,
+              pointRadius: series.length > 45 ? 1.5 : 3
+            },
+            {
+              label: 'Energy Score',
+              data: series.map(d => d.energy),
+              borderColor: '#14b8a6',
+              backgroundColor: 'rgba(20, 184, 166, 0.08)',
+              borderWidth: 2,
+              tension: 0.3,
+              spanGaps: true,
+              pointRadius: series.length > 45 ? 1.5 : 3
+            }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: tickColor, boxWidth: 10, font: { size: 11 } } } },
           scales: {
-            x: { grid: { color: gridColor }, ticks: { color: tickColor, maxTicksLimit: 10 } },
-            y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: tickColor } }
-          },
-          plugins: { legend: { labels: { color: tickColor } } }
+            x: { grid: { display: false }, ticks: { color: tickColor, maxTicksLimit: 8, font: { size: 10 } } },
+            y: { min: 0, max: 100, grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 10 } } }
+          }
         }
       });
 
@@ -1568,367 +1622,374 @@
       charts.activity = new Chart(document.getElementById('chart-activity'), {
         type: 'bar',
         data: {
-          labels: series.labels,
+          labels: series.map(d => d.label),
           datasets: [
-            { label: 'Steps', data: series.steps, backgroundColor: 'rgba(6, 182, 212, 0.55)', yAxisID: 'y' },
-            { label: 'Km Cycled', data: series.cycling, type: 'line', borderColor: '#f59e0b', backgroundColor: '#f59e0b', tension: 0.25, yAxisID: 'y1', spanGaps: true }
+            {
+              type: 'line',
+              label: 'VO2 Max',
+              data: series.map(d => d.vo2),
+              borderColor: '#f43f5e',
+              backgroundColor: '#f43f5e',
+              borderWidth: 2.5,
+              tension: 0.25,
+              spanGaps: true,
+              pointRadius: series.length > 45 ? 2 : 3.5,
+              yAxisID: 'yVo2',
+              order: 0
+            },
+            {
+              type: 'line',
+              label: 'Km Cycled',
+              data: series.map(d => d.cycling),
+              borderColor: '#f59e0b',
+              backgroundColor: '#f59e0b',
+              borderWidth: 2.2,
+              tension: 0.25,
+              pointRadius: series.length > 45 ? 1.5 : 3,
+              yAxisID: 'yKm',
+              order: 1
+            },
+            {
+              type: 'bar',
+              label: 'Steps',
+              data: series.map(d => d.steps),
+              backgroundColor: 'rgba(6, 182, 212, 0.55)',
+              borderRadius: 4,
+              yAxisID: 'ySteps',
+              order: 2
+            }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: tickColor, boxWidth: 10, font: { size: 11 } } } },
           scales: {
-            x: { grid: { color: gridColor }, ticks: { color: tickColor, maxTicksLimit: 10 } },
-            y: { position: 'left', grid: { color: gridColor }, ticks: { color: tickColor } },
-            y1: { position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#f59e0b' } }
-          },
-          plugins: { legend: { labels: { color: tickColor } } }
+            x: { grid: { display: false }, ticks: { color: tickColor, maxTicksLimit: 8, font: { size: 10 } } },
+            ySteps: { position: 'left', beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 10 } } },
+            yKm: { position: 'right', beginAtZero: true, grid: { display: false }, ticks: { color: '#f59e0b', font: { size: 10 } } },
+            yVo2: { position: 'right', suggestedMin: 30, suggestedMax: 65, grid: { display: false }, ticks: { color: '#f43f5e', font: { size: 10 } } }
+          }
         }
       });
 
+      // Prior-Day Load -> Next-Morning Sleep Chart (4 Effort Zones vs Scatter Dots)
       if (charts.scatter) charts.scatter.destroy();
-      const loadSub = document.getElementById('load-chart-subtitle');
       const sweetPill = document.getElementById('sweet-spot-pill');
+
       if (loadChartMode === 'zones') {
         const zones = [
-          { short: 'Rest / Light', range: 'Load 0–24', min: 0, max: 24, pts: [], baseColor: 'rgba(148, 163, 184, 0.72)' },
-          { short: 'Moderate', range: 'Load 25–49', min: 25, max: 49, pts: [], baseColor: 'rgba(6, 182, 212, 0.78)' },
-          { short: 'Active', range: 'Load 50–74', min: 50, max: 74, pts: [], baseColor: 'rgba(99, 102, 241, 0.78)' },
-          { short: 'High Effort', range: 'Load 75–100', min: 75, max: 100, pts: [], baseColor: 'rgba(245, 158, 11, 0.80)' }
+          { title: 'Rest / Light', range: 'Load 0–24', min: 0, max: 24, items: [] },
+          { title: 'Moderate', range: 'Load 25–49', min: 25, max: 49, items: [] },
+          { title: 'Active', range: 'Load 50–74', min: 50, max: 74, items: [] },
+          { title: 'High Effort', range: 'Load 75–100', min: 75, max: 100, items: [] }
         ];
-        for (const p of scatterPts) {
+
+        for (const p of lagPairs) {
           const z = zones.find(zn => p.x >= zn.min && p.x <= zn.max);
-          if (z) z.pts.push(p);
+          if (z) z.items.push(p);
         }
 
-        const zStats = zones.map(z => {
-          if (!z.pts.length) return { ...z, avg: null, minSleep: null, maxSleep: null, avgSteps: 0, avgKm: 0 };
-          const sleeps = z.pts.map(p => p.y);
-          const avg = Math.round((sleeps.reduce((a, b) => a + b, 0) / sleeps.length) * 10) / 10;
-          const avgSteps = Math.round(z.pts.reduce((a, b) => a + b.prevSteps, 0) / z.pts.length);
-          const avgKm = Math.round((z.pts.reduce((a, b) => a + b.prevKm, 0) / z.pts.length) * 10) / 10;
-          return { ...z, avg, minSleep: Math.min(...sleeps), maxSleep: Math.max(...sleeps), avgSteps, avgKm };
+        const zoneStats = zones.map(z => {
+          if (!z.items.length) return { avg: null, min: null, max: null, avgSteps: null, avgKm: null, count: 0 };
+          const sleeps = z.items.map(i => i.y);
+          const steps = z.items.map(i => i.prev.steps || 0);
+          const kms = z.items.map(i => i.prev.cycling || 0);
+          return {
+            avg: Math.round((sleeps.reduce((a, b) => a + b, 0) / sleeps.length) * 10) / 10,
+            min: Math.min(...sleeps),
+            max: Math.max(...sleeps),
+            avgSteps: Math.round(steps.reduce((a, b) => a + b, 0) / steps.length),
+            avgKm: Math.round((kms.reduce((a, b) => a + b, 0) / kms.length) * 10) / 10,
+            count: z.items.length
+          };
         });
 
         let bestIdx = -1;
         let bestAvg = -1;
-        zStats.forEach((z, idx) => {
-          if (z.avg !== null && z.avg > bestAvg) {
-            bestAvg = z.avg;
+        zoneStats.forEach((zs, idx) => {
+          if (zs.avg !== null && zs.avg > bestAvg) {
+            bestAvg = zs.avg;
             bestIdx = idx;
           }
         });
 
-        if (sweetPill) {
-          if (bestIdx !== -1) {
-            sweetPill.textContent = `Sweet Spot: ${zStats[bestIdx].short} (${bestAvg})`;
-            sweetPill.classList.remove('hidden');
-          } else {
-            sweetPill.classList.add('hidden');
-          }
+        if (bestIdx >= 0) {
+          sweetPill.textContent = `Sweet Spot: ${zones[bestIdx].title} (${bestAvg})`;
+          sweetPill.classList.remove('hidden');
+        } else {
+          sweetPill.classList.add('hidden');
         }
 
-        const overallAvg = scatterPts.length
-          ? Math.round((scatterPts.reduce((a, b) => a + b.y, 0) / scatterPts.length) * 10) / 10
+        const overallAvg = lagPairs.length
+          ? Math.round((lagPairs.reduce((a, b) => a + b.y, 0) / lagPairs.length) * 10) / 10
           : null;
 
-        const zLabels = zStats.map(z => [z.short, `${z.range} · ${z.pts.length}d`]);
-        const zAvgs = zStats.map(z => z.avg);
-        const zColors = zStats.map((z, idx) => idx === bestIdx ? 'rgba(16, 185, 129, 0.90)' : z.baseColor);
-
-        if (loadSub) {
-          loadSub.textContent = overallAvg !== null
-            ? `Avg next-morning Sleep by yesterday's effort zone · dashed baseline = ${overallAvg}`
-            : "Avg next-morning Sleep Score grouped by yesterday's Activity Load zone";
-        }
-
-        const zoneLabelsPlugin = {
-          id: 'zoneValueLabels',
+        const barValueLabelsPlugin = {
+          id: 'barValueLabels',
           afterDatasetsDraw(chart) {
             const { ctx } = chart;
             const meta = chart.getDatasetMeta(0);
             ctx.save();
+            ctx.font = '800 12px Inter, system-ui, sans-serif';
             ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
             meta.data.forEach((bar, idx) => {
-              const st = zStats[idx];
-              if (!st || st.avg === null) return;
-              ctx.font = '800 12px Inter, system-ui, sans-serif';
-              ctx.fillStyle = idx === bestIdx ? '#10b981' : (isDark ? '#f8fafc' : '#0f172a');
-              ctx.fillText(st.avg.toFixed(1), bar.x, bar.y - 6);
+              const val = zoneStats[idx].avg;
+              if (val !== null) {
+                ctx.fillStyle = idx === bestIdx ? '#10b981' : (isDark ? '#f8fafc' : '#0f172a');
+                ctx.fillText(val.toFixed(1), bar.x, bar.y - 5);
+              }
             });
             ctx.restore();
           }
         };
 
-        const datasets = [{
-          label: 'Avg Next-Morning Sleep',
-          data: zAvgs,
-          backgroundColor: zColors,
-          borderRadius: 10,
-          maxBarThickness: 54,
-          order: 2
-        }];
-
-        if (overallAvg !== null) {
-          datasets.push({
-            type: 'line',
-            label: `Baseline (${overallAvg})`,
-            data: zStats.map(() => overallAvg),
-            borderColor: isDark ? 'rgba(226, 232, 240, 0.45)' : 'rgba(71, 85, 105, 0.45)',
-            borderWidth: 1.5,
-            borderDash: [5, 5],
-            pointRadius: 0,
-            fill: false,
-            order: 1
-          });
-        }
-
         charts.scatter = new Chart(document.getElementById('chart-scatter'), {
           type: 'bar',
-          data: { labels: zLabels, datasets },
-          plugins: [zoneLabelsPlugin],
+          plugins: [barValueLabelsPlugin],
+          data: {
+            labels: zones.map((z, idx) => [z.title, `${z.range} (${zoneStats[idx].count}d)`]),
+            datasets: [
+              {
+                label: 'Avg Next-Morning Sleep',
+                data: zoneStats.map(zs => zs.avg),
+                backgroundColor: zones.map((_, idx) => idx === bestIdx ? 'rgba(16, 185, 129, 0.85)' : 'rgba(99, 102, 241, 0.72)'),
+                borderRadius: 10,
+                maxBarThickness: 56,
+                order: 2
+              },
+              ...(overallAvg !== null ? [{
+                type: 'line',
+                label: `Baseline (${overallAvg})`,
+                data: [overallAvg, overallAvg, overallAvg, overallAvg],
+                borderColor: isDark ? 'rgba(248, 250, 252, 0.45)' : 'rgba(15, 23, 42, 0.35)',
+                borderDash: [5, 5],
+                borderWidth: 1.5,
+                pointRadius: 0,
+                fill: false,
+                order: 1
+              }] : [])
+            ]
+          },
           options: {
             responsive: true,
             maintainAspectRatio: false,
             layout: { padding: { top: 20 } },
-            scales: {
-              x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10, weight: '600' } } },
-              y: { min: 0, max: 100, title: { display: true, text: 'Next-Morning Sleep', color: tickColor, font: { size: 10 } }, grid: { color: gridColor }, ticks: { color: tickColor } }
-            },
             plugins: {
               legend: { display: false },
               tooltip: {
-                filter: (item) => item.datasetIndex === 0,
                 callbacks: {
                   title: (items) => {
-                    const st = zStats[items[0].dataIndex];
-                    return `${st.short} (${st.range} · ${st.pts.length} days)`;
+                    const idx = items[0].dataIndex;
+                    return `${zones[idx].title} (${zones[idx].range} · ${zoneStats[idx].count} days)`;
                   },
                   label: (ctx) => {
-                    const st = zStats[ctx.dataIndex];
-                    if (st.avg === null) return 'No days in this zone yet';
+                    const zs = zoneStats[ctx.dataIndex];
+                    if (zs.avg === null) return 'No data in this zone';
                     return [
-                      `Avg Next-Morning Sleep: ${st.avg} / 100`,
-                      `Sleep Range: ${st.minSleep} – ${st.maxSleep}`,
-                      `Prior-Day Avg: ${st.avgSteps.toLocaleString()} steps · ${st.avgKm} km`
+                      `Avg Next-Morning Sleep: ${zs.avg} (Range: ${zs.min}–${zs.max})`,
+                      `Prior-Day Avg: ${zs.avgSteps.toLocaleString()} steps · ${zs.avgKm} km ride`
                     ];
                   }
                 }
               }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 10, weight: '600' } } },
+              y: { min: 0, max: 105, grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 10 } } }
             }
           }
         });
       } else {
-        if (sweetPill) sweetPill.classList.add('hidden');
-        if (loadSub) loadSub.textContent = "Individual days: Yesterday's Activity Load (0–100) vs this morning's Sleep Score";
+        sweetPill.classList.add('hidden');
         charts.scatter = new Chart(document.getElementById('chart-scatter'), {
           type: 'scatter',
           data: {
             datasets: [{
               label: 'Prior-Day Load vs Next-Morning Sleep',
-              data: scatterPts,
-              backgroundColor: 'rgba(16, 185, 129, 0.7)',
-              pointRadius: 5
+              data: lagPairs.map(p => ({ x: p.x, y: p.y })),
+              backgroundColor: 'rgba(16, 185, 129, 0.75)',
+              pointRadius: 4.5
             }]
           },
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
             scales: {
-              x: { min: 0, max: 100, title: { display: true, text: 'Yesterday Activity Load (0–100)', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor } },
-              y: { min: 0, max: 100, title: { display: true, text: 'Next-Morning Sleep Score', color: tickColor }, grid: { color: gridColor }, ticks: { color: tickColor } }
-            },
-            plugins: { legend: { labels: { color: tickColor } } }
+              x: { min: 0, max: 100, title: { display: true, text: 'Prior-Day Activity Load (0–100)', color: tickColor, font: { size: 10 } }, grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 10 } } },
+              y: { min: 0, max: 100, title: { display: true, text: 'Next-Morning Sleep Score', color: tickColor, font: { size: 10 } }, grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 10 } } }
+            }
           }
         });
       }
     }
 
-    // =========================================================================
-    // 6. LOADED DATA INSPECTOR TABLE
-    // =========================================================================
-    function renderInspectorTable() {
+    function renderInspector() {
       const tbody = document.getElementById('inspector-tbody');
-      const query = document.getElementById('inspector-search').value.trim().toLowerCase();
+      const query = (document.getElementById('inspector-search').value || '').toLowerCase().trim();
       const filter = document.getElementById('inspector-filter').value;
-      const sortedDesc = getSortedEntries().reverse();
 
+      const sortedDesc = getSortedEntries().reverse();
       const filtered = sortedDesc.filter(e => {
         if (filter === 'cycling' && !(typeof e.cycling === 'number' && e.cycling > 0)) return false;
         if (filter === 'rated' && !(typeof e.feeling === 'number')) return false;
         if (filter === 'highsleep' && !(typeof e.sleep === 'number' && e.sleep >= 80)) return false;
-        if (query && !e.date.includes(query) && !(e.notes || '').toLowerCase().includes(query)) return false;
+        if (query) {
+          const hay = `${e.date} ${e.notes || ''}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
         return true;
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-slate-400">No matching records found.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="py-6 text-center text-slate-400">No matching days found.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.slice(0, 300).map(e => {
-        const prev = entriesMap[shiftDateISO(e.date, -1)];
-        const pLoad = computeActivityLoad(prev);
+      tbody.innerHTML = filtered.map(e => {
+        const prevEntry = entriesMap[shiftDateISO(e.date, -1)];
+        const prevLoad = computeActivityLoad(prevEntry);
         return `
-          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
             <td class="py-1.5 px-3 font-bold text-slate-900 dark:text-white whitespace-nowrap">${e.date}</td>
-            <td class="py-1.5 px-3 font-semibold text-indigo-600 dark:text-indigo-400">${e.sleep !== null && e.sleep !== undefined ? e.sleep : '—'}</td>
-            <td class="py-1.5 px-3 font-semibold text-teal-600 dark:text-teal-400">${e.energy !== null && e.energy !== undefined ? e.energy : '—'}</td>
-            <td class="py-1.5 px-3 font-semibold text-emerald-600 dark:text-emerald-400">${pLoad !== null ? pLoad : '—'}</td>
-            <td class="py-1.5 px-3 font-semibold text-cyan-600 dark:text-cyan-400">${e.steps !== null && e.steps !== undefined ? Number(e.steps).toLocaleString() : '—'}</td>
-            <td class="py-1.5 px-3 font-semibold text-amber-600 dark:text-amber-400">${e.cycling !== null && e.cycling !== undefined && e.cycling > 0 ? e.cycling : '—'}</td>
-            <td class="py-1.5 px-3 font-bold text-violet-600 dark:text-violet-400">${e.feeling !== null && e.feeling !== undefined ? e.feeling + '/10' : '—'}</td>
-            <td class="py-1.5 px-3 text-slate-500 dark:text-slate-400 max-w-xs truncate">${e.notes || ''}</td>
+            <td class="py-1.5 px-3 font-semibold text-indigo-600 dark:text-indigo-400">${e.sleep ?? '—'}</td>
+            <td class="py-1.5 px-3 font-semibold text-teal-600 dark:text-teal-400">${e.energy ?? '—'}</td>
+            <td class="py-1.5 px-3 text-slate-500">${prevLoad !== null ? `${prevLoad}/100` : '—'}</td>
+            <td class="py-1.5 px-3 text-slate-700 dark:text-slate-200">${typeof e.steps === 'number' ? e.steps.toLocaleString() : '—'}</td>
+            <td class="py-1.5 px-3 font-semibold text-amber-600 dark:text-amber-400">${typeof e.cycling === 'number' && e.cycling > 0 ? `${e.cycling} km` : '—'}</td>
+            <td class="py-1.5 px-3 font-semibold text-rose-600 dark:text-rose-400">${typeof e.vo2 === 'number' && e.vo2 > 0 ? e.vo2 : '—'}</td>
+            <td class="py-1.5 px-3 font-bold text-violet-600 dark:text-violet-400">${typeof e.feeling === 'number' ? `${e.feeling}/10` : '—'}</td>
+            <td class="py-1.5 px-3 text-slate-500 dark:text-slate-400 max-w-xs truncate">${(e.notes || '').replace(/</g, '&lt;')}</td>
             <td class="py-1.5 px-3 text-right">
-              <button type="button" data-edit-date="${e.date}" class="edit-row-btn px-2 py-0.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 font-bold hover:bg-indigo-500/20">Open</button>
+              <button type="button" data-edit-date="${e.date}" class="edit-row-btn px-2 py-0.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 font-bold hover:bg-indigo-500/20">
+                Edit
+              </button>
             </td>
           </tr>
         `;
       }).join('');
 
-      tbody.querySelectorAll('.edit-row-btn').forEach(btn => {
+      document.querySelectorAll('.edit-row-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const dt = btn.getAttribute('data-edit-date');
-          document.getElementById('checkin-date').value = dt;
-          loadDayIntoForm(dt);
+          const d = btn.getAttribute('data-edit-date');
           switchTab('checkin');
+          loadDayIntoForm(d);
         });
       });
     }
 
     function switchTab(tabName) {
       document.querySelectorAll('.nav-tab').forEach(b => {
-        const active = b.getAttribute('data-tab') === tabName;
-        b.className = active
+        const isTarget = b.getAttribute('data-tab') === tabName;
+        b.className = isTarget
           ? 'nav-tab active-tab px-3 py-1 rounded-lg text-[11px] font-bold transition whitespace-nowrap bg-slate-900 text-white dark:bg-white dark:text-slate-900'
           : 'nav-tab px-3 py-1 rounded-lg text-[11px] font-semibold transition whitespace-nowrap text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800';
       });
+
       document.getElementById('view-checkin').classList.toggle('hidden', tabName !== 'checkin');
       document.getElementById('view-analytics').classList.toggle('hidden', tabName !== 'analytics');
       document.getElementById('view-inspector').classList.toggle('hidden', tabName !== 'inspector');
 
       if (tabName === 'analytics') renderAnalytics();
-      if (tabName === 'inspector') renderInspectorTable();
-    }
-
-    function copyTextSafe(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (e) {
-        showToast('Copy failed — please try Export CSV.');
-      }
-      document.body.removeChild(ta);
+      if (tabName === 'inspector') renderInspector();
     }
 
     // =========================================================================
-    // 7. INITIALIZATION & EVENT LISTENERS
+    // 6. INITIALIZATION & EVENT LISTENERS
     // =========================================================================
-    function readFileSafe(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ''));
-        reader.onerror = async () => {
-          try { resolve(await file.text()); } catch (e) { resolve(''); }
-        };
-        reader.readAsText(file);
-      });
-    }
-
     async function initPulse08App() {
-      if (window.self !== window.top || window.location.protocol === 'about:' || window.location.protocol === 'blob:') {
+      // Detect Preview Frame vs GitHub Pages
+      if (window.location.protocol === 'about:' || window.location.protocol === 'blob:' || window.self !== window.top) {
         document.getElementById('preview-warning-banner').classList.remove('hidden');
       }
 
-      await initStorage();
-
-      const todayISO = getLocalTodayISO();
-      const dateInput = document.getElementById('checkin-date');
-      dateInput.value = todayISO;
-
-      updateTopRibbon();
-      loadDayIntoForm(todayISO);
+      // Theme initialization
+      const savedTheme = localStorage.getItem('pulse08_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
 
       document.getElementById('theme-toggle-btn').addEventListener('click', () => {
-        document.documentElement.classList.toggle('dark');
-        if (!document.getElementById('view-analytics').classList.contains('hidden')) {
-          renderAnalytics();
-        }
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('pulse08_theme', isDark ? 'dark' : 'light');
+        if (!document.getElementById('view-analytics').classList.contains('hidden')) renderAnalytics();
       });
 
+      await initStorage();
+
+      // Navigation Tabs
       document.querySelectorAll('.nav-tab').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
       });
 
-      dateInput.addEventListener('change', () => loadDayIntoForm(dateInput.value));
+      // Date Navigation
+      const dateInput = document.getElementById('checkin-date');
+      dateInput.addEventListener('change', () => loadDayIntoForm(dateInput.value || getLocalTodayISO()));
       document.getElementById('prev-day-btn').addEventListener('click', () => {
-        dateInput.value = shiftDateISO(dateInput.value, -1);
-        loadDayIntoForm(dateInput.value);
+        loadDayIntoForm(shiftDateISO(dateInput.value || getLocalTodayISO(), -1));
       });
       document.getElementById('next-day-btn').addEventListener('click', () => {
-        dateInput.value = shiftDateISO(dateInput.value, 1);
-        loadDayIntoForm(dateInput.value);
+        loadDayIntoForm(shiftDateISO(dateInput.value || getLocalTodayISO(), 1));
       });
       document.getElementById('today-btn').addEventListener('click', () => {
-        dateInput.value = getLocalTodayISO();
-        loadDayIntoForm(dateInput.value);
+        loadDayIntoForm(getLocalTodayISO());
       });
 
-      ['input-sleep', 'input-energy', 'input-steps', 'input-cycling', 'input-notes'].forEach(id => {
-        const el = document.getElementById(id);
-        el.addEventListener('input', () => {
-          updateLiveDeltasAndBaselines(dateInput.value);
-          autoSaveCurrentDay(dateInput.value);
-        });
-      });
-
+      // Quick +1k Steps and +5km Cycling Buttons
       document.querySelectorAll('.quick-step-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const inp = document.getElementById('input-steps');
-          inp.value = (parseNum(inp.value) || 0) + Number(btn.getAttribute('data-add-steps'));
-          updateLiveDeltasAndBaselines(dateInput.value);
-          autoSaveCurrentDay(dateInput.value);
+          const cur = parseNum(inp.value) || 0;
+          inp.value = cur + Number(btn.getAttribute('data-add-steps'));
+          autoSaveCurrentForm();
         });
       });
 
       document.querySelectorAll('.quick-km-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const inp = document.getElementById('input-cycling');
-          const nextVal = (parseNum(inp.value) || 0) + Number(btn.getAttribute('data-add-km'));
-          inp.value = Math.round(nextVal * 100) / 100;
-          updateLiveDeltasAndBaselines(dateInput.value);
-          autoSaveCurrentDay(dateInput.value);
+          const cur = parseNum(inp.value) || 0;
+          inp.value = Math.round((cur + Number(btn.getAttribute('data-add-km'))) * 100) / 100;
+          autoSaveCurrentForm();
         });
       });
 
+      // Auto-save on input changes
+      ['input-sleep', 'input-energy', 'input-steps', 'input-cycling', 'input-feeling', 'input-vo2', 'input-notes'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          if (id === 'input-feeling') updateFeelingUI(parseNum(el.value));
+          autoSaveCurrentForm();
+        });
+      });
+
+      // Form Submit & Delete
       document.getElementById('checkin-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        autoSaveCurrentDay(dateInput.value);
-        loadDayIntoForm(dateInput.value);
-        showToast(`Check-in saved for ${dateInput.value}!`);
+        autoSaveCurrentForm();
+        showToast('Daily check-in saved!');
       });
 
       document.getElementById('delete-day-btn').addEventListener('click', () => {
-        const dt = dateInput.value;
-        delete entriesMap[dt];
-        saveStorage();
-        updateTopRibbon();
-        loadDayIntoForm(dt);
-        showToast(`Deleted entry for ${dt}.`);
+        const d = dateInput.value;
+        if (d && entriesMap[d]) {
+          delete entriesMap[d];
+          saveStorage();
+          loadDayIntoForm(d);
+          showToast(`Deleted entry for ${d}`);
+        }
       });
 
+      // Analytics Range & Chart Mode Controls
       document.querySelectorAll('.range-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeRange = btn.getAttribute('data-range');
           document.querySelectorAll('.range-btn').forEach(b => {
-            const isAct = b === btn;
-            b.className = isAct
+            const active = b === btn;
+            b.className = active
               ? 'range-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white'
               : 'range-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300';
           });
@@ -1936,91 +1997,153 @@
         });
       });
 
-      // Engine Explanation Pop-Out Modal
+      const zoomSmoothedBtn = document.getElementById('zoom-smoothed-btn');
+      const zoomRawBtn = document.getElementById('zoom-raw-btn');
+      zoomSmoothedBtn.addEventListener('click', () => {
+        chartZoomMode = 'smoothed';
+        zoomSmoothedBtn.className = 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition';
+        zoomRawBtn.className = 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
+        renderAnalytics();
+      });
+      zoomRawBtn.addEventListener('click', () => {
+        chartZoomMode = 'raw';
+        zoomRawBtn.className = 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition';
+        zoomSmoothedBtn.className = 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
+        renderAnalytics();
+      });
+
+      const zonesBtn = document.getElementById('load-view-zones-btn');
+      const scatterBtn = document.getElementById('load-view-scatter-btn');
+      zonesBtn.addEventListener('click', () => {
+        loadChartMode = 'zones';
+        zonesBtn.className = 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm transition';
+        scatterBtn.className = 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
+        renderAnalytics();
+      });
+      scatterBtn.addEventListener('click', () => {
+        loadChartMode = 'scatter';
+        scatterBtn.className = 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm transition';
+        zonesBtn.className = 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
+        renderAnalytics();
+      });
+
+      // Engine Help Pop-Out Modal
       const helpModal = document.getElementById('engine-help-modal');
-      function openEngineHelp(topic) {
+      const openEngineHelp = (topic) => {
         helpModal.classList.remove('hidden');
         ['active', 'cycling', 'feeling'].forEach(t => {
           const sec = document.getElementById(`help-sec-${t}`);
           if (sec) sec.classList.toggle('ring-2', t === topic);
           if (sec) sec.classList.toggle('ring-indigo-500', t === topic);
         });
-        if (topic) {
-          const target = document.getElementById(`help-sec-${topic}`);
-          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }
+      };
       const closeEngineHelp = () => helpModal.classList.add('hidden');
       document.getElementById('open-engine-help-btn').addEventListener('click', () => openEngineHelp(null));
-      document.getElementById('open-engine-help-link').addEventListener('click', () => openEngineHelp(null));
       document.getElementById('close-engine-help-btn').addEventListener('click', closeEngineHelp);
       document.getElementById('done-engine-help-btn').addEventListener('click', closeEngineHelp);
-      helpModal.addEventListener('click', (e) => { if (e.target === helpModal) closeEngineHelp(); });
       document.querySelectorAll('.engine-help-card').forEach(card => {
         card.addEventListener('click', () => openEngineHelp(card.getAttribute('data-help-topic')));
       });
 
-      const zoomSmoothedBtn = document.getElementById('zoom-smoothed-btn');
-      const zoomRawBtn = document.getElementById('zoom-raw-btn');
-      function updateZoomToggleUI() {
-        const isSmooth = chartZoomMode === 'smoothed';
-        zoomSmoothedBtn.className = isSmooth
-          ? 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition'
-          : 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
-        zoomRawBtn.className = !isSmooth
-          ? 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-indigo-600 dark:text-indigo-300 shadow-sm transition'
-          : 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
-      }
-      zoomSmoothedBtn.addEventListener('click', () => {
-        chartZoomMode = 'smoothed';
-        updateZoomToggleUI();
-        renderAnalytics();
-      });
-      zoomRawBtn.addEventListener('click', () => {
-        chartZoomMode = 'raw';
-        updateZoomToggleUI();
-        renderAnalytics();
+      // Import / Restore Modal
+      const importModal = document.getElementById('import-modal');
+      const pasteArea = document.getElementById('paste-area');
+      const previewBox = document.getElementById('import-preview-box');
+
+      const openImportModal = () => {
+        pendingParsedRecords = [];
+        pasteArea.value = '';
+        previewBox.classList.add('hidden');
+        importModal.classList.remove('hidden');
+      };
+      const closeImportModal = () => importModal.classList.add('hidden');
+
+      document.getElementById('open-import-btn').addEventListener('click', openImportModal);
+      document.getElementById('open-restore-json-btn').addEventListener('click', openImportModal);
+      document.getElementById('close-import-btn').addEventListener('click', closeImportModal);
+      document.getElementById('cancel-import-btn').addEventListener('click', closeImportModal);
+
+      pasteArea.addEventListener('input', () => {
+        pendingParsedRecords = parseImportPayload(pasteArea.value);
+        if (pendingParsedRecords.length) {
+          previewBox.textContent = `Ready to merge ${pendingParsedRecords.length} day(s) (${pendingParsedRecords[0].date} → ${pendingParsedRecords[pendingParsedRecords.length - 1].date})`;
+          previewBox.classList.remove('hidden');
+        } else {
+          previewBox.classList.add('hidden');
+        }
       });
 
-      const loadZonesBtn = document.getElementById('load-view-zones-btn');
-      const loadScatterBtn = document.getElementById('load-view-scatter-btn');
-      function updateLoadChartToggleUI() {
-        const isZones = loadChartMode === 'zones';
-        loadZonesBtn.className = isZones
-          ? 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm transition'
-          : 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
-        loadScatterBtn.className = !isZones
-          ? 'px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-300 shadow-sm transition'
-          : 'px-2 py-0.5 rounded-md text-slate-500 dark:text-slate-400 transition';
-      }
-      loadZonesBtn.addEventListener('click', () => {
-        loadChartMode = 'zones';
-        updateLoadChartToggleUI();
-        renderAnalytics();
-      });
-      loadScatterBtn.addEventListener('click', () => {
-        loadChartMode = 'scatter';
-        updateLoadChartToggleUI();
-        renderAnalytics();
+      document.getElementById('file-input').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        let combined = [];
+        for (const f of files) {
+          const txt = await f.text();
+          combined = combined.concat(parseImportPayload(txt));
+        }
+        pendingParsedRecords = combined;
+        if (pendingParsedRecords.length) {
+          previewBox.textContent = `Parsed ${pendingParsedRecords.length} day(s) from ${files.length} file(s). Click "Merge Data Now".`;
+          previewBox.classList.remove('hidden');
+        } else {
+          showToast('No valid rows detected in selected file(s).');
+        }
+        e.target.value = '';
       });
 
-      document.getElementById('inspector-search').addEventListener('input', renderInspectorTable);
-      document.getElementById('inspector-filter').addEventListener('change', renderInspectorTable);
+      document.getElementById('confirm-import-btn').addEventListener('click', () => {
+        if (!pendingParsedRecords.length && pasteArea.value.trim()) {
+          pendingParsedRecords = parseImportPayload(pasteArea.value);
+        }
+        if (!pendingParsedRecords.length) {
+          showToast('Paste rows or choose a file first.');
+          return;
+        }
+        const count = mergeImportedRecords(pendingParsedRecords);
+        closeImportModal();
+        loadDayIntoForm(dateInput.value || getLocalTodayISO());
+        if (!document.getElementById('view-analytics').classList.contains('hidden')) renderAnalytics();
+        if (!document.getElementById('view-inspector').classList.contains('hidden')) renderInspector();
+        showToast(`Merged ${count} day(s) into Pulse08!`);
+      });
+
+      // Inspector Search, Filter & Exports
+      document.getElementById('inspector-search').addEventListener('input', renderInspector);
+      document.getElementById('inspector-filter').addEventListener('change', renderInspector);
 
       document.getElementById('copy-sheets-btn').addEventListener('click', () => {
-        const rows = [['Date', 'Sleep Score', 'Energy Score', 'Steps', 'Km Cycled', 'Feeling', 'Notes']];
-        for (const e of getSortedEntries()) {
-          rows.push([e.date, e.sleep ?? '', e.energy ?? '', e.steps ?? '', e.cycling ?? '', e.feeling ?? '', (e.notes || '').replace(/\t|\n/g, ' ')]);
-        }
-        copyTextSafe(rows.map(r => r.join('\t')).join('\n'), `Copied ${rows.length - 1} rows for Google Sheets!`);
+        const rows = getSortedEntries().map(e => [
+          e.date,
+          e.energy ?? '',
+          e.sleep ?? '',
+          e.steps ?? '',
+          e.cycling ?? '',
+          e.vo2 ?? '',
+          (e.notes || '').replace(/\t|\n/g, ' '),
+          e.feeling ?? ''
+        ].join('\t'));
+        const tsv = ['Date\tEnergy Score\tSleep Score\tSteps\tKm Cycled\tVO2 Max\tComments\tDaily Rating', ...rows].join('\n');
+        const ta = document.createElement('textarea');
+        ta.value = tsv;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied all rows for Google Sheets!');
       });
 
       document.getElementById('export-csv-btn').addEventListener('click', () => {
-        const rows = [['Date', 'Sleep Score', 'Energy Score', 'Steps', 'Km Cycled', 'Feeling', 'Notes']];
-        for (const e of getSortedEntries()) {
-          rows.push([e.date, e.sleep ?? '', e.energy ?? '', e.steps ?? '', e.cycling ?? '', e.feeling ?? '', `"${(e.notes || '').replace(/"/g, '""')}"`]);
-        }
-        const blob = new Blob([rows.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const rows = getSortedEntries().map(e => [
+          e.date,
+          e.energy ?? '',
+          e.sleep ?? '',
+          e.steps ?? '',
+          e.cycling ?? '',
+          e.vo2 ?? '',
+          e.feeling ?? '',
+          `"${(e.notes || '').replace(/"/g, '""')}"`
+        ].join(','));
+        const csv = ['Date,Energy,Sleep,Steps,KmCycled,VO2Max,Feeling,Notes', ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = `pulse08_export_${getLocalTodayISO()}.csv`;
@@ -2028,7 +2151,7 @@
       });
 
       document.getElementById('export-json-btn').addEventListener('click', () => {
-        const payload = { app: 'Pulse08', version: '7.3', exportedAt: new Date().toISOString(), entries: entriesMap };
+        const payload = { app: 'Pulse08', version: '7.6', exportedAt: new Date().toISOString(), entries: entriesMap };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -2038,80 +2161,27 @@
       });
 
       document.getElementById('clear-all-btn').addEventListener('click', () => {
+        const btn = document.getElementById('clear-all-btn');
+        if (btn.dataset.armed !== '1') {
+          btn.dataset.armed = '1';
+          btn.textContent = 'Tap Again to Confirm';
+          setTimeout(() => {
+            btn.dataset.armed = '';
+            btn.textContent = 'Clear All';
+          }, 3500);
+          return;
+        }
         entriesMap = {};
         saveStorage();
-        updateTopRibbon();
-        loadDayIntoForm(dateInput.value);
-        renderInspectorTable();
+        btn.dataset.armed = '';
+        btn.textContent = 'Clear All';
+        loadDayIntoForm(getLocalTodayISO());
+        renderInspector();
         showToast('All local entries cleared.');
       });
 
-      const importModal = document.getElementById('import-modal');
-      const previewBox = document.getElementById('import-preview-box');
-      const pasteArea = document.getElementById('paste-area');
-      const fileInput = document.getElementById('file-input');
-
-      const openModal = () => {
-        pendingParsedRecords = [];
-        previewBox.classList.add('hidden');
-        pasteArea.value = '';
-        fileInput.value = '';
-        importModal.classList.remove('hidden');
-      };
-      const closeModal = () => importModal.classList.add('hidden');
-
-      document.getElementById('open-import-btn').addEventListener('click', openModal);
-      document.getElementById('open-restore-json-btn').addEventListener('click', openModal);
-      document.getElementById('close-import-btn').addEventListener('click', closeModal);
-      document.getElementById('cancel-import-btn').addEventListener('click', closeModal);
-
-      function showParsedPreview(records, debugInfo) {
-        pendingParsedRecords = records;
-        previewBox.classList.remove('hidden');
-        if (!records.length) {
-          previewBox.className = 'p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-700 dark:text-amber-300 font-semibold';
-          previewBox.textContent = `0 valid date rows detected. ${debugInfo}`;
-          return;
-        }
-        const s = summarizeParsedRecords(records);
-        previewBox.className = 'p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700 dark:text-emerald-300 font-semibold';
-        previewBox.textContent = `Ready to merge ${records.length} days (Sleep: ${s.sleepCnt} · Energy: ${s.energyCnt} · Steps: ${s.stepsCnt} · Cycling rides: ${s.rideCnt} · Feeling: ${s.feelCnt})`;
-      }
-
-      fileInput.addEventListener('change', async () => {
-        const files = Array.from(fileInput.files || []);
-        if (!files.length) return;
-        let combined = [];
-        let lastDebug = '';
-        for (const f of files) {
-          const txt = await readFileSafe(f);
-          const { records, debugInfo } = parseFlexibleImportText(txt);
-          combined = combined.concat(records);
-          lastDebug = debugInfo;
-        }
-        showParsedPreview(combined, lastDebug);
-      });
-
-      pasteArea.addEventListener('input', () => {
-        const { records, debugInfo } = parseFlexibleImportText(pasteArea.value);
-        showParsedPreview(records, debugInfo);
-      });
-
-      document.getElementById('confirm-import-btn').addEventListener('click', () => {
-        if (!pendingParsedRecords.length && pasteArea.value.trim()) {
-          pendingParsedRecords = parseFlexibleImportText(pasteArea.value).records;
-        }
-        if (!pendingParsedRecords.length) {
-          showToast('No valid records to merge yet.');
-          return;
-        }
-        const count = mergeRecordsIntoStore(pendingParsedRecords);
-        updateTopRibbon();
-        loadDayIntoForm(dateInput.value);
-        renderInspectorTable();
-        closeModal();
-        showToast(`Merged ${count} days into Pulse08!`);
-      });
+      // Boot on Today's Date
+      loadDayIntoForm(getLocalTodayISO());
     }
 
     window.addEventListener('DOMContentLoaded', initPulse08App);
